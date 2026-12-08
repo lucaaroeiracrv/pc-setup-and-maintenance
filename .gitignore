@@ -1,0 +1,47 @@
+# Backups e dados pessoais
+Backup/
+backups/
+Saves/
+saves/
+Documentos/
+Imagens-pessoais/
+Videos-pessoais/
+*.sav
+*.save
+*.bak
+*.backup
+
+# Imagens de disco e instaladores grandes
+*.iso
+*.img
+*.wim
+*.esd
+*.exe
+*.msi
+*.zip
+*.7z
+*.rar
+
+# Relatórios locais e dados de hardware sensíveis
+relatorios-locais/
+hardware-local.json
+hardware-report.*
+serial-numbers.*
+recovery-keys.*
+*.private.md
+
+# Logs e temporários
+*.log
+*.tmp
+*.temp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
