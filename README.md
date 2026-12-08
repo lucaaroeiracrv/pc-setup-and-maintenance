@@ -1,8 +1,8 @@
 # PC Setup and Maintenance
 
-Manual pessoal para instalação de sistemas operacionais, dual boot, montagem e manutenção física, backup, recuperação de dados e otimização do computador.
+Manual pessoal para instalação de sistemas operacionais, dual boot, montagem e manutenção física, backup, recuperação de dados, instalação de programas e otimização do computador.
 
-> **Status:** estrutura inicial criada. Os procedimentos específicos de hardware permanecem pendentes até a identificação dos modelos exatos.
+> **Status:** estrutura inicial e primeiros guias de instalação disponíveis. Os procedimentos específicos de hardware e de particionamento permanecem pendentes até a identificação dos modelos exatos e a definição do cenário de instalação.
 
 ## Computador — informações conhecidas
 
@@ -19,63 +19,84 @@ Manual pessoal para instalação de sistemas operacionais, dual boot, montagem e
 | HD | Destinado a arquivos pessoais e backups | Modelo/capacidade pendentes |
 | Monitor | 144 Hz ou 180 Hz (a confirmar) | Modelo/resolução pendentes |
 | Sistema atual | Windows 10 | Confirmado pelo proprietário |
-| Sistemas desejados | Windows 11, Windows 10, Linux Mint, Ubuntu, Arch Linux e Bazzite | Em planejamento |
+| Sistemas desejados | Windows 11, Windows 10, Linux Mint, Ubuntu, Arch Linux e Bazzite | Em documentação |
 
 **Regra de documentação:** não presumir modelos ou especificações ausentes. Usar `PENDENTE DE IDENTIFICAÇÃO` até obter informações verificáveis.
 
 ## Escopo
 
 - Instalação limpa: Windows 11 e Windows 10.
-- Linux: Linux Mint, Ubuntu, Arch Linux e Bazzite.
-- Dual boot entre Windows e distribuições Linux, respeitando limitações documentadas de cada projeto.
+- Linux: Linux Mint, Ubuntu, Arch Linux e Bazzite Desktop.
+- Planejamento de dual boot entre Windows e cada sistema Linux, respeitando as limitações documentadas de cada projeto.
 - Inventário, desmontagem, limpeza e remontagem do hardware específico.
-- Backup de documentos, saves e configurações; reinstalação de programas.
+- Backup de documentos, saves e configurações; reinstalação automatizada de programas.
 - Otimização do sistema operacional, BIOS, drivers, GPU, RAM, monitor e periféricos.
 - Diagnóstico e testes de estabilidade.
 
-**Fora do escopo:** configurações internas de CS2, VALORANT ou outros jogos.
+**Fora do escopo:** configurações internas de CS2, VALORANT ou outros jogos. O foco de desempenho é o computador e o sistema, não os ajustes dentro dos jogos.
 
-## Estrutura
+## Navegação
+
+### Sistemas operacionais
+
+- [Escolha do sistema operacional](docs/sistemas-operacionais/00-escolhendo-o-sistema.md)
+- [Windows 11](docs/sistemas-operacionais/windows-11.md)
+- [Windows 10 e situação de suporte](docs/sistemas-operacionais/windows-10.md)
+- [Linux Mint](docs/sistemas-operacionais/linux-mint.md)
+- [Ubuntu](docs/sistemas-operacionais/ubuntu.md)
+- [Arch Linux](docs/sistemas-operacionais/arch-linux.md)
+- [Bazzite](docs/sistemas-operacionais/bazzite.md)
+
+### Outros guias
+
+- [Planejamento de dual boot](docs/dual-boot/README.md)
+- [Preparação para backup](docs/backup-e-recuperacao/preparacao.md)
+- [Backup e restauração de saves](docs/backup-e-recuperacao/saves.md)
+- [Backup do Wallpaper Engine](docs/backup-e-recuperacao/wallpaper-engine.md)
+- [Planejamento de instalação de programas](docs/instalacao-de-programas/README.md)
+- [Planejamento de desempenho](docs/desempenho/README.md)
+- [Scripts](scripts/README.md)
+- [Inventário de hardware](hardware/inventario.md)
+- [Ferramentas e segurança](hardware/ferramentas-e-seguranca.md)
+- [Roadmap](docs/roadmap.md)
+- [Fontes oficiais](FONTES.md)
+
+## Estrutura do repositório
 
 ```text
-README.md
-FONTES.md
-CHANGELOG.md
-CONTRIBUTING.md
-.gitignore
-
-docs/
-  sistemas-operacionais/
-  dual-boot/
-  backup-e-recuperacao/
-  instalacao-de-programas/
-  desempenho/
-  diagnostico/
-
-hardware/
-  inventario.md
-  ferramentas-e-seguranca.md
-  desmontagem.md
-  limpeza.md
-  montagem.md
-  teste-pos-montagem.md
-  fotos/ (somente imagens sem números de série ou dados privados)
-
-scripts/
-  windows/
-  linux/
-
-config/
-  programas-windows.json.example
-  hardware.md
+pc-setup-and-maintenance/
+├── .github/
+│   └── ISSUE_TEMPLATE/
+├── config/
+│   ├── hardware.md
+│   └── programas-windows.json.example
+├── docs/
+│   ├── backup-e-recuperacao/
+│   ├── desempenho/
+│   ├── diagnostico/                 # a desenvolver
+│   ├── dual-boot/
+│   ├── instalacao-de-programas/
+│   ├── sistemas-operacionais/
+│   └── roadmap.md
+├── hardware/
+├── scripts/
+│   ├── linux/                       # a desenvolver
+│   └── windows/                     # a desenvolver
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── FONTES.md
+└── README.md
 ```
 
 ## Comece por aqui
 
-1. Leia [`docs/roadmap.md`](docs/roadmap.md).
-2. Preencha [`hardware/inventario.md`](hardware/inventario.md) quando tiver acesso ao computador.
-3. Antes de qualquer formatação, leia [`docs/backup-e-recuperacao/preparacao.md`](docs/backup-e-recuperacao/preparacao.md).
-4. Não execute procedimentos de particionamento, formatação, BIOS ou desmontagem até que os modelos relevantes estejam identificados e o backup conferido.
+1. Leia [o roadmap](docs/roadmap.md) para entender o que já está documentado e o que ainda depende de informações do computador.
+2. Consulte [o guia de escolha do sistema operacional](docs/sistemas-operacionais/00-escolhendo-o-sistema.md) antes de decidir qual sistema instalar.
+3. Antes de formatar ou particionar qualquer disco, siga [a preparação de backup](docs/backup-e-recuperacao/preparacao.md) e confirme que os arquivos podem ser restaurados.
+4. Preencha [o inventário de hardware](hardware/inventario.md) quando tiver acesso ao computador.
+5. Consulte as [fontes oficiais](FONTES.md) e os manuais exatos antes de executar procedimentos dependentes de versão ou modelo.
+
+Os guias de instalação são pontos de partida. Eles não substituem a conferência das instruções oficiais no dia da instalação e não definem um layout de partições para este computador.
 
 ## Segurança
 
@@ -85,7 +106,8 @@ config/
 - Não abra a fonte de alimentação.
 - Não use scripts de otimização agressivos nem comandos destrutivos sem revisão e confirmação explícita.
 - Consulte o manual exato de cada componente antes de desmontar ou reconectar cabos.
+- Não aplique instruções de dual boot de uma distribuição a outra sem confirmar que o procedimento é oficialmente suportado.
 
 ## Estado do projeto
 
-Consulte [`docs/roadmap.md`](docs/roadmap.md) para acompanhar o que pode ser feito agora e o que depende da identificação do hardware.
+Os guias iniciais de Windows 11, Windows 10, Linux Mint, Ubuntu, Arch Linux e Bazzite estão disponíveis. A documentação detalhada de dual boot, instalação automatizada de programas, otimização e diagnóstico ainda será desenvolvida. Os procedimentos físicos personalizados dependem da identificação exata dos componentes.

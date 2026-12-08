@@ -1,32 +1,41 @@
 # Fontes oficiais e referências
 
-As páginas abaixo são pontos de partida. Antes de executar um procedimento, confirme se a página e a instrução continuam atuais para a versão que será instalada.
+As páginas abaixo são pontos de partida. Antes de executar um procedimento, confirme se a página e a instrução continuam atuais para a versão que será instalada. Quando uma instrução depender de versão, registre a data em que ela foi conferida.
 
 ## Windows
 
 - [Download do Windows 11](https://www.microsoft.com/pt-br/software-download/windows11)
-- [Download do Windows 10](https://www.microsoft.com/pt-br/software-download/windows10)
-- [Fim do suporte ao Windows 10](https://www.microsoft.com/pt-br/windows/end-of-support)
-- [Documentação do WinGet](https://learn.microsoft.com/pt-br/windows/package-manager/winget/)
+- [Maneiras de instalar o Windows 11](https://support.microsoft.com/pt-br/windows/deployment/install-upgrade/ways-to-install-windows-11)
 - [Requisitos do Windows 11](https://learn.microsoft.com/pt-br/windows/whats-new/windows-11-requirements)
+- [Download do Windows 10](https://www.microsoft.com/pt-br/software-download/windows10)
+- [Fim do suporte ao Windows 10](https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025)
+- [ESU do Windows 10 para consumidores: requisitos e inscrição](https://www.microsoft.com/pt-br/windows/extended-security-updates)
+- [Documentação do WinGet](https://learn.microsoft.com/pt-br/windows/package-manager/winget/)
+
+> O suporte padrão do Windows 10 terminou em 14 de outubro de 2025. O programa ESU para consumidores tem requisitos próprios e fornece atualizações de segurança elegíveis até 12 de outubro de 2027; não equivale à continuidade do suporte padrão. Conferir elegibilidade e condições diretamente na página da Microsoft antes de depender do programa.
 
 ## Linux Mint
 
 - [Download](https://linuxmint.com/download.php)
 - [Guia de instalação](https://linuxmint-installation-guide.readthedocs.io/en/latest/)
+- [Escolher a edição: Cinnamon, MATE ou Xfce](https://linuxmint-installation-guide.readthedocs.io/en/latest/choose.html)
+- [Verificar a integridade e autenticidade da ISO](https://linuxmint-installation-guide.readthedocs.io/en/latest/verify.html)
 - [Multi-boot](https://linuxmint-installation-guide.readthedocs.io/en/latest/multiboot.html)
 
 ## Ubuntu
 
 - [Download Desktop](https://ubuntu.com/download/desktop)
-- [Documentação de instalação](https://ubuntu.com/os/docs/latest/how-to/installation/)
-- [Dual boot](https://ubuntu.com/os/docs/latest/how-to/installation/dual-boot/)
+- [Documentação do Ubuntu Desktop](https://ubuntu.com/desktop/docs/)
+- [Tutorial de instalação do Ubuntu Desktop](https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop/)
+- [Documentação sobre BitLocker durante a instalação](https://ubuntu.com/desktop/docs/en/latest/how-to/installation/bitlocker-during-installation/)
+- [Documentação sobre Intel RST durante a instalação](https://ubuntu.com/desktop/docs/en/latest/how-to/installation/intel-rst-during-installation/)
 
 ## Arch Linux
 
 - [Download](https://archlinux.org/download/)
 - [Installation Guide](https://wiki.archlinux.org/title/Installation_guide)
 - [Dual boot](https://wiki.archlinux.org/title/Dual_boot)
+- [NVIDIA — ArchWiki](https://wiki.archlinux.org/title/NVIDIA)
 
 ## Bazzite
 
@@ -34,9 +43,12 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 - [Documentação](https://docs.bazzite.gg/)
 - [Guia de instalação](https://docs.bazzite.gg/General/Installation_Guide/install-guide/)
 - [Instalação em desktop/laptop](https://docs.bazzite.gg/General/Installation_Guide/Installing_Bazzite_for_Desktop_or_Laptop_Hardware/)
+- [Dual boot](https://docs.bazzite.gg/General/Installation_Guide/dual_boot_setup_guide/)
 - [Secure Boot](https://docs.bazzite.gg/General/Installation_Guide/secure_boot/)
 - [Atualizações, rollback e rebase](https://docs.bazzite.gg/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/)
 - [Instalação e gerenciamento de software](https://docs.bazzite.gg/Installing_and_Managing_Software/)
+- [rpm-ostree](https://docs.bazzite.gg/Installing_and_Managing_Software/rpm-ostree/)
+- [ujust](https://docs.bazzite.gg/Installing_and_Managing_Software/ujust/)
 
 ## Pendrive multiboot
 
@@ -57,10 +69,13 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 - [HWiNFO](https://www.hwinfo.com/download/)
 - [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards)
 
-## Regras para novas fontes
+## Critérios para novas fontes
 
 1. Priorizar o manual do fabricante do componente ou a documentação oficial do projeto.
 2. Registrar o link ao lado da instrução que ele fundamenta.
 3. Registrar a data de conferência quando uma instrução depender de versão.
 4. Não usar um manual de modelo parecido como se fosse o manual do componente instalado.
 5. Não publicar links para ISOs de terceiros quando existe download oficial.
+6. Não tratar resultados de fóruns ou tutoriais comunitários como substitutos da documentação oficial; quando forem úteis, identificá-los claramente como fontes complementares.
+
+**Última conferência dos links e das informações de suporte do Windows 10:** 8 de dezembro de 2026.
