@@ -2,6 +2,17 @@
 
 **Status:** guia inicial; revisar as páginas oficiais antes de cada instalação.
 
+## Compatibilidade preliminar deste computador
+
+As informações já coletadas indicam:
+
+- Processador AMD Ryzen 9 5900X: consta na lista de processadores AMD compatíveis com Windows 11 publicada pela Microsoft.
+- TPM 2.0: reportado pela plataforma.
+- Inicialização UEFI: habilitada.
+- Secure Boot: habilitado na coleta.
+
+Esses itens indicam compatibilidade preliminar dos requisitos de CPU e firmware, mas não substituem a verificação completa pelo PC Health Check ou pela ferramenta oficial equivalente. Confirmar armazenamento, estado do sistema, drivers, criptografia e demais requisitos antes da instalação.
+
 ## Objetivo
 
 Registrar o procedimento de instalação limpa do Windows 11 no SSD destinado ao sistema operacional. Este guia não define o particionamento final do computador: isso depende da identificação dos discos e da estratégia de dual boot.
@@ -10,7 +21,7 @@ Registrar o procedimento de instalação limpa do Windows 11 no SSD destinado ao
 
 - Conferir se o computador atende aos requisitos oficiais do Windows 11, incluindo processador compatível, TPM 2.0, UEFI e Secure Boot.
 - Confirmar a edição/licença e registrar o estado da ativação atual.
-- Fazer backup dos arquivos pessoais, saves e configurações conforme `docs/backup-e-recuperacao/`.
+- Fazer backup dos arquivos pessoais, saves e configurações conforme a documentação de backup e recuperação.
 - Salvar a chave de recuperação do BitLocker, caso a criptografia esteja ativa.
 - Identificar SSD e HD por modelo e capacidade. Não confiar apenas nas letras de unidade.
 - Preparar um pendrive vazio de pelo menos 8 GB; a criação da mídia apaga seu conteúdo.
@@ -47,3 +58,4 @@ Registrar o procedimento de instalação limpa do Windows 11 no SSD destinado ao
 
 - [Baixar o Windows 11](https://www.microsoft.com/pt-br/software-download/windows11)
 - [Maneiras de instalar o Windows 11](https://support.microsoft.com/pt-br/windows/deployment/install-upgrade/ways-to-install-windows-11)
+- [Lista de processadores AMD compatíveis com Windows 11](https://learn.microsoft.com/pt-br/windows-hardware/design/minimum/supported/windows-11-supported-amd-processors)
