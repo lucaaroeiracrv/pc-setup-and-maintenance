@@ -2,6 +2,10 @@
 
 **Status:** documentação de legado; não é a opção recomendada para uma instalação nova de uso diário.
 
+## Situação nesta máquina
+
+Na última coleta, este computador estava executando Windows 10 Pro de 64 bits, versão 10.0.19045 (build 19045). A data de instalação reportada pelo WMI foi 17/06/2025.
+
 ## Situação do suporte
 
 O suporte padrão do Windows 10 terminou em **14 de outubro de 2025**. O sistema continua funcionando, mas, sem participação no programa aplicável de Atualizações de Segurança Estendidas (ESU), deixa de receber atualizações de segurança e assistência padrão da Microsoft.
