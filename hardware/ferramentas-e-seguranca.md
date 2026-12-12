@@ -1,6 +1,6 @@
 # Ferramentas e segurança para manutenção
 
-**Status:** PLANEJADO
+**Status:** GUIA BASE — lista definitiva de ferramentas depende dos componentes e do tipo de manutenção.
 
 ## Segurança obrigatória
 
@@ -12,6 +12,7 @@
 6. Trabalhar em superfície limpa, seca e estável.
 7. Utilizar medidas adequadas contra descarga eletrostática.
 8. Fotografar o interior antes de desconectar qualquer cabo.
+9. Consultar os manuais da placa-mãe, gabinete, GPU, cooler e fonte antes de desmontar.
 
 **Nunca abrir a fonte de alimentação.** Componentes internos podem manter cargas perigosas mesmo desconectados.
 
@@ -25,4 +26,4 @@
 - Pulseira ou tapete antiestático corretamente utilizados.
 - Recipientes para separar parafusos.
 
-A lista final deve considerar o gabinete e os componentes identificados.
+A lista final deve considerar os modelos pendentes de fonte, cooler, ventoinhas e as revisões exatas da placa-mãe e da GPU.
