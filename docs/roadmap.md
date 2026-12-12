@@ -16,6 +16,8 @@ Este roadmap separa o que já possui documentação inicial do que ainda precisa
 - [x] Atualizar o inventário com CPU, GPU, placa-mãe, RAM, armazenamento, gabinete, monitores e periféricos identificados.
 - [x] Registrar sistema operacional, BIOS, UEFI, Secure Boot, TPM, rede e áudio.
 - [x] Registrar leituras preliminares de sensores e saúde dos discos, com ressalvas sobre a duração da amostra.
+- [x] Revisar referências de CPU, GPU e placa-mãe com páginas oficiais dos fabricantes.
+- [x] Alinhar os guias de desempenho, backup, dual boot e manutenção ao hardware já conhecido.
 
 ## Próximas etapas — podem ser desenvolvidas sem acesso ao computador
 
@@ -36,9 +38,10 @@ Este roadmap separa o que já possui documentação inicial do que ainda precisa
 ## Depende de acesso ao computador
 
 - [x] Identificar CPU exata.
-- [x] Identificar placa-mãe e modelo reportado pelo sistema.
+- [x] Identificar o modelo da placa-mãe.
 - [x] Identificar modelo exato da RTX 4070.
 - [x] Identificar RAM: módulos, capacidade, frequência configurada e canais.
+- [ ] Confirmar a revisão física da placa-mãe e da GPU.
 - [ ] Identificar fonte, modelo exato do cooler e ventoinhas do gabinete.
 - [x] Identificar SSD e HD por modelo e capacidade.
 - [x] Identificar os dois monitores, resolução e taxas máximas reportadas.
@@ -49,13 +52,13 @@ Este roadmap separa o que já possui documentação inicial do que ainda precisa
 - [ ] Atualizar leituras SMART dos dois discos.
 - [ ] Identificar fonte de alimentação pela etiqueta externa, sem abri-la.
 - [ ] Identificar modelo exato do cooler AMD e quantidade/modelos/orientação das ventoinhas.
-- [ ] Criar procedimentos personalizados de desmontagem, limpeza e remontagem.
+- [ ] Criar procedimentos personalizados de desmontagem, limpeza e remontagem depois de consultar manuais exatos.
 
 ## Dependências e bloqueios de segurança
 
-Não escrever a sequência definitiva de remoção do cooler, GPU, placa-mãe ou cabos antes de identificar os modelos e consultar os manuais correspondentes.
+Não escrever a sequência definitiva de remoção do cooler, GPU, placa-mãe ou cabos antes de identificar os modelos e revisões e consultar os manuais correspondentes.
 
-Não definir layout de partições nem scripts de instalação destrutivos antes de conhecer a capacidade dos discos, a estratégia de sistemas operacionais e o estado do backup.
+Não definir layout de partições nem scripts de instalação destrutivos antes de conhecer a capacidade dos discos, a estratégia de sistemas operacionais, o estado do BitLocker e a condição do backup.
 
 Não assumir que dual boot entre Bazzite e outra distribuição Linux é suportado da mesma forma que dual boot com Windows. Confirmar cada cenário na documentação oficial do Bazzite.
 
