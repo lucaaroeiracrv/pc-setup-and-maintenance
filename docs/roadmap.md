@@ -13,6 +13,9 @@ Este roadmap separa o que já possui documentação inicial do que ainda precisa
 - [x] Criar documentos iniciais de planejamento de dual boot e instalação de programas.
 - [x] Criar documentos iniciais de backup de arquivos, saves e Wallpaper Engine.
 - [x] Criar documentos-base de inventário, segurança e manutenção física.
+- [x] Atualizar o inventário com CPU, GPU, placa-mãe, RAM, armazenamento, gabinete, monitores e periféricos identificados.
+- [x] Registrar sistema operacional, BIOS, UEFI, Secure Boot, TPM, rede e áudio.
+- [x] Registrar leituras preliminares de sensores e saúde dos discos, com ressalvas sobre a duração da amostra.
 
 ## Próximas etapas — podem ser desenvolvidas sem acesso ao computador
 
@@ -32,18 +35,21 @@ Este roadmap separa o que já possui documentação inicial do que ainda precisa
 
 ## Depende de acesso ao computador
 
-- [ ] Identificar CPU exata.
-- [ ] Identificar placa-mãe e revisão.
-- [ ] Identificar modelo exato da RTX 4070.
-- [ ] Identificar RAM: módulos, slots, frequência e timings.
-- [ ] Identificar fonte, gabinete, cooler e ventoinhas.
-- [ ] Identificar SSD e HD por modelo e capacidade.
-- [ ] Identificar monitor, resolução e taxa de atualização (144 Hz ou 180 Hz a confirmar).
-- [ ] Verificar TPM 2.0, UEFI, Secure Boot e BitLocker.
-- [ ] Fotografar o interior do gabinete antes de qualquer desmontagem.
-- [ ] Localizar os manuais exatos dos componentes.
+- [x] Identificar CPU exata.
+- [x] Identificar placa-mãe e modelo reportado pelo sistema.
+- [x] Identificar modelo exato da RTX 4070.
+- [x] Identificar RAM: módulos, capacidade, frequência configurada e canais.
+- [ ] Identificar fonte, modelo exato do cooler e ventoinhas do gabinete.
+- [x] Identificar SSD e HD por modelo e capacidade.
+- [x] Identificar os dois monitores, resolução e taxas máximas reportadas.
+- [x] Verificar TPM 2.0, UEFI e Secure Boot.
+- [ ] Confirmar estado do BitLocker e registrar chaves de recuperação somente em local privado, nunca no Git.
+- [ ] Confirmar XMP/DOCP no BIOS e investigar por que a RAM está configurada a 2400 MT/s.
+- [ ] Fazer nova coleta térmica prolongada da CPU; a amostra anterior foi curta demais para diagnóstico.
+- [ ] Atualizar leituras SMART dos dois discos.
+- [ ] Identificar fonte de alimentação pela etiqueta externa, sem abri-la.
+- [ ] Identificar modelo exato do cooler AMD e quantidade/modelos/orientação das ventoinhas.
 - [ ] Criar procedimentos personalizados de desmontagem, limpeza e remontagem.
-- [ ] Medir desempenho, temperaturas e estabilidade antes das otimizações.
 
 ## Dependências e bloqueios de segurança
 
@@ -53,4 +59,6 @@ Não definir layout de partições nem scripts de instalação destrutivos antes
 
 Não assumir que dual boot entre Bazzite e outra distribuição Linux é suportado da mesma forma que dual boot com Windows. Confirmar cada cenário na documentação oficial do Bazzite.
 
-Não publicar fotos que revelem números de série, etiquetas com identificadores ou informações privadas.
+Não publicar fotos que revelem números de série, UUID, endereços MAC, chaves de recuperação ou informações privadas.
+
+As leituras de temperatura e SMART registradas no inventário são históricas e pontuais. Atualizá-las antes de tomar decisões de manutenção.
