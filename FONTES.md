@@ -7,6 +7,7 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 - [Download do Windows 11](https://www.microsoft.com/pt-br/software-download/windows11)
 - [Maneiras de instalar o Windows 11](https://support.microsoft.com/pt-br/windows/deployment/install-upgrade/ways-to-install-windows-11)
 - [Requisitos do Windows 11](https://learn.microsoft.com/pt-br/windows/whats-new/windows-11-requirements)
+- [Processadores AMD compatíveis com Windows 11](https://learn.microsoft.com/pt-br/windows-hardware/design/minimum/supported/windows-11-supported-amd-processors)
 - [Download do Windows 10](https://www.microsoft.com/pt-br/software-download/windows10)
 - [Fim do suporte ao Windows 10](https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025)
 - [ESU do Windows 10 para consumidores: requisitos e inscrição](https://www.microsoft.com/pt-br/windows/extended-security-updates)
@@ -27,6 +28,7 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 - [Download Desktop](https://ubuntu.com/download/desktop)
 - [Documentação do Ubuntu Desktop](https://ubuntu.com/desktop/docs/)
 - [Tutorial de instalação do Ubuntu Desktop](https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop/)
+- [Instalar Ubuntu em dual boot](https://ubuntu.com/os/docs/latest/how-to/installation/dual-boot/)
 - [Documentação sobre BitLocker durante a instalação](https://ubuntu.com/desktop/docs/en/latest/how-to/installation/bitlocker-during-installation/)
 - [Documentação sobre Intel RST durante a instalação](https://ubuntu.com/desktop/docs/en/latest/how-to/installation/intel-rst-during-installation/)
 
@@ -64,10 +66,17 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 ## Hardware e drivers
 
 - [AMD Support](https://www.amd.com/pt/support)
+- [AMD Ryzen 9 5900X — especificações oficiais](https://www.amd.com/pt/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900x.html)
+- [Gigabyte B550M DS3H AC R2 — suporte Rev. 1.0](https://www.gigabyte.com/br/Motherboard/B550M-DS3H-AC-R2-rev-10/support)
+- [Gigabyte B550M DS3H AC R2 — suporte Rev. 1.2](https://www.gigabyte.com/br/Motherboard/B550M-DS3H-AC-R2-rev-12/support)
+- [Gigabyte RTX 4070 WINDFORCE OC 12G — Rev. 1.0](https://www.gigabyte.com/br/Graphics-Card/GV-N4070WF3OC-12GD-rev-10/sp)
+- [Gigabyte RTX 4070 WINDFORCE OC 12G — Rev. 1.1](https://www.gigabyte.com/Graphics-Card/GV-N4070WF3OC-12GD-rev-11/sp)
 - [NVIDIA GeForce Drivers](https://www.nvidia.com/pt-br/geforce/drivers/)
 - [CPU-Z](https://www.cpuid.com/softwares/cpu-z.html)
 - [HWiNFO](https://www.hwinfo.com/download/)
 - [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards)
+
+**Atenção:** as revisões da placa-mãe e da GPU instaladas ainda precisam ser identificadas fisicamente. Use a página de suporte correspondente à revisão exata; não selecione BIOS ou instrução apenas pelo nome comercial.
 
 ## Critérios para novas fontes
 
@@ -78,4 +87,5 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 5. Não publicar links para ISOs de terceiros quando existe download oficial.
 6. Não tratar resultados de fóruns ou tutoriais comunitários como substitutos da documentação oficial; quando forem úteis, identificá-los claramente como fontes complementares.
 
+**Última conferência das referências de hardware desta máquina:** 11 de dezembro de 2026.  
 **Última conferência dos links e das informações de suporte do Windows 10:** 8 de dezembro de 2026.
