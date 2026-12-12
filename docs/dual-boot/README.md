@@ -47,4 +47,4 @@ Seguir o guia oficial específico do Bazzite. Não presumir que o fluxo de GRUB/
 - [ ] Definir em qual disco ficará cada sistema e onde ficará o backup.
 - [ ] Testar a recuperação do backup antes de particionar.
 
-Fontes: [Linux Mint multi-boot](https://linuxmint-installation-guide.readthedocs.io/en/latest/multiboot.html), [Ubuntu dual boot](https://ubuntu.com/os/docs/latest/how-to/installation/dual-boot/), [Arch Wiki](https://wiki.archlinux.org/title/Dual_boot), [Bazzite dual boot/instalação](https://docs.bazzite.gg/General/Installation_Guide/install-guide/).
+Fontes: [Linux Mint multi-boot](https://linuxmint-installation-guide.readthedocs.io/en/latest/multiboot.html), [Ubuntu dual boot](https://ubuntu.com/os/docs/latest/how-to/installation/dual-boot/), [Arch Wiki](https://wiki.archlinux.org/title/Dual_boot), [Bazzite dual boot](https://docs.bazzite.gg/General/Installation_Guide/dual_boot_setup_guide/).
