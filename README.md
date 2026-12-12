@@ -2,15 +2,15 @@
 
 Manual pessoal para instalação de sistemas operacionais, dual boot, montagem e manutenção física, backup, recuperação de dados, instalação de programas e otimização do computador.
 
-> **Status:** estrutura inicial e primeiros guias de instalação disponíveis. O inventário do computador foi atualizado com os componentes identificados; fonte, modelo exato do cooler e ventoinhas ainda dependem de confirmação.
+> **Status:** estrutura inicial e primeiros guias de instalação disponíveis. O inventário do computador foi atualizado com os componentes identificados; fonte, modelo exato do cooler, ventoinhas e revisões físicas da placa-mãe e da GPU ainda dependem de confirmação.
 
 ## Computador — inventário resumido
 
 | Componente | Informação identificada | Estado |
 |---|---|---|
-| CPU | AMD Ryzen 9 5900X (12C/24T) | Identificado |
-| GPU | Gigabyte GeForce RTX 4070 WINDFORCE OC 12G (12 GB GDDR6X) | Identificada |
-| Placa-mãe | Gigabyte B550M DS3H AC R2 | Identificada |
+| CPU | AMD Ryzen 9 5900X (12C/24T; boost oficial até 4,8 GHz) | Identificado |
+| GPU | Gigabyte GeForce RTX 4070 WINDFORCE OC 12G (12 GB GDDR6X) | Modelo identificado; revisão física pendente |
+| Placa-mãe | Gigabyte B550M DS3H AC R2 | Modelo identificado; revisão física pendente |
 | RAM | 16 GB DDR4 Kingston (2 × 8 GB, dual-channel) | Identificada; operando a 2400 MT/s na coleta |
 | SSD | WD Green SN350 NVMe 1 TB | Identificado |
 | HD | WDC WD10EADS 1 TB | Identificado |
@@ -27,6 +27,8 @@ Manual pessoal para instalação de sistemas operacionais, dual boot, montagem e
 | Sistema atual | Windows 10 Pro 64 bits, build 19045 | Identificado |
 
 Consulte o [inventário detalhado](hardware/inventario.md) para BIOS, conectividade, drivers, armazenamento, sensores, pendências e observações de segurança.
+
+**Atenção:** revisões físicas da placa-mãe e da GPU ainda não foram confirmadas. Não usar um manual, BIOS, cabo ou adaptador específico de revisão antes de identificar a versão impressa no componente.
 
 **Regra de documentação:** não presumir modelos ou especificações ausentes. Usar PENDENTE DE IDENTIFICAÇÃO até obter informações verificáveis.
 
@@ -101,4 +103,4 @@ Os guias de instalação são pontos de partida. Eles não substituem a conferê
 
 ## Estado do projeto
 
-Os guias iniciais de Windows 11, Windows 10, Linux Mint, Ubuntu, Arch Linux e Bazzite estão disponíveis. O inventário de hardware foi atualizado com os dados já identificados. A documentação detalhada de dual boot, instalação automatizada de programas, otimização e diagnóstico ainda será desenvolvida. Os procedimentos físicos personalizados dependem da identificação dos componentes pendentes e da consulta aos manuais correspondentes.
+Os guias iniciais de Windows 11, Windows 10, Linux Mint, Ubuntu, Arch Linux e Bazzite estão disponíveis. O inventário de hardware foi atualizado com os dados já identificados. A documentação detalhada de dual boot, instalação automatizada de programas, otimização e diagnóstico ainda será desenvolvida. Os procedimentos físicos personalizados dependem da confirmação dos componentes e revisões ainda pendentes e da consulta aos manuais correspondentes.
