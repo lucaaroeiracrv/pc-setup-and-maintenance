@@ -2,26 +2,33 @@
 
 Manual pessoal para instalação de sistemas operacionais, dual boot, montagem e manutenção física, backup, recuperação de dados, instalação de programas e otimização do computador.
 
-> **Status:** estrutura inicial e primeiros guias de instalação disponíveis. Os procedimentos específicos de hardware e de particionamento permanecem pendentes até a identificação dos modelos exatos e a definição do cenário de instalação.
+> **Status:** estrutura inicial e primeiros guias de instalação disponíveis. O inventário do computador foi atualizado com os componentes identificados; fonte, modelo exato do cooler e ventoinhas ainda dependem de confirmação.
 
-## Computador — informações conhecidas
+## Computador — inventário resumido
 
-| Componente | Informação | Estado |
+| Componente | Informação identificada | Estado |
 |---|---|---|
-| GPU | NVIDIA GeForce RTX 4070 | Modelo do fabricante pendente |
-| CPU | AMD Ryzen 7, provável série 5000 | Modelo exato pendente |
-| RAM | 16 GB | Módulos, frequência e canais pendentes |
-| Placa-mãe | Não identificada | Pendente |
-| Fonte | Não identificada | Pendente |
-| Gabinete | Não identificado | Pendente |
-| Cooler | Não identificado | Pendente |
-| SSD | Disco atual do sistema | Modelo/capacidade pendentes |
-| HD | Destinado a arquivos pessoais e backups | Modelo/capacidade pendentes |
-| Monitor | 144 Hz ou 180 Hz (a confirmar) | Modelo/resolução pendentes |
-| Sistema atual | Windows 10 | Confirmado pelo proprietário |
-| Sistemas desejados | Windows 11, Windows 10, Linux Mint, Ubuntu, Arch Linux e Bazzite | Em documentação |
+| CPU | AMD Ryzen 9 5900X (12C/24T) | Identificado |
+| GPU | Gigabyte GeForce RTX 4070 WINDFORCE OC 12G (12 GB GDDR6X) | Identificada |
+| Placa-mãe | Gigabyte B550M DS3H AC R2 | Identificada |
+| RAM | 16 GB DDR4 Kingston (2 × 8 GB, dual-channel) | Identificada; operando a 2400 MT/s na coleta |
+| SSD | WD Green SN350 NVMe 1 TB | Identificado |
+| HD | WDC WD10EADS 1 TB | Identificado |
+| Fonte | Modelo e potência não identificados | Pendente |
+| Gabinete | Thermaltake View 27 | Identificado |
+| Cooler CPU | Cooler AMD com ventoinha; modelo exato desconhecido | Parcial |
+| Ventoinhas do gabinete | Modelos e quantidade não confirmados | Pendente |
+| Monitor 1 | LG UltraGear 27GS60F-B, 1920 × 1080, até 180 Hz | Identificado |
+| Monitor 2 | Dell 2208WFP, 1680 × 1050, até 75 Hz | Identificado |
+| Mouse | Logitech G305 LIGHTSPEED | Identificado |
+| Teclado | Acer Predator Aethon 303 | Identificado |
+| Headset | HyperX Cloud Stinger 2 (P2) | Identificado |
+| Fone Bluetooth | Samsung Galaxy Buds FE | Identificado |
+| Sistema atual | Windows 10 Pro 64 bits, build 19045 | Identificado |
 
-**Regra de documentação:** não presumir modelos ou especificações ausentes. Usar `PENDENTE DE IDENTIFICAÇÃO` até obter informações verificáveis.
+Consulte o [inventário detalhado](hardware/inventario.md) para BIOS, conectividade, drivers, armazenamento, sensores, pendências e observações de segurança.
+
+**Regra de documentação:** não presumir modelos ou especificações ausentes. Usar PENDENTE DE IDENTIFICAÇÃO até obter informações verificáveis.
 
 ## Escopo
 
@@ -63,37 +70,21 @@ Manual pessoal para instalação de sistemas operacionais, dual boot, montagem e
 
 ## Estrutura do repositório
 
-```text
-pc-setup-and-maintenance/
-├── .github/
-│   └── ISSUE_TEMPLATE/
-├── config/
-│   ├── hardware.md
-│   └── programas-windows.json.example
-├── docs/
-│   ├── backup-e-recuperacao/
-│   ├── desempenho/
-│   ├── diagnostico/                 # a desenvolver
-│   ├── dual-boot/
-│   ├── instalacao-de-programas/
-│   ├── sistemas-operacionais/
-│   └── roadmap.md
-├── hardware/
-├── scripts/
-│   ├── linux/                       # a desenvolver
-│   └── windows/                     # a desenvolver
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── FONTES.md
-└── README.md
-```
+- .github/ — modelos de issues.
+- config/ — configuração local e exemplo de catálogo de programas.
+- docs/ — sistemas operacionais, dual boot, backup, desempenho, instalação de programas e roadmap.
+- hardware/ — inventário, desmontagem, ferramentas, limpeza, montagem e testes.
+- scripts/ — automações planejadas.
+- CHANGELOG.md — histórico de alterações.
+- FONTES.md — fontes oficiais.
+- README.md — índice principal.
 
 ## Comece por aqui
 
 1. Leia [o roadmap](docs/roadmap.md) para entender o que já está documentado e o que ainda depende de informações do computador.
 2. Consulte [o guia de escolha do sistema operacional](docs/sistemas-operacionais/00-escolhendo-o-sistema.md) antes de decidir qual sistema instalar.
 3. Antes de formatar ou particionar qualquer disco, siga [a preparação de backup](docs/backup-e-recuperacao/preparacao.md) e confirme que os arquivos podem ser restaurados.
-4. Preencha [o inventário de hardware](hardware/inventario.md) quando tiver acesso ao computador.
+4. Consulte o [inventário de hardware](hardware/inventario.md) e atualize-o quando houver troca de componentes.
 5. Consulte as [fontes oficiais](FONTES.md) e os manuais exatos antes de executar procedimentos dependentes de versão ou modelo.
 
 Os guias de instalação são pontos de partida. Eles não substituem a conferência das instruções oficiais no dia da instalação e não definem um layout de partições para este computador.
@@ -101,7 +92,7 @@ Os guias de instalação são pontos de partida. Eles não substituem a conferê
 ## Segurança
 
 - Faça backup verificado antes de particionar, formatar ou redimensionar discos.
-- Identifique discos por modelo e capacidade; nunca confie apenas em letras como `C:` ou `D:`.
+- Identifique discos por modelo e capacidade; nunca confie apenas em letras de unidade.
 - Não envie saves, documentos, logs privados, números de série, chaves de recuperação ou dados pessoais ao GitHub.
 - Não abra a fonte de alimentação.
 - Não use scripts de otimização agressivos nem comandos destrutivos sem revisão e confirmação explícita.
@@ -110,4 +101,4 @@ Os guias de instalação são pontos de partida. Eles não substituem a conferê
 
 ## Estado do projeto
 
-Os guias iniciais de Windows 11, Windows 10, Linux Mint, Ubuntu, Arch Linux e Bazzite estão disponíveis. A documentação detalhada de dual boot, instalação automatizada de programas, otimização e diagnóstico ainda será desenvolvida. Os procedimentos físicos personalizados dependem da identificação exata dos componentes.
+Os guias iniciais de Windows 11, Windows 10, Linux Mint, Ubuntu, Arch Linux e Bazzite estão disponíveis. O inventário de hardware foi atualizado com os dados já identificados. A documentação detalhada de dual boot, instalação automatizada de programas, otimização e diagnóstico ainda será desenvolvida. Os procedimentos físicos personalizados dependem da identificação dos componentes pendentes e da consulta aos manuais correspondentes.
