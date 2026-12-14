@@ -1,13 +1,12 @@
 # Escolhendo o sistema operacional
 
-**Status:** PLANEJADO
+**Status:** comparação inicial; confirmar suporte, versões e compatibilidade no dia da instalação.
 
-Este projeto documentará seis famílias/edições de sistema:
+Este projeto documenta cinco opções de sistema operacional:
 
 | Sistema | Perfil | Observações iniciais |
 |---|---|---|
-| Windows 11 | Windows principal | Opção padrão para compatibilidade geral com jogos e aplicativos Windows. |
-| Windows 10 | Windows legado | Suporte convencional encerrado em 14/10/2025; avaliar ESU e necessidade real. |
+| Windows 11 | Windows principal | Opção para compatibilidade geral com jogos e aplicativos Windows. |
 | Linux Mint | Desktop Linux | Base Ubuntu, foco em desktop tradicional. |
 | Ubuntu | Desktop e desenvolvimento | Ecossistema amplo e documentação extensa. |
 | Arch Linux | Usuários avançados | Instalação e manutenção mais manuais; rolling release. |
@@ -19,7 +18,7 @@ Este projeto documentará seis famílias/edições de sistema:
 - GPU NVIDIA GeForce RTX 4070 Gigabyte.
 - 16 GB de RAM DDR4.
 - Inicialização UEFI, TPM 2.0 reportado e Secure Boot habilitado na coleta.
-- Windows 10 Pro atualmente instalado.
+- Sistema instalado registrado no inventário: Windows 10 Pro. O plano de migração é avaliar Windows 11 ou uma das opções Linux listadas neste guia.
 
 A presença de GPU NVIDIA deve ser considerada na comparação entre distribuições, especialmente na seleção da imagem do Bazzite e na instalação/configuração dos drivers. A temperatura da CPU e a configuração atual da RAM também devem ser registradas como linha de base antes de comparar desempenho.
 
@@ -40,4 +39,5 @@ Não declarar uma distribuição universalmente melhor. Registrar testes e limit
 
 ## Links
 
-Consultar [FONTES.md](../../FONTES.md) para os downloads e guias oficiais.
+- [Manual de Formatação](../manuais/manual-formatacao.md)
+- [FONTES.md](../../FONTES.md) — downloads e guias oficiais.

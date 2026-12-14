@@ -1,15 +1,15 @@
-# Preparação do backup antes de formatar
+# Preparação do backup antes de reinstalar ou alterar sistemas
 
-**Objetivo:** copiar tudo o que precisa ser preservado do SSD para o HD ou para outro dispositivo antes de apagar o SSD e instalar o Windows 11 25H2.
+**Objetivo:** preservar os arquivos e dados necessários antes de formatar, reinstalar ou redimensionar qualquer disco.
 
 **Status:** procedimento documentado; a execução e a validação do backup ainda precisam ser feitas no computador.
 
-## Discos deste computador
+## Armazenamento identificado
 
-| Disco | Modelo | Uso neste procedimento |
+| Disco | Modelo | Uso previsto |
 |---|---|---|
-| SSD NVMe | WD Green SN350, 1 TB | Será apagado por completo para receber o Windows. |
-| HDD SATA | WDC WD10EADS-00L5B1, 1 TB | Destino temporário dos arquivos durante a formatação. |
+| SSD NVMe | WD Green SN350, 1 TB | Unidade atual do sistema; poderá ser reinstalada ou redimensionada conforme o cenário escolhido. |
+| HDD SATA | WDC WD10EADS-00L5B1, 1 TB | Destino temporário de backup, desde que sua condição seja verificada. |
 
 Na coleta anterior, o HDD apresentava 27.745 horas de funcionamento. A leitura SMART daquela ocasião não indicava setores realocados, pendentes ou incorrigíveis, mas era apenas uma amostra e não garante que o disco esteja livre de falhas.
 
@@ -17,9 +17,9 @@ Na coleta anterior, o HDD apresentava 27.745 horas de funcionamento. A leitura S
 
 ## Regra principal
 
-**Não copie os arquivos para outra pasta do próprio SSD que será formatado.** Tudo o que precisa sobreviver deve estar no HDD ou em outro dispositivo que não será apagado.
+**Não copie arquivos para outra partição do mesmo disco que será formatado ou reparticionado.** Tudo o que precisa sobreviver deve estar em outro disco ou dispositivo que não será alterado.
 
-A letra da unidade pode mudar depois da reinstalação. Os exemplos usam D: apenas como referência. Identifique o HDD pelo modelo e pela capacidade antes de copiar ou restaurar arquivos.
+A letra da unidade pode mudar depois da reinstalação. Os exemplos usam D: apenas como referência. Identifique o HDD pelo modelo e capacidade antes de copiar ou restaurar arquivos.
 
 ## Estrutura recomendada no HDD
 
@@ -31,6 +31,7 @@ HDD/
     ├── Documentos/
     ├── Imagens/
     ├── Videos/
+    ├── Audios/
     ├── Projetos/
     ├── Saves/
     │   ├── Ludusavi/
@@ -44,7 +45,7 @@ HDD/
     └── Outros/
 ~~~
 
-Não é necessário criar uma pasta para instaladores manuais: a estratégia escolhida é guardar somente a lista JSON exportada pelo WinGet e deixar o WinGet localizar os pacotes novamente após a instalação.
+Não é necessário criar uma pasta para instaladores manuais: para Windows, a estratégia é guardar somente a lista JSON exportada pelo WinGet. Em outros sistemas operacionais, a reinstalação seguirá os gerenciadores de pacotes correspondentes.
 
 ## 1. Copiar arquivos pessoais
 
@@ -53,12 +54,13 @@ Copie para as pastas correspondentes, conforme existirem:
 - Área de Trabalho.
 - Documentos, incluindo trabalhos, PDFs, arquivos do Word e materiais da faculdade.
 - Downloads, verificando se há arquivos importantes.
-- Imagens e Fotos.
+- Imagens e fotos.
 - Vídeos.
-- Projetos de programação que ainda não estejam sincronizados ou enviados para o GitHub.
+- Músicas e áudios.
+- Projetos de programação que ainda não estejam sincronizados ou enviados ao GitHub.
 - Outros arquivos pessoais armazenados em locais personalizados.
 
-Não presuma que tudo está dentro das pastas padrão do Windows. Confira também outras unidades, pastas de trabalho e diretórios criados manualmente.
+Não presuma que tudo está dentro das pastas padrão do sistema. Confira também outras unidades, pastas de trabalho e diretórios criados manualmente.
 
 Para projetos Git, confirme se as alterações importantes foram commitadas e enviadas ao remoto. O GitHub não substitui o backup de arquivos locais não versionados, bancos de dados, arquivos .env, configurações ou outros dados ignorados pelo Git.
 
@@ -96,11 +98,11 @@ Depois:
 
 1. Leia os avisos exibidos pelo comando.
 2. Abra programas.json e confira os pacotes incluídos.
-3. O WinGet pode não conseguir associar alguns programas instalados a um pacote disponível; eles serão avisados e não entram automaticamente no arquivo.
+3. O WinGet pode não conseguir associar um programa instalado a um pacote disponível; ele avisa e não inclui os pacotes sem correspondência.
 4. Remova do JSON os programas que não deseja reinstalar.
 5. Guarde uma segunda cópia do JSON.
 
-O arquivo JSON não contém os instaladores nem as configurações dos programas. Após a instalação do Windows, o WinGet procurará os pacotes nas fontes configuradas e tentará instalá-los. Consulte [Instalação de programas com WinGet](../instalacao-de-programas/README.md).
+O arquivo JSON não contém os instaladores nem as configurações dos programas. Após instalar o Windows, o WinGet procurará os pacotes nas fontes configuradas e tentará instalá-los. Consulte [Instalação de programas com WinGet](../instalacao-de-programas/README.md).
 
 ## 5. Outras informações importantes
 
@@ -109,40 +111,21 @@ O arquivo JSON não contém os instaladores nem as configurações dos programas
 - Confira sincronização de favoritos, senhas e extensões do navegador.
 - Confira dados locais de aplicativos, máquinas virtuais, clientes de e-mail e ferramentas de desenvolvimento, se utilizados.
 - Para jogos como Minecraft, confira mundos, mods, resource packs e configurações.
-- Não copie indiscriminadamente Program Files, Program Files (x86), Windows ou toda a pasta AppData. Reinstale os programas e faça backup seletivo apenas dos dados/configurações realmente necessários.
+- Não copie indiscriminadamente Program Files, pastas de sistema ou toda a pasta AppData. Reinstale os programas e faça backup seletivo apenas dos dados/configurações realmente necessários.
 
-## 6. Verificar o HDD e testar o backup
+## 6. Verificar o backup
 
-Antes de confiar no HDD:
+Antes de alterar qualquer disco:
 
-1. Atualize a leitura SMART dos dois discos.
+1. Atualize a leitura SMART dos discos envolvidos.
 2. Compare os tamanhos das pastas copiadas com os originais.
 3. Abra documentos, fotos, vídeos e projetos diretamente do HDD.
-4. Confira o JSON do WinGet.
+4. Confira o JSON do WinGet, se houver instalação Windows planejada.
 5. Confira a existência dos arquivos de backup do Ludusavi, incluindo mapping.yaml nas pastas dos jogos.
 6. Confira config.json do Wallpaper Engine e, se escolhida, a cópia da Workshop.
 7. Faça uma segunda cópia dos arquivos insubstituíveis em outro dispositivo.
 8. Teste a abertura ou restauração de uma amostra dos arquivos.
 
-## 7. Sequência imediatamente antes da formatação
+**Não formatar, redimensionar ou reinstalar até que o backup tenha sido verificado e uma restauração de teste tenha funcionado.**
 
-1. Confirme que todos os itens acima foram concluídos.
-2. Desligue o computador completamente e desconecte a energia.
-3. Desconecte temporariamente o HDD WDC de 1 TB. O SSD NVMe permanece instalado.
-4. Deixe conectado o pendrive bootável do Windows 11 25H2.
-5. Faça a instalação limpa seguindo [o roteiro de formatação do Windows 11 25H2](formatacao-windows-11-25h2.md).
-
-Desconectar o HDD reduz o risco de apagar o disco errado e também impede que o instalador coloque arquivos de inicialização no HDD por engano.
-
-## 8. Depois da instalação
-
-Quando o Windows iniciar corretamente pelo SSD:
-
-1. Desligue o computador.
-2. Reconecte o HDD.
-3. Inicie o Windows e identifique o HDD pelo modelo e capacidade.
-4. Se a letra mudou, atualize os caminhos usados nos comandos e aplicativos.
-5. Se o Windows pedir para inicializar, formatar ou reparar o HDD, cancele e investigue. Não confirme essas operações sem entender a causa.
-6. Abra alguns arquivos para confirmar que os dados continuam acessíveis.
-
-**Não formatar nenhum disco até que o backup tenha sido verificado e uma restauração de teste tenha funcionado.**
+Para a instalação limpa específica do Windows 11 25H2 neste computador, consulte [Windows 11 — instalação limpa](../sistemas-operacionais/windows-11.md).

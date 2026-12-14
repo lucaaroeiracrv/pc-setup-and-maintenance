@@ -2,7 +2,7 @@
 
 Manual pessoal para instalação de sistemas operacionais, dual boot, montagem e manutenção física, backup, recuperação de dados, instalação de programas e otimização do computador.
 
-> **Status:** guias iniciais e roteiro completo de backup/formatação do Windows 11 25H2 documentados. A execução dos backups e a validação no computador ainda dependem de ação local. Fonte, modelo exato do cooler, ventoinhas e revisões físicas da placa-mãe e da GPU ainda precisam ser confirmados.
+> **Status:** os manuais operacionais de formatação e limpeza estão criados. Os guias individuais de dual boot e o mapa físico de cabos ainda precisam ser completados e validados. Fonte, modelo exato do cooler, ventoinhas e revisões físicas da placa-mãe e da GPU ainda dependem de confirmação.
 
 ## Computador — inventário resumido
 
@@ -24,7 +24,7 @@ Manual pessoal para instalação de sistemas operacionais, dual boot, montagem e
 | Teclado | Acer Predator Aethon 303 | Identificado |
 | Headset | HyperX Cloud Stinger 2 (P2) | Identificado |
 | Fone Bluetooth | Samsung Galaxy Buds FE | Identificado |
-| Sistema atual registrado | Windows 10 Pro 64 bits, build 19045 | Identificado |
+| Sistema atual registrado | Windows 10 Pro 64 bits, build 19045 | Identificado; atualizar após a reinstalação |
 
 Consulte o [inventário detalhado](hardware/inventario.md) para BIOS, conectividade, drivers, armazenamento, sensores, pendências e observações de segurança.
 
@@ -32,54 +32,43 @@ Consulte o [inventário detalhado](hardware/inventario.md) para BIOS, conectivid
 
 **Regra de documentação:** não presumir modelos ou especificações ausentes. Usar PENDENTE DE IDENTIFICAÇÃO até obter informações verificáveis.
 
-## Escopo
+## Manuais
 
-- Instalação limpa: Windows 11 e Windows 10.
-- Linux: Linux Mint, Ubuntu, Arch Linux e Bazzite Desktop.
-- Planejamento de dual boot entre Windows e cada sistema Linux, respeitando as limitações documentadas de cada projeto.
-- Inventário, desmontagem, limpeza e remontagem do hardware específico.
-- Backup de documentos, saves e configurações; reinstalação de programas com WinGet.
-- Otimização do sistema operacional, BIOS, drivers, GPU, RAM, monitor e periféricos.
-- Diagnóstico e testes de estabilidade.
+- [Índice de manuais](docs/manuais/README.md)
+- [Manual de Formatação](docs/manuais/manual-formatacao.md)
+- [Manual de Limpeza — desmontagem e montagem](docs/manuais/manual-limpeza.md)
 
-**Fora do escopo:** configurações internas de CS2, VALORANT ou outros jogos. O foco de desempenho é o computador e o sistema, não os ajustes dentro dos jogos.
-
-## Navegação
-
-### Sistemas operacionais
+## Sistemas operacionais
 
 - [Escolha do sistema operacional](docs/sistemas-operacionais/00-escolhendo-o-sistema.md)
-- [Windows 11 — instalação limpa](docs/sistemas-operacionais/windows-11.md)
-- [Windows 10 e situação de suporte](docs/sistemas-operacionais/windows-10.md)
+- [Windows 11](docs/sistemas-operacionais/windows-11.md)
 - [Linux Mint](docs/sistemas-operacionais/linux-mint.md)
 - [Ubuntu](docs/sistemas-operacionais/ubuntu.md)
 - [Arch Linux](docs/sistemas-operacionais/arch-linux.md)
 - [Bazzite](docs/sistemas-operacionais/bazzite.md)
+- [Planejamento e guias de dual boot](docs/dual-boot/README.md)
 
-### Backup, formatação e restauração
+## Guias técnicos
 
-- [Roteiro completo de formatação — Windows 11 25H2](docs/backup-e-recuperacao/formatacao-windows-11-25h2.md)
 - [Preparação do backup](docs/backup-e-recuperacao/preparacao.md)
 - [Backup e restauração de saves com Ludusavi](docs/backup-e-recuperacao/saves.md)
 - [Backup e restauração do Wallpaper Engine](docs/backup-e-recuperacao/wallpaper-engine.md)
-- [Instalação de programas com WinGet](docs/instalacao-de-programas/README.md)
-
-### Outros guias
-
-- [Planejamento de dual boot](docs/dual-boot/README.md)
+- [Instalação de programas](docs/instalacao-de-programas/README.md)
 - [Planejamento de desempenho](docs/desempenho/README.md)
 - [Scripts](scripts/README.md)
 - [Inventário de hardware](hardware/inventario.md)
 - [Ferramentas e segurança](hardware/ferramentas-e-seguranca.md)
+- [Limpeza preventiva](hardware/limpeza.md)
+- [Teste após montagem](hardware/teste-pos-montagem.md)
 - [Roadmap](docs/roadmap.md)
 - [Fontes oficiais](FONTES.md)
 
 ## Estrutura do repositório
 
 - .github/ — modelos de issues.
-- config/ — configuração local e exemplo de catálogo de programas.
-- docs/ — sistemas operacionais, dual boot, backup, desempenho, instalação de programas e roadmap.
-- hardware/ — inventário, desmontagem, ferramentas, limpeza, montagem e testes.
+- docs/manuais/ — roteiros operacionais do começo ao fim.
+- docs/ — guias técnicos de sistemas operacionais, dual boot, backup, desempenho e instalação de programas.
+- hardware/ — inventário, ferramentas, limpeza e testes de manutenção.
 - scripts/ — automações planejadas.
 - CHANGELOG.md — histórico de alterações.
 - FONTES.md — fontes oficiais.
@@ -87,21 +76,16 @@ Consulte o [inventário detalhado](hardware/inventario.md) para BIOS, conectivid
 
 ## Comece por aqui
 
-Para a formatação do Windows 11 25H2 deste computador:
-
-1. Leia o [roteiro completo de formatação](docs/backup-e-recuperacao/formatacao-windows-11-25h2.md).
-2. Conclua e valide o [backup](docs/backup-e-recuperacao/preparacao.md).
-3. Faça os backups específicos do [Ludusavi](docs/backup-e-recuperacao/saves.md) e do [Wallpaper Engine](docs/backup-e-recuperacao/wallpaper-engine.md).
-4. Exporte a lista JSON de programas com [WinGet](docs/instalacao-de-programas/README.md).
-5. Somente depois desconecte o HDD e inicie a instalação limpa no SSD.
-
-Os guias de instalação são pontos de partida. Eles não substituem a conferência das instruções oficiais no dia da instalação.
+1. Para reinstalar ou trocar o sistema, siga o [Manual de Formatação](docs/manuais/manual-formatacao.md).
+2. Para desmontar e remontar componentes, siga o [Manual de Limpeza](docs/manuais/manual-limpeza.md).
+3. Consulte os guias técnicos vinculados pelos manuais para os detalhes de cada ferramenta e componente.
+4. Atualize o inventário sempre que o hardware ou o sistema operacional mudar.
 
 ## Segurança
 
 - Faça backup verificado antes de particionar, formatar ou redimensionar discos.
 - Identifique discos por modelo e capacidade; nunca confie apenas em letras de unidade.
-- Neste procedimento, desconecte fisicamente o HDD antes de excluir as partições do SSD.
+- Desconecte fisicamente os discos que não serão alterados em instalações que apagam ou reparticionam uma unidade, sempre que possível.
 - Não envie saves, documentos, logs privados, números de série, chaves de recuperação ou dados pessoais ao GitHub.
 - Não abra a fonte de alimentação.
 - Não use scripts de otimização agressivos nem comandos destrutivos sem revisão e confirmação explícita.
@@ -110,6 +94,4 @@ Os guias de instalação são pontos de partida. Eles não substituem a conferê
 
 ## Estado do projeto
 
-Os guias iniciais de Windows 11, Windows 10, Linux Mint, Ubuntu, Arch Linux e Bazzite estão disponíveis. O processo de preparação, backup, formatação do SSD, preservação do HDD, restauração de saves e reinstalação em lote com WinGet está documentado. A execução real dos backups e testes ainda não foi realizada por este repositório.
-
-A documentação detalhada de dual boot, otimização e diagnóstico ainda será desenvolvida. Os procedimentos físicos personalizados dependem da confirmação dos componentes e revisões ainda pendentes e da consulta aos manuais correspondentes.
+Os manuais principais estão organizados. Os guias de instalação de Windows 11, Linux Mint, Ubuntu, Arch Linux e Bazzite possuem documentação inicial. Os guias individuais de dual boot ainda estão planejados e não devem ser utilizados como instruções executáveis até serem completados e validados. A execução real dos backups, instalação e testes de restauração ainda depende de ação no computador.
