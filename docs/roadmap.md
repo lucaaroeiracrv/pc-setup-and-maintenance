@@ -12,6 +12,11 @@ Este roadmap separa o que já possui documentação inicial do que ainda precisa
 - [x] Criar guia inicial de Bazzite Desktop com NVIDIA.
 - [x] Criar documentos iniciais de planejamento de dual boot e instalação de programas.
 - [x] Criar documentos iniciais de backup de arquivos, saves e Wallpaper Engine.
+- [x] Criar roteiro operacional de formatação limpa do Windows 11 25H2, com preservação do HDD.
+- [x] Detalhar backup e restauração de saves com Ludusavi, incluindo Steam Cloud e caminhos de usuário.
+- [x] Detalhar backup de config.json, playlists e arquivos Steam Workshop do Wallpaper Engine.
+- [x] Documentar exportação e importação em lote de programas com WinGet.
+- [x] Atualizar README e navegação para o fluxo de preparação, formatação e restauração.
 - [x] Criar documentos-base de inventário, segurança e manutenção física.
 - [x] Atualizar o inventário com CPU, GPU, placa-mãe, RAM, armazenamento, gabinete, monitores e periféricos identificados.
 - [x] Registrar sistema operacional, BIOS, UEFI, Secure Boot, TPM, rede e áudio.
@@ -27,7 +32,7 @@ Este roadmap separa o que já possui documentação inicial do que ainda precisa
 - [ ] Desenvolver guias separados de dual boot Windows + Linux Mint, Windows + Ubuntu e Windows + Arch Linux.
 - [ ] Aprofundar o guia de dual boot com Bazzite respeitando os cenários oficialmente documentados pelo projeto.
 - [ ] Criar guia de particionamento explicativo, sem definir tamanhos ou discos até o inventário estar completo.
-- [ ] Desenvolver os guias de instalação de programas para WinGet, APT/Flatpak, pacman/AUR e Bazzite.
+- [ ] Desenvolver os guias de instalação de programas para APT/Flatpak, pacman/AUR e Bazzite.
 - [ ] Criar listas de programas e modelos de configuração para cada sistema.
 - [ ] Desenvolver guias de desempenho por sistema operacional, BIOS, NVIDIA, AMD, memória, monitor e periféricos.
 - [ ] Criar procedimentos de medição de FPS, frame time, 1% lows, latência, temperatura e estabilidade.
@@ -50,6 +55,11 @@ Este roadmap separa o que já possui documentação inicial do que ainda precisa
 - [ ] Confirmar XMP/DOCP no BIOS e investigar por que a RAM está configurada a 2400 MT/s.
 - [ ] Fazer nova coleta térmica prolongada da CPU; a amostra anterior foi curta demais para diagnóstico.
 - [ ] Atualizar leituras SMART dos dois discos.
+- [ ] Executar e validar o backup no HDD e em uma segunda cópia.
+- [ ] Executar a instalação limpa do Windows 11 25H2.
+- [ ] Testar a restauração real de saves com Ludusavi.
+- [ ] Testar a restauração real de configurações e wallpapers do Wallpaper Engine.
+- [ ] Testar a exportação/importação do catálogo WinGet e registrar pacotes não reconhecidos.
 - [ ] Identificar fonte de alimentação pela etiqueta externa, sem abri-la.
 - [ ] Identificar modelo exato do cooler AMD e quantidade/modelos/orientação das ventoinhas.
 - [ ] Criar procedimentos personalizados de desmontagem, limpeza e remontagem depois de consultar manuais exatos.
@@ -57,6 +67,8 @@ Este roadmap separa o que já possui documentação inicial do que ainda precisa
 ## Dependências e bloqueios de segurança
 
 Não escrever a sequência definitiva de remoção do cooler, GPU, placa-mãe ou cabos antes de identificar os modelos e revisões e consultar os manuais correspondentes.
+
+Não formatar o SSD até verificar o backup, a cópia secundária dos arquivos importantes e a chave do BitLocker, se aplicável. Desconectar o HDD durante a instalação limpa reduz o risco de apagar o disco errado.
 
 Não definir layout de partições nem scripts de instalação destrutivos antes de conhecer a capacidade dos discos, a estratégia de sistemas operacionais, o estado do BitLocker e a condição do backup.
 
