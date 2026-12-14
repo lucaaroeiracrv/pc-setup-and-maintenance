@@ -12,6 +12,9 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 - [Fim do suporte ao Windows 10](https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025)
 - [ESU do Windows 10 para consumidores: requisitos e inscrição](https://www.microsoft.com/pt-br/windows/extended-security-updates)
 - [Documentação do WinGet](https://learn.microsoft.com/pt-br/windows/package-manager/winget/)
+- [WinGet — comando export](https://learn.microsoft.com/pt-br/windows/package-manager/winget/export)
+- [WinGet — comando import](https://learn.microsoft.com/pt-br/windows/package-manager/winget/import)
+- [App Installer na Microsoft Store](https://apps.microsoft.com/detail/9nblggh4nns1)
 
 > O suporte padrão do Windows 10 terminou em 14 de outubro de 2025. O programa ESU para consumidores tem requisitos próprios e fornece atualizações de segurança elegíveis até 12 de outubro de 2027; não equivale à continuidade do suporte padrão. Conferir elegibilidade e condições diretamente na página da Microsoft antes de depender do programa.
 
@@ -57,11 +60,16 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 - [Ventoy — site oficial e downloads](https://www.ventoy.net/en/download.html)
 - [Documentação Ventoy](https://www.ventoy.net/en/doc_start.html)
 
-## Backup de saves e programas
+## Backup, saves e aplicativos
 
 - [Ludusavi — repositório oficial](https://github.com/mtkennerly/ludusavi)
-- [Wallpaper Engine — backup do Steam Workshop](https://help.wallpaperengine.io/pt/steam/backup.html)
-- [Steam Support](https://help.steampowered.com/)
+- [Ludusavi — estrutura do backup](https://github.com/mtkennerly/ludusavi/blob/master/docs/help/backup-structure.md)
+- [Ludusavi — redirecionamentos de caminho](https://github.com/mtkennerly/ludusavi/blob/master/docs/help/redirects.md)
+- [Ludusavi — interface de linha de comando](https://github.com/mtkennerly/ludusavi/blob/master/docs/cli.md)
+- [Wallpaper Engine — backup da Steam Workshop](https://help.wallpaperengine.io/pt/steam/backup.html)
+- [Wallpaper Engine — resposta do desenvolvedor sobre playlists e config.json](https://steamcommunity.com/app/431960/discussions/2/3109152828492021451/)
+- [Wallpaper Engine — resposta do desenvolvedor sobre restaurar config.json e usuário do Windows](https://steamcommunity.com/app/431960/discussions/2/3469487093573886869/)
+- [Suporte Steam](https://help.steampowered.com/)
 
 ## Hardware e drivers
 
@@ -88,4 +96,5 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 6. Não tratar resultados de fóruns ou tutoriais comunitários como substitutos da documentação oficial; quando forem úteis, identificá-los claramente como fontes complementares.
 
 **Última conferência das referências de hardware desta máquina:** 11 de dezembro de 2026.  
-**Última conferência dos links e das informações de suporte do Windows 10:** 8 de dezembro de 2026.
+**Última conferência dos links e das informações de suporte do Windows 10:** 8 de dezembro de 2026.  
+**Última revisão do fluxo de backup e formatação 25H2:** 14 de dezembro de 2026.
