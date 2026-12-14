@@ -2,21 +2,16 @@
 
 As páginas abaixo são pontos de partida. Antes de executar um procedimento, confirme se a página e a instrução continuam atuais para a versão que será instalada. Quando uma instrução depender de versão, registre a data em que ela foi conferida.
 
-## Windows
+## Windows 11
 
 - [Download do Windows 11](https://www.microsoft.com/pt-br/software-download/windows11)
 - [Maneiras de instalar o Windows 11](https://support.microsoft.com/pt-br/windows/deployment/install-upgrade/ways-to-install-windows-11)
 - [Requisitos do Windows 11](https://learn.microsoft.com/pt-br/windows/whats-new/windows-11-requirements)
 - [Processadores AMD compatíveis com Windows 11](https://learn.microsoft.com/pt-br/windows-hardware/design/minimum/supported/windows-11-supported-amd-processors)
-- [Download do Windows 10](https://www.microsoft.com/pt-br/software-download/windows10)
-- [Fim do suporte ao Windows 10](https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025)
-- [ESU do Windows 10 para consumidores: requisitos e inscrição](https://www.microsoft.com/pt-br/windows/extended-security-updates)
 - [Documentação do WinGet](https://learn.microsoft.com/pt-br/windows/package-manager/winget/)
 - [WinGet — comando export](https://learn.microsoft.com/pt-br/windows/package-manager/winget/export)
 - [WinGet — comando import](https://learn.microsoft.com/pt-br/windows/package-manager/winget/import)
 - [App Installer na Microsoft Store](https://apps.microsoft.com/detail/9nblggh4nns1)
-
-> O suporte padrão do Windows 10 terminou em 14 de outubro de 2025. O programa ESU para consumidores tem requisitos próprios e fornece atualizações de segurança elegíveis até 12 de outubro de 2027; não equivale à continuidade do suporte padrão. Conferir elegibilidade e condições diretamente na página da Microsoft antes de depender do programa.
 
 ## Linux Mint
 
@@ -55,11 +50,6 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 - [rpm-ostree](https://docs.bazzite.gg/Installing_and_Managing_Software/rpm-ostree/)
 - [ujust](https://docs.bazzite.gg/Installing_and_Managing_Software/ujust/)
 
-## Pendrive multiboot
-
-- [Ventoy — site oficial e downloads](https://www.ventoy.net/en/download.html)
-- [Documentação Ventoy](https://www.ventoy.net/en/doc_start.html)
-
 ## Backup, saves e aplicativos
 
 - [Ludusavi — repositório oficial](https://github.com/mtkennerly/ludusavi)
@@ -67,8 +57,8 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 - [Ludusavi — redirecionamentos de caminho](https://github.com/mtkennerly/ludusavi/blob/master/docs/help/redirects.md)
 - [Ludusavi — interface de linha de comando](https://github.com/mtkennerly/ludusavi/blob/master/docs/cli.md)
 - [Wallpaper Engine — backup da Steam Workshop](https://help.wallpaperengine.io/pt/steam/backup.html)
-- [Wallpaper Engine — resposta do desenvolvedor sobre playlists e config.json](https://steamcommunity.com/app/431960/discussions/2/3109152828492021451/)
-- [Wallpaper Engine — resposta do desenvolvedor sobre restaurar config.json e usuário do Windows](https://steamcommunity.com/app/431960/discussions/2/3469487093573886869/)
+- [Wallpaper Engine — discussão respondida pelo desenvolvedor sobre playlists e config.json](https://steamcommunity.com/app/431960/discussions/2/3109152828492021451/)
+- [Wallpaper Engine — resposta do desenvolvedor sobre restaurar config.json e nome do usuário](https://steamcommunity.com/app/431960/discussions/2/3469487093573886869/)
 - [Suporte Steam](https://help.steampowered.com/)
 
 ## Hardware e drivers
@@ -96,5 +86,4 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 6. Não tratar resultados de fóruns ou tutoriais comunitários como substitutos da documentação oficial; quando forem úteis, identificá-los claramente como fontes complementares.
 
 **Última conferência das referências de hardware desta máquina:** 11 de dezembro de 2026.  
-**Última conferência dos links e das informações de suporte do Windows 10:** 8 de dezembro de 2026.  
-**Última revisão do fluxo de backup e formatação 25H2:** 14 de dezembro de 2026.
+**Última revisão da organização dos manuais:** 14 de dezembro de 2026.

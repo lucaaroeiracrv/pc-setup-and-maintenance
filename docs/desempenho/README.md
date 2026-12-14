@@ -1,6 +1,6 @@
 # Desempenho do computador
 
-**Status:** PLANEJADO — hardware principal identificado; medições de referência e detalhes pendentes.
+**Status:** planejamento — hardware principal identificado; medições de referência e detalhes pendentes.
 
 Objetivos: estabilidade, frame time consistente, bons 1% lows, baixa latência, temperaturas adequadas e confiabilidade.
 
@@ -15,9 +15,10 @@ Objetivos: estabilidade, frame time consistente, bons 1% lows, baixa latência, 
 
 ## Sistemas no escopo
 
-- Windows 10 Pro — sistema atualmente instalado, tratado como plataforma legada.
-- Windows 11 — instalação planejada; conferir suporte e requisitos antes da migração.
+- Windows 11 — sistema Windows de destino para a próxima instalação.
 - Linux Mint, Ubuntu, Arch Linux e Bazzite — avaliar desempenho e compatibilidade de acordo com a distribuição e o driver NVIDIA disponível.
+
+O sistema atualmente registrado na coleta de inventário é Windows 10 Pro. Atualizar essa informação depois da reinstalação.
 
 ## Pontos que precisam de uma linha de base
 

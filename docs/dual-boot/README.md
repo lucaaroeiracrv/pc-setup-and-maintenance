@@ -1,10 +1,10 @@
 # Dual boot
 
-**Status:** PLANEJADO — cenário de instalação e particionamento ainda não definidos.
+**Status:** planejamento — os guias individuais ainda precisam ser completados e validados para o hardware e os discos reais.
 
 ## Situação atual deste computador
 
-- Sistema instalado: Windows 10 Pro, 64 bits, build 19045.
+- Sistema instalado registrado: Windows 10 Pro, 64 bits, build 19045.
 - Inicialização reportada: UEFI.
 - Secure Boot: habilitado na coleta.
 - TPM 2.0: reportado pela plataforma.
@@ -13,15 +13,14 @@
 
 Não concluir que o disco esteja pronto para redimensionamento apenas porque UEFI, TPM e Secure Boot estão habilitados. Conferir BitLocker, GPT, partições, espaço disponível e backup antes de qualquer mudança.
 
-## Guias previstos
+## Combinações planejadas
 
-- Windows 11 + Linux Mint.
-- Windows 11 + Ubuntu.
-- Windows 11 + Arch Linux.
-- Windows 11 + Bazzite.
-- Windows 10 + Linux (cenário legado / recuperação da instalação atual).
+- [Windows 11 + Linux Mint](windows-11-linux-mint.md) — PLANEJADO.
+- [Windows 11 + Ubuntu](windows-11-ubuntu.md) — PLANEJADO.
+- [Windows 11 + Arch Linux](windows-11-arch.md) — PLANEJADO.
+- [Windows 11 + Bazzite](windows-11-bazzite.md) — PLANEJADO.
 
-O Windows 10 é o sistema atualmente instalado, mas seu suporte padrão terminou em 14/10/2025. Antes de manter uma instalação dual boot conectada à internet, avaliar migração para Windows 11 ou uma alternativa ainda suportada.
+Os arquivos individuais definem pré-requisitos e pontos que precisam ser pesquisados. Nenhum deles deve ser usado como tutorial de particionamento até que o procedimento esteja completo e validado.
 
 ## Regras obrigatórias
 
@@ -36,7 +35,7 @@ O Windows 10 é o sistema atualmente instalado, mas seu suporte padrão terminou
 
 ## Atenção especial ao Bazzite
 
-Seguir o guia oficial específico do Bazzite. Não presumir que o fluxo de GRUB/dual boot do Mint ou Ubuntu seja intercambiável com o Bazzite.
+Seguir o guia oficial específico do Bazzite. Não presumir que o fluxo de GRUB/dual boot do Mint ou Ubuntu seja intercambiável com o Bazzite. A documentação oficial do Bazzite deve ser conferida para o cenário exato.
 
 ## Próximas verificações obrigatórias
 
@@ -46,5 +45,6 @@ Seguir o guia oficial específico do Bazzite. Não presumir que o fluxo de GRUB/
 - [ ] Confirmar qual sistema operacional será mantido e qual será instalado.
 - [ ] Definir em qual disco ficará cada sistema e onde ficará o backup.
 - [ ] Testar a recuperação do backup antes de particionar.
+- [ ] Documentar e testar a recuperação dos dois sistemas e do gerenciador de boot.
 
 Fontes: [Linux Mint multi-boot](https://linuxmint-installation-guide.readthedocs.io/en/latest/multiboot.html), [Ubuntu dual boot](https://ubuntu.com/os/docs/latest/how-to/installation/dual-boot/), [Arch Wiki](https://wiki.archlinux.org/title/Dual_boot), [Bazzite dual boot](https://docs.bazzite.gg/General/Installation_Guide/dual_boot_setup_guide/).

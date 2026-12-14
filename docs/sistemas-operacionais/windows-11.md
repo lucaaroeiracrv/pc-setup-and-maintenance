@@ -1,8 +1,8 @@
 # Windows 11 — instalação limpa
 
-**Cenário documentado:** instalação do Windows 11 25H2 usando um pendrive bootável que já está preparado. O procedimento abaixo é voltado à formatação do SSD WD Green SN350 de 1 TB, preservando o HDD WDC de 1 TB.
+**Cenário documentado:** instalação do Windows 11 25H2 usando um pendrive bootável já preparado. O procedimento específico deste computador tem como alvo o SSD WD Green SN350 de 1 TB e preserva o HDD WDC de 1 TB.
 
-**Status:** roteiro documentado; conferir a mídia, o backup e o estado real do computador antes de executar.
+**Status:** procedimento documentado; confirmar mídia, backup e estado real do computador antes de executar.
 
 ## Compatibilidade preliminar deste computador
 
@@ -27,8 +27,10 @@ Use uma licença válida para a edição instalada. Não presuma que a ativaçã
 
 | Disco | Modelo | Destino |
 |---|---|---|
-| SSD NVMe de 1 TB | WD Green SN350 | Será apagado por completo. |
+| SSD NVMe de 1 TB | WD Green SN350 | Será apagado por completo neste cenário de instalação limpa. |
 | HDD SATA de 1 TB | WDC WD10EADS-00L5B1 | Deve permanecer intacto e desconectado durante a instalação. |
+
+Este procedimento só se aplica quando o objetivo é instalar o Windows 11 no SSD e apagar todas as partições desse SSD. Para dual boot, use o guia específico da combinação escolhida; não aplique o procedimento de apagar todas as partições.
 
 ## Antes de iniciar
 
@@ -95,10 +97,12 @@ Se o Windows pedir para inicializar, formatar ou reparar o HDD, cancele. Não co
 5. Confira o Gerenciador de Dispositivos.
 6. Confira ativação e edição do Windows.
 7. Confira resolução e taxa de atualização do monitor LG UltraGear 27GS60F-B; o monitor suporta até 180 Hz, mas a taxa precisa ser selecionada nas configurações avançadas de vídeo.
-8. Só então comece a reinstalar os programas com WinGet e restaurar saves e configurações.
+8. Quando o Windows estiver atualizado e estável, prossiga para a Etapa 4 do [Manual de Formatação](../manuais/manual-formatacao.md), que orienta a instalação dos programas.
 
-## Próximos guias
+## Referências
 
-- [Roteiro completo antes, durante e depois da formatação 25H2](../backup-e-recuperacao/formatacao-windows-11-25h2.md)
 - [Preparação do backup](../backup-e-recuperacao/preparacao.md)
-- [Instalação de programas com WinGet](../instalacao-de-programas/README.md)
+- [Escolha do sistema operacional](00-escolhendo-o-sistema.md)
+- [Manual de Formatação](../manuais/manual-formatacao.md)
+- [Baixar o Windows 11](https://www.microsoft.com/pt-br/software-download/windows11)
+- [Maneiras de instalar o Windows 11](https://support.microsoft.com/pt-br/windows/deployment/install-upgrade/ways-to-install-windows-11)
