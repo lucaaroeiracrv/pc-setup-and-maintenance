@@ -81,6 +81,8 @@ Escolha uma opção antes de particionar ou instalar.
 - [Windows 11](../sistemas-operacionais/windows-11.md)
 - [Linux Mint](../sistemas-operacionais/linux-mint.md)
 - [Ubuntu](../sistemas-operacionais/ubuntu.md)
+- [Kubuntu](../sistemas-operacionais/kubuntu.md)
+- [Xubuntu](../sistemas-operacionais/xubuntu.md)
 - [Arch Linux](../sistemas-operacionais/arch-linux.md)
 - [Bazzite](../sistemas-operacionais/bazzite.md)
 
