@@ -41,17 +41,18 @@ Siga [Backup e restauração de saves](../backup-e-recuperacao/saves.md).
 
 O Ludusavi preserva saves; não instala os jogos nem os launchers.
 
-### 1.4 — Lista de programas com WinGet
+### 1.4 — Listas de programas para reinstalação
 
-Para uma instalação Windows, exporte a lista de pacotes reconhecidos pelo WinGet. Não é necessário guardar instaladores .exe, .msi ou .zip.
+Registre os aplicativos antes de formatar, conforme o sistema que pretende instalar:
 
-Siga [Instalação de programas com WinGet](../instalacao-de-programas/README.md). O arquivo esperado é:
+- **Windows 10/11:** exporte o JSON do WinGet para `Backup_Formatacao/Programas/programas.json`.
+- **Linux Mint, Ubuntu, Kubuntu e Xubuntu:** exporte os pacotes APT e aplicativos Flatpak para arquivos de texto.
+- **Arch Linux:** exporte os pacotes explicitamente instalados e os pacotes externos/AUR.
+- **Bazzite:** registre aplicativos Flatpak, ferramentas Homebrew (se instaladas) e o estado da imagem.
 
-~~~text
-Backup_Formatacao/Programas/programas.json
-~~~
+Siga os comandos da seção [Antes de formatar — registrar os programas Linux](../instalacao-de-programas/README.md) e a seção WinGet do mesmo catálogo. Guarde todos os arquivos no disco externo/HDD, não no disco que será formatado.
 
-A exportação não garante que todos os programas instalados sejam reconhecidos. Revise os avisos e o conteúdo do JSON.
+Essas listas são inventários, não backups de instaladores, configurações, logins ou licenças. Revise os nomes e reinstale apenas o que realmente utiliza.
 
 ### 1.5 — Outros dados e verificações
 
@@ -65,7 +66,7 @@ A exportação não garante que todos os programas instalados sejam reconhecidos
 ### 1.6 — Validar o backup
 
 - Abra documentos, fotos, vídeos e projetos diretamente do destino.
-- Confira o JSON do WinGet.
+- Confira as listas de programas exportadas para o sistema que será instalado.
 - Confira os arquivos do Ludusavi e a restauração de uma amostra.
 - Confira o config.json do Wallpaper Engine e a cópia offline da Workshop, se feita.
 - Confirme que o backup está em um disco diferente daquele que será formatado.
@@ -117,9 +118,9 @@ Execute esta etapa somente depois que o sistema operacional estiver instalado e 
 Consulte [Instalação de programas por sistema](../instalacao-de-programas/README.md).
 
 - **Windows 11/10:** preparar o App Installer/WinGet e importar o arquivo programas.json do backup. No Windows 10, considere também a inscrição no ESU, se o dispositivo for elegível. Revisar os pacotes ignorados ou que falharam.
-- **Linux Mint/Ubuntu:** instalar aplicativos pelos repositórios APT e Flatpak, conforme o guia e a origem recomendada.
+- **Linux Mint/Ubuntu/Kubuntu/Xubuntu:** instalar pelo APT e Flatpak conforme o catálogo, conferindo a origem e evitando cópias duplicadas.
 - **Arch Linux:** instalar pelos repositórios oficiais com pacman; revisar PKGBUILDs antes de usar AUR.
-- **Bazzite:** priorizar Flatpak/Bazaar e os mecanismos recomendados pelo projeto.
+- **Bazzite:** priorizar Bazzite Portal, Bazaar/Flatpak, Homebrew e Distrobox; evitar instalar pacotes diretamente no host.
 
 Instale também Steam e os demais launchers que utiliza. O WinGet não reinstala jogos da Steam e não restaura configurações, logins ou licenças.
 

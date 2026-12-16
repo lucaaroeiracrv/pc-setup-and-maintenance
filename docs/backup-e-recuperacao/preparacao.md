@@ -84,7 +84,13 @@ Detalhes completos: [Backup e restauração de saves](saves.md).
 
 Detalhes e restauração: [Wallpaper Engine — backup e restauração](wallpaper-engine.md).
 
-## 4. Exportar a lista de programas com WinGet
+## 4. Registrar as listas de programas para Linux
+
+Se a próxima instalação for Linux Mint, Ubuntu, Kubuntu, Xubuntu, Arch Linux ou Bazzite, registre os pacotes e aplicativos antes de alterar o disco. Siga a seção **Antes de formatar — registrar os programas Linux** do [catálogo de instalação de programas](../instalacao-de-programas/README.md). Ela contém os comandos específicos de APT/Flatpak, pacman/AUR e Bazzite/Flatpak/Homebrew.
+
+Guarde os arquivos de texto na pasta `Backup_Formatacao/Programas` do HDD ou de outro dispositivo externo. Eles registram identificadores e origens; não contêm instaladores, configurações, senhas ou dados de programas. Revise a lista e reinstale apenas o que realmente utiliza.
+
+## 5. Exportar a lista de programas com WinGet
 
 O objetivo é guardar apenas um arquivo JSON com identificadores dos programas reconhecidos pelo WinGet, sem salvar arquivos .exe, .msi ou .zip.
 
@@ -104,7 +110,7 @@ Depois:
 
 O arquivo JSON não contém os instaladores nem as configurações dos programas. Após instalar o Windows, o WinGet procurará os pacotes nas fontes configuradas e tentará instalá-los. Consulte [Instalação de programas com WinGet](../instalacao-de-programas/README.md).
 
-## 5. Outras informações importantes
+## 6. Outras informações importantes
 
 - Verifique se o BitLocker ou a Criptografia de dispositivo está ativo. Se estiver, guarde a chave de recuperação em local privado, separado do computador e nunca no GitHub.
 - Confira ativação e licença do Windows e de programas pagos.
@@ -113,7 +119,7 @@ O arquivo JSON não contém os instaladores nem as configurações dos programas
 - Para jogos como Minecraft, confira mundos, mods, resource packs e configurações.
 - Não copie indiscriminadamente Program Files, pastas de sistema ou toda a pasta AppData. Reinstale os programas e faça backup seletivo apenas dos dados/configurações realmente necessários.
 
-## 6. Verificar o backup
+## 7. Verificar o backup
 
 Antes de alterar qualquer disco:
 
@@ -128,4 +134,4 @@ Antes de alterar qualquer disco:
 
 **Não formatar, redimensionar ou reinstalar até que o backup tenha sido verificado e uma restauração de teste tenha funcionado.**
 
-Para a instalação limpa específica do Windows 11 25H2 neste computador, consulte [Windows 11 — instalação limpa](../sistemas-operacionais/windows-11.md).
+Para a instalação limpa do Windows 10/11, consulte [Windows 10 e Windows 11](../sistemas-operacionais/windows.md).

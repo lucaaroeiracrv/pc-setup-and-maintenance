@@ -67,7 +67,7 @@ Os guias estão documentados, mas não foram executados nem validados fisicament
 
 - [Instalação de programas por sistema](docs/instalacao-de-programas/README.md)
 
-O guia reúne o procedimento de exportação/importação do WinGet e as orientações iniciais para APT, Flatpak, pacman, AUR e Bazzite.
+O guia reúne exportação das listas de pacotes antes da formatação, procedimentos de reinstalação para WinGet, APT/Flatpak, pacman/AUR e Bazzite, além de uma lista de aplicativos por categoria.
 
 ## Hardware e manutenção
 
