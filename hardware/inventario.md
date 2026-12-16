@@ -39,12 +39,14 @@ A posição física de cada monitor e qual está definido como principal não fo
 
 ## Periféricos
 
-| Tipo | Fabricante | Modelo / conexão | Estado |
-|---|---|---|---|
-| Mouse | Logitech | G305 LIGHTSPEED, sem fio 2,4 GHz com receptor USB | Confirmado pelo proprietário |
-| Teclado | Acer Predator | Aethon 303 | Confirmado pelo proprietário |
-| Headset | HyperX | Cloud Stinger 2, com fio P2 | Confirmado pelo proprietário; não confundir com Stinger 3 |
-| Fone Bluetooth | Samsung | Galaxy Buds FE | Identificado |
+| Tipo | Fabricante | Modelo / conexão |
+|---|---|---|
+| Mouse | Logitech | G305 LIGHTSPEED, sem fio 2,4 GHz com receptor USB |
+| Mouse Reserva | Corsair | G305 LIGHTSPEED, sem fio 2,4 GHz com receptor USB |
+| Teclado | Acer Predator | Aethon 303 |
+| Headset | Corsair | VOID Wireless V2 |
+| Headset Reserva | HyperX | Cloud Stinger 2, com fio P2 |
+| Fone Bluetooth | Samsung | Galaxy Buds FE |
 
 O Windows apresenta várias interfaces HID e dispositivos compostos. A quantidade de entradas no Gerenciador de Dispositivos não representa necessariamente a quantidade de periféricos físicos.
 
