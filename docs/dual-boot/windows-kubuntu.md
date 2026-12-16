@@ -174,14 +174,17 @@ Se o resumo indicar a formatação ou exclusão de qualquer partição do Window
 ## 5. Primeiro reinício e configuração inicial
 
 1. Entre no Kubuntu e instale as atualizações disponíveis pelo **Discover** ou pelo mecanismo de atualização do sistema.
-2. Abra a ferramenta de drivers adicionais disponível e confira o driver NVIDIA recomendado.
+2. Para instalar o driver NVIDIA recomendado, abra o Konsole e execute:
+
+~~~bash
+sudo ubuntu-drivers install --recommended
+~~~
+
 3. Se o driver proprietário solicitar cadastro de uma chave MOK, crie a senha solicitada e conclua o registro no próximo reinício.
 4. Confira resolução, taxa de atualização, áudio, rede e periféricos nas **Configurações do Sistema** do KDE Plasma.
 5. Reinicie e teste o menu. O GRUB deverá permitir selecionar Kubuntu ou Windows Boot Manager; o menu UEFI da placa-mãe continua sendo uma alternativa.
 
 Se o Windows não aparecer, teste primeiro o Windows Boot Manager diretamente pelo Boot Menu UEFI. Não formate a EFI.
-
-
 ## 6. Recuperar o menu de inicialização, se necessário
 
 1. Desligue e ligue o computador.

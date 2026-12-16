@@ -174,15 +174,17 @@ Se o resumo indicar a exclusão ou formatação de qualquer partição do Window
 ## 5. Primeiro reinício e configuração inicial
 
 1. Entre no Xubuntu e instale as atualizações disponíveis.
-2. Abra **Software & Updates → Additional Drivers** ou a ferramenta de drivers adicionais da versão instalada.
-3. Confira o driver NVIDIA recomendado para a RTX 4070 e instale-o pelos repositórios do Ubuntu/Xubuntu.
-4. Se for solicitada uma chave MOK para o driver proprietário, registre-a durante o próximo reinício.
-5. Teste áudio, rede, resolução, taxa de atualização e periféricos.
-6. Confira o menu GRUB. Se o Windows não aparecer, teste-o diretamente pelo Boot Menu UEFI.
+2. Para instalar o driver NVIDIA recomendado, abra o Terminal e execute:
+
+~~~bash
+sudo ubuntu-drivers install --recommended
+~~~
+
+3. Se o driver proprietário solicitar uma chave MOK, registre-a durante o próximo reinício.
+4. Teste áudio, rede, resolução, taxa de atualização e periféricos.
+5. Confira o menu GRUB. Se o Windows não aparecer, teste-o diretamente pelo Boot Menu UEFI.
 
 Não formate a partição EFI para tentar corrigir o menu.
-
-
 ## 6. Recuperar o menu de inicialização, se necessário
 
 1. Desligue e ligue o computador.
