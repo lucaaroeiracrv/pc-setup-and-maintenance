@@ -216,7 +216,7 @@ Não comparar números obtidos com versões diferentes de benchmark, drivers, si
 
 ## 7. Otimização do Windows 11
 
-O futuro guia [windows.md](windows.md) deverá tratar os tópicos abaixo, sempre depois de existir uma linha de base:
+O futuro arquivo `windows.md` deverá tratar os tópicos abaixo, sempre depois de existir uma linha de base:
 
 ### 7.1. Drivers e plataforma
 
@@ -255,7 +255,7 @@ Não incluir configurações internas de CS2, VALORANT ou outros títulos.
 
 ## 8. Otimização do Linux
 
-O futuro guia [linux.md](linux.md) deverá tratar dos elementos comuns e das diferenças entre as distribuições.
+O futuro arquivo `linux.md` deverá tratar dos elementos comuns e das diferenças entre as distribuições.
 
 ### 8.1. Drivers e kernel
 
