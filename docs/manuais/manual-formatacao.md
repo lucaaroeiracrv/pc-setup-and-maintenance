@@ -78,13 +78,16 @@ Escolha uma opção antes de particionar ou instalar.
 
 ### Instalação de um único sistema
 
-- [Windows 11](../sistemas-operacionais/windows-11.md)
+- [Windows 11 26H2](../sistemas-operacionais/windows-11.md)
+- [Windows 10 22H2 — legado](../sistemas-operacionais/windows-10.md)
 - [Linux Mint](../sistemas-operacionais/linux-mint.md)
 - [Ubuntu](../sistemas-operacionais/ubuntu.md)
 - [Kubuntu](../sistemas-operacionais/kubuntu.md)
 - [Xubuntu](../sistemas-operacionais/xubuntu.md)
 - [Arch Linux](../sistemas-operacionais/arch-linux.md)
 - [Bazzite](../sistemas-operacionais/bazzite.md)
+
+**Observação:** o Windows 10 está documentado para necessidades de compatibilidade ou uso legado. O suporte regular terminou em 14/10/2025. Consulte o guia e as condições do ESU antes de escolhê-lo.
 
 ### Dual boot: Windows 11 + Linux
 
@@ -102,11 +105,9 @@ Consulte também [Escolha do sistema operacional](../sistemas-operacionais/00-es
 1. Abra o guia correspondente à opção escolhida na Etapa 2.
 2. Confira pré-requisitos, mídia de instalação, modo UEFI, BitLocker e plano de discos.
 3. Identifique os discos por modelo e capacidade, nunca apenas pela letra da unidade.
-4. Siga o procedimento do guia escolhido.
+4. Siga o procedimento do guia escolhido. Os guias Windows 11 e Windows 10 incluem a criação do próprio pendrive inicializável pela ferramenta oficial da Microsoft.
 5. Não execute operações de exclusão, formatação ou redimensionamento quando o destino não estiver inequívoco.
 6. Conclua a configuração inicial e confirme que o sistema inicia corretamente.
-
-No cenário Windows 11 25H2 já preparado para este computador, o pendrive bootável existente é utilizado; a documentação específica está em [Windows 11 — instalação limpa](../sistemas-operacionais/windows-11.md).
 
 ## Etapa 4 — Instalar os programas novamente
 
@@ -114,7 +115,7 @@ Execute esta etapa somente depois que o sistema operacional estiver instalado e 
 
 Consulte [Instalação de programas por sistema](../instalacao-de-programas/README.md).
 
-- **Windows:** preparar o App Installer/WinGet e importar o arquivo programas.json do backup. Revisar os pacotes ignorados ou que falharam.
+- **Windows 11/10:** preparar o App Installer/WinGet e importar o arquivo programas.json do backup. No Windows 10, considere também a inscrição no ESU, se o dispositivo for elegível. Revisar os pacotes ignorados ou que falharam.
 - **Linux Mint/Ubuntu:** instalar aplicativos pelos repositórios APT e Flatpak, conforme o guia e a origem recomendada.
 - **Arch Linux:** instalar pelos repositórios oficiais com pacman; revisar PKGBUILDs antes de usar AUR.
 - **Bazzite:** priorizar Flatpak/Bazaar e os mecanismos recomendados pelo projeto.

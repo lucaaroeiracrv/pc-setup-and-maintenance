@@ -2,13 +2,16 @@
 
 **Status:** comparação inicial; confirmar suporte, versões e compatibilidade no dia da instalação.
 
-Este projeto documenta cinco opções de sistema operacional:
+Este projeto documenta as seguintes opções e variantes de sistema operacional:
 
 | Sistema | Perfil | Observações iniciais |
 |---|---|---|
-| Windows 11 | Windows principal | Opção para compatibilidade geral com jogos e aplicativos Windows. |
-| Linux Mint | Desktop Linux | Base Ubuntu, foco em desktop tradicional. |
-| Ubuntu | Desktop e desenvolvimento | Ecossistema amplo e documentação extensa. |
+| Windows 11 | Windows principal | Opção recomendada para compatibilidade geral com jogos e aplicativos Windows. Verificar requisitos de hardware e edição/licença. |
+| Windows 10 | Windows legado | Última versão geral 22H2. O suporte regular terminou em 14/10/2025; consumidores elegíveis inscritos no ESU podem receber atualizações críticas e importantes até 12/10/2027. Preferir Windows 11 quando compatível. |
+| Linux Mint | Desktop Linux | Base Ubuntu, foco em desktop tradicional; oferece Cinnamon, MATE e Xfce. |
+| Ubuntu | Desktop e desenvolvimento | Edição padrão com GNOME, ecossistema amplo e documentação extensa. |
+| Kubuntu | Desktop KDE | Variante oficial do Ubuntu com KDE Plasma. |
+| Xubuntu | Desktop leve | Variante oficial do Ubuntu com Xfce. |
 | Arch Linux | Usuários avançados | Instalação e manutenção mais manuais; rolling release. |
 | Bazzite | Desktop/gaming Linux | Sistema baseado em Fedora Atomic, com fluxo de atualização e rollback próprio. |
 
