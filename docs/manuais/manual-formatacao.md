@@ -78,7 +78,7 @@ Escolha uma opção antes de particionar ou instalar.
 
 ### Instalação de um único sistema
 
-- [Windows 10 e Windows 11](../sistemas-operacionais/windows.md)
+- [Windows](../sistemas-operacionais/windows.md)
 - [Linux Mint](../sistemas-operacionais/linux-mint.md)
 - [Ubuntu](../sistemas-operacionais/ubuntu.md)
 - [Kubuntu](../sistemas-operacionais/kubuntu.md)
@@ -90,10 +90,12 @@ Escolha uma opção antes de particionar ou instalar.
 
 ### Dual boot: Windows 11 + Linux
 
-- [Windows 11 + Linux Mint](../dual-boot/windows-11-linux-mint.md)
-- [Windows 11 + Ubuntu](../dual-boot/windows-11-ubuntu.md)
-- [Windows 11 + Arch Linux](../dual-boot/windows-11-arch.md)
-- [Windows 11 + Bazzite](../dual-boot/windows-11-bazzite.md)
+- [Windows + Linux Mint](../dual-boot/windows-linux-mint.md)
+- [Windows + Ubuntu](../dual-boot/windows-ubuntu.md)
+- [Windows + Ubuntu](../dual-boot/windows-kubuntu.md)
+- [Windows + Ubuntu](../dual-boot/windows-xubuntu.md)
+- [Windows + Arch Linux](../dual-boot/windows-arch.md)
+- [Windows + Bazzite](../dual-boot/windows-bazzite.md)
 
 **Atenção ao estado dos guias:** documentos marcados como PLANEJADO ou EM PESQUISA ainda não são instruções completas de instalação. Não execute particionamento ou instalação em dual boot até que o guia correspondente esteja preenchido e validado para o hardware e os discos reais.
 
