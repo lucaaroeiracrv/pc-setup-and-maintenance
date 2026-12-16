@@ -79,10 +79,19 @@ A montagem segue a sequência inversa de remoção, observando as dependências 
 
 Até confirmar esses itens, esta tabela é apenas uma referência de tipos de conexão, não um mapa de pinos pronto para execução.
 
-## Referências do próprio repositório
+## Referências do repositório
 
 - [Inventário do computador](../../hardware/inventario.md)
 - [Ferramentas e segurança](../../hardware/ferramentas-e-seguranca.md)
 - [Limpeza preventiva](../../hardware/limpeza.md)
 - [Teste após montagem](../../hardware/teste-pos-montagem.md)
-- [Fontes e manuais dos fabricantes](../../FONTES.md)
+
+## Documentação oficial dos componentes identificados
+
+- [AMD Ryzen 9 5900X — especificações](https://www.amd.com/pt/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900x.html)
+- [Gigabyte B550M DS3H AC R2 — suporte Rev. 1.0](https://www.gigabyte.com/br/Motherboard/B550M-DS3H-AC-R2-rev-10/support)
+- [Gigabyte B550M DS3H AC R2 — suporte Rev. 1.2](https://www.gigabyte.com/br/Motherboard/B550M-DS3H-AC-R2-rev-12/support)
+- [Gigabyte RTX 4070 WINDFORCE OC 12G — Rev. 1.0](https://www.gigabyte.com/br/Graphics-Card/GV-N4070WF3OC-12GD-rev-10/sp)
+- [Gigabyte RTX 4070 WINDFORCE OC 12G — Rev. 1.1](https://www.gigabyte.com/Graphics-Card/GV-N4070WF3OC-12GD-rev-11/sp)
+
+**Atenção:** as revisões físicas da placa-mãe e da GPU ainda precisam ser identificadas. Consulte a página correspondente à revisão impressa no componente. Não escolha BIOS, conector, cabo ou procedimento apenas pelo nome comercial.

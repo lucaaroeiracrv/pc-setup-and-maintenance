@@ -39,8 +39,19 @@ A decisão deverá considerar:
 
 Não declarar uma distribuição universalmente melhor. Registrar testes e limitações observados neste computador.
 
-## Links
+## Guias de instalação
 
-- [Guia de instalação do Windows 10 e Windows 11](windows.md)
+- [Windows 10 e Windows 11](windows.md)
+- [Linux Mint](linux-mint.md)
+- [Ubuntu](ubuntu.md)
+- [Kubuntu](kubuntu.md)
+- [Xubuntu](xubuntu.md)
+- [Arch Linux](arch-linux.md)
+- [Bazzite](bazzite.md)
+
+## Guias relacionados
+
 - [Manual de Formatação](../manuais/manual-formatacao.md)
-- [FONTES.md](../../FONTES.md) — downloads e guias oficiais.
+- [Índice de dual boot](../dual-boot/README.md)
+
+As referências oficiais de download, instalação e compatibilidade estão no final de cada guia individual.

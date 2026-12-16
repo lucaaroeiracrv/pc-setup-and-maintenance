@@ -167,9 +167,9 @@ Depois de concluir a instalação e a restauração, atualize os documentos para
 
 1. Atualize [hardware/inventario.md](../../hardware/inventario.md) com o sistema operacional instalado, edição, versão/build, data de instalação, drivers relevantes, UEFI/Secure Boot/TPM e demais informações que tenham mudado.
 2. Confira se os dados de hardware continuam corretos; atualize somente o que foi efetivamente alterado ou medido novamente.
-3. Atualize o resumo do computador no [README.md](../../README.md).
-4. Registre a mudança no [CHANGELOG.md](../../CHANGELOG.md).
-5. Atualize o roadmap se alguma pendência tiver sido concluída.
+3. Atualize o resumo do computador e os links do [README.md](../../README.md), se o sistema, o hardware ou a estrutura dos guias tiver mudado.
+4. Confira os links internos dos documentos alterados e corrija referências a arquivos que tenham sido renomeados ou removidos.
+5. Mantenha as referências técnicas junto do guia correspondente, ao final do documento.
 
 Não publique chaves de recuperação, senhas, tokens, números de série ou relatórios que revelem identificadores privados.
 

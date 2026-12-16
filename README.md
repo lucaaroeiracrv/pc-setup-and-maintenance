@@ -1,97 +1,109 @@
 # PC Setup and Maintenance
 
-Manual pessoal para instalação de sistemas operacionais, dual boot, montagem e manutenção física, backup, recuperação de dados, instalação de programas e otimização do computador.
+Manual pessoal para organizar a instalação de sistemas operacionais, dual boot, backup, reinstalação de programas, manutenção física, desempenho e diagnóstico do computador.
 
-> **Status:** os manuais operacionais de formatação e limpeza estão criados. Os guias individuais de dual boot e o mapa físico de cabos ainda precisam ser completados e validados. Fonte, modelo exato do cooler, ventoinhas e revisões físicas da placa-mãe e da GPU ainda dependem de confirmação.
+> **Estado atual:** os guias de instalação dos sistemas e as seis combinações de dual boot com Windows 11 estão documentados. Os procedimentos ainda precisam ser validados na prática. O mapa físico de conexões também depende da identificação de componentes e revisões ainda pendentes.
 
-## Computador — inventário resumido
+## Computador
 
-| Componente | Informação identificada | Estado |
+Resumo do último inventário registrado em [hardware/inventario.md](hardware/inventario.md):
+
+| Componente | Modelo / informação | Estado |
 |---|---|---|
-| CPU | AMD Ryzen 9 5900X (12C/24T; boost oficial até 4,8 GHz) | Identificado |
-| GPU | Gigabyte GeForce RTX 4070 WINDFORCE OC 12G (12 GB GDDR6X) | Modelo identificado; revisão física pendente |
+| Processador | AMD Ryzen 9 5900X — 12 núcleos / 24 threads | Identificado |
+| Placa de vídeo | Gigabyte GeForce RTX 4070 WINDFORCE OC 12G | Modelo identificado; revisão física pendente |
 | Placa-mãe | Gigabyte B550M DS3H AC R2 | Modelo identificado; revisão física pendente |
-| RAM | 16 GB DDR4 Kingston (2 × 8 GB, dual-channel) | Identificada; operando a 2400 MT/s na coleta |
-| SSD | WD Green SN350 NVMe 1 TB | Identificado |
-| HD | WDC WD10EADS 1 TB | Identificado |
+| Memória RAM | 16 GB DDR4 Kingston — 2 × 8 GB, dual-channel | Identificada; operava a 2400 MT/s na coleta |
+| SSD | WD Green SN350 NVMe — 1 TB | Identificado |
+| HDD | WDC WD10EADS — 1 TB | Identificado; muitas horas de uso registradas |
 | Fonte | Modelo e potência não identificados | Pendente |
 | Gabinete | Thermaltake View 27 | Identificado |
-| Cooler CPU | Cooler AMD com ventoinha; modelo exato desconhecido | Parcial |
-| Ventoinhas do gabinete | Modelos e quantidade não confirmados | Pendente |
-| Monitor 1 | LG UltraGear 27GS60F-B, 1920 × 1080, até 180 Hz | Identificado |
-| Monitor 2 | Dell 2208WFP, 1680 × 1050, até 75 Hz | Identificado |
-| Mouse | Logitech G305 LIGHTSPEED | Identificado |
-| Teclado | Acer Predator Aethon 303 | Identificado |
-| Headset | HyperX Cloud Stinger 2 (P2) | Identificado |
-| Fone Bluetooth | Samsung Galaxy Buds FE | Identificado |
-| Sistema atual registrado | Windows 10 Pro 64 bits, build 19045 | Identificado; atualizar após a reinstalação |
+| Cooler do processador | Cooler AMD com ventoinha | Modelo exato pendente |
+| Ventoinhas do gabinete | Quantidade, modelos e orientação não confirmados | Pendente |
+| Monitor principal | LG UltraGear 27GS60F-B — Full HD, até 180 Hz | Identificado |
+| Monitor secundário | Dell 2208WFP — 1680 × 1050, até 75 Hz | Identificado |
 
-Consulte o [inventário detalhado](hardware/inventario.md) para BIOS, conectividade, drivers, armazenamento, sensores, pendências e observações de segurança.
+O último sistema operacional registrado no inventário é **Windows 10 Pro 64 bits, build 19045**. Atualize essa informação após uma nova instalação.
 
-**Atenção:** revisões físicas da placa-mãe e da GPU ainda não foram confirmadas. Não usar um manual, BIOS, cabo ou adaptador específico de revisão antes de identificar a versão impressa no componente.
+**Importante:** não presumir revisões, conectores, modelos ou especificações que ainda não foram confirmados. Consulte o inventário antes de seguir instruções específicas de hardware.
 
-**Regra de documentação:** não presumir modelos ou especificações ausentes. Usar PENDENTE DE IDENTIFICAÇÃO até obter informações verificáveis.
+## Manuais principais
 
-## Manuais
-
-- [Índice de manuais](docs/manuais/README.md)
-- [Manual de Formatação](docs/manuais/manual-formatacao.md)
-- [Manual de Limpeza — desmontagem e montagem](docs/manuais/manual-limpeza.md)
+- [Manual de Formatação](docs/manuais/manual-formatacao.md) — backup, escolha do sistema, instalação, programas, restauração e atualização dos dados do computador.
+- [Manual de Limpeza — desmontagem e montagem](docs/manuais/manual-limpeza.md) — ordem de desmontagem, referência de conectores, remontagem e verificações de segurança.
 
 ## Sistemas operacionais
 
 - [Escolha do sistema operacional](docs/sistemas-operacionais/00-escolhendo-o-sistema.md)
-- [Windows 11](docs/sistemas-operacionais/windows-11.md)
+- [Windows 10 e Windows 11](docs/sistemas-operacionais/windows.md)
 - [Linux Mint](docs/sistemas-operacionais/linux-mint.md)
 - [Ubuntu](docs/sistemas-operacionais/ubuntu.md)
+- [Kubuntu](docs/sistemas-operacionais/kubuntu.md)
+- [Xubuntu](docs/sistemas-operacionais/xubuntu.md)
 - [Arch Linux](docs/sistemas-operacionais/arch-linux.md)
 - [Bazzite](docs/sistemas-operacionais/bazzite.md)
-- [Planejamento e guias de dual boot](docs/dual-boot/README.md)
 
-## Guias técnicos
+## Dual boot — Windows 11 + Linux
+
+Índice com pré-requisitos e os seis procedimentos específicos:
+
+- [Índice de dual boot](docs/dual-boot/README.md)
+- [Windows 11 + Linux Mint](docs/dual-boot/windows-linux-mint.md)
+- [Windows 11 + Ubuntu](docs/dual-boot/windows-ubuntu.md)
+- [Windows 11 + Kubuntu](docs/dual-boot/windows-kubuntu.md)
+- [Windows 11 + Xubuntu](docs/dual-boot/windows-xubuntu.md)
+- [Windows 11 + Arch Linux](docs/dual-boot/windows-arch.md)
+- [Windows 11 + Bazzite](docs/dual-boot/windows-bazzite.md)
+
+Os guias estão documentados, mas não foram executados nem validados fisicamente neste computador. Antes de particionar, confirme o backup, o estado do BitLocker, UEFI/GPT, o espaço disponível e as unidades corretas. Nunca confirme uma operação que indique apagar ou formatar partições do Windows.
+
+## Backup e recuperação
 
 - [Preparação do backup](docs/backup-e-recuperacao/preparacao.md)
 - [Backup e restauração de saves com Ludusavi](docs/backup-e-recuperacao/saves.md)
 - [Backup e restauração do Wallpaper Engine](docs/backup-e-recuperacao/wallpaper-engine.md)
-- [Instalação de programas](docs/instalacao-de-programas/README.md)
-- [Planejamento de desempenho](docs/desempenho/README.md)
-- [Scripts](scripts/README.md)
+
+## Instalação de programas
+
+- [Instalação de programas por sistema](docs/instalacao-de-programas/README.md)
+
+O guia reúne o procedimento de exportação/importação do WinGet e as orientações iniciais para APT, Flatpak, pacman, AUR e Bazzite.
+
+## Hardware e manutenção
+
 - [Inventário de hardware](hardware/inventario.md)
 - [Ferramentas e segurança](hardware/ferramentas-e-seguranca.md)
 - [Limpeza preventiva](hardware/limpeza.md)
 - [Teste após montagem](hardware/teste-pos-montagem.md)
-- [Roadmap](docs/roadmap.md)
-- [Fontes oficiais](FONTES.md)
 
-## Estrutura do repositório
+O mapa exato de cabos e pinos só deve ser finalizado depois de identificar a revisão física da placa-mãe e da GPU, a fonte, o cooler e as ventoinhas.
 
-- .github/ — modelos de issues.
-- docs/manuais/ — roteiros operacionais do começo ao fim.
-- docs/ — guias técnicos de sistemas operacionais, dual boot, backup, desempenho e instalação de programas.
-- hardware/ — inventário, ferramentas, limpeza e testes de manutenção.
-- scripts/ — automações planejadas.
-- CHANGELOG.md — histórico de alterações.
-- FONTES.md — fontes oficiais.
-- README.md — índice principal.
+## Desempenho e scripts
 
-## Comece por aqui
+- [Planejamento de desempenho](docs/desempenho/README.md)
+- [Scripts do projeto](scripts/README.md)
 
-1. Para reinstalar ou trocar o sistema, siga o [Manual de Formatação](docs/manuais/manual-formatacao.md).
-2. Para desmontar e remontar componentes, siga o [Manual de Limpeza](docs/manuais/manual-limpeza.md).
-3. Consulte os guias técnicos vinculados pelos manuais para os detalhes de cada ferramenta e componente.
-4. Atualize o inventário sempre que o hardware ou o sistema operacional mudar.
+Essas áreas ainda estão em desenvolvimento. Medições e testes devem preceder qualquer alteração de BIOS, tensão, energia ou configuração de drivers.
+
+## Como utilizar o repositório
+
+1. Para reinstalar ou trocar o sistema, comece pelo [Manual de Formatação](docs/manuais/manual-formatacao.md).
+2. Conclua e valide o backup antes de particionar ou formatar.
+3. Escolha o sistema e siga o guia individual ou o procedimento de dual boot correspondente.
+4. Reinstale os programas e restaure os arquivos e saves.
+5. Atualize [hardware/inventario.md](hardware/inventario.md) e este README quando o sistema ou o hardware mudar.
+6. Para desmontar ou limpar o computador, siga o [Manual de Limpeza](docs/manuais/manual-limpeza.md).
+
+As referências oficiais de cada sistema e componente ficam junto do respectivo guia, ao final de cada documento. Não há um catálogo central de fontes.
 
 ## Segurança
 
 - Faça backup verificado antes de particionar, formatar ou redimensionar discos.
-- Identifique discos por modelo e capacidade; nunca confie apenas em letras de unidade.
-- Desconecte fisicamente os discos que não serão alterados em instalações que apagam ou reparticionam uma unidade, sempre que possível.
-- Não envie saves, documentos, logs privados, números de série, chaves de recuperação ou dados pessoais ao GitHub.
-- Não abra a fonte de alimentação.
-- Não use scripts de otimização agressivos nem comandos destrutivos sem revisão e confirmação explícita.
+- Identifique discos por modelo e capacidade; não confie apenas em letras ou na posição da lista.
+- Desconecte fisicamente discos que não serão alterados durante instalações destrutivas, sempre que possível.
+- Guarde chaves de recuperação do BitLocker em local privado; nunca as publique no GitHub.
+- Não envie saves, documentos, logs privados, números de série, UUIDs, endereços MAC ou dados pessoais ao repositório.
+- Nunca abra a fonte de alimentação.
+- Não execute scripts agressivos nem comandos destrutivos sem compreender seu efeito.
 - Consulte o manual exato de cada componente antes de desmontar ou reconectar cabos.
-- Não aplique instruções de dual boot de uma distribuição a outra sem confirmar que o procedimento é oficialmente suportado.
-
-## Estado do projeto
-
-Os manuais principais estão organizados. Os guias de instalação de Windows 11, Linux Mint, Ubuntu, Arch Linux e Bazzite possuem documentação inicial. Os guias individuais de dual boot ainda estão planejados e não devem ser utilizados como instruções executáveis até serem completados e validados. A execução real dos backups, instalação e testes de restauração ainda depende de ação no computador.
+- Não aplique instruções de dual boot de uma distribuição a outra sem confirmar que o procedimento é adequado àquela distribuição.
