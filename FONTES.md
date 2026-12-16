@@ -32,10 +32,20 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 
 ## Arch Linux
 
-- [Download](https://archlinux.org/download/)
+- [Download, checksums e assinaturas da ISO](https://archlinux.org/download/)
 - [Installation Guide](https://wiki.archlinux.org/title/Installation_guide)
-- [Dual boot](https://wiki.archlinux.org/title/Dual_boot)
+- [archinstall — ArchWiki](https://wiki.archlinux.org/title/archinstall)
+- [archinstall — Guided installation](https://github.com/archlinux/archinstall/blob/master/docs/installing/guided.rst)
+- [Criar pendrive inicializável](https://wiki.archlinux.org/title/USB_flash_installation_medium)
+- [Rufus — site oficial](https://rufus.ie/)
+- [Secure Boot — ArchWiki](https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface/Secure_Boot)
+- [Configuração de rede](https://wiki.archlinux.org/title/Network_configuration)
+- [Microcode](https://wiki.archlinux.org/title/Microcode)
 - [NVIDIA — ArchWiki](https://wiki.archlinux.org/title/NVIDIA)
+- [Manutenção e atualizações do sistema](https://wiki.archlinux.org/title/System_maintenance)
+- [GRUB](https://wiki.archlinux.org/title/GRUB)
+- [KDE Plasma](https://wiki.archlinux.org/title/KDE)
+- [Dual boot](https://wiki.archlinux.org/title/Dual_boot)
 
 ## Bazzite
 
