@@ -252,72 +252,115 @@ Quando o computador solicitar a remoção da mídia de instalação:
 
 Se o computador voltar a iniciar pelo pendrive, retire-o e reinicie novamente.
 
-## 9. Configuração inicial do sistema
+## 9. Pós-instalação e preparação para uso
 
-Depois de entrar no Linux Mint pela primeira vez, faça as configurações abaixo.
+Siga as etapas na ordem. O Linux Mint já inclui boa parte dos recursos necessários, então não instale drivers ou ferramentas adicionais sem primeiro conferir o que está disponível.
 
-### 9.1. Instalar atualizações
+### 9.1. Conferir a primeira inicialização
+
+1. Confirme que o computador inicia pelo SSD sem o pendrive.
+2. Conecte-se à rede e confira se data, hora e fuso horário estão corretos.
+3. Abra **Configurações do Sistema → Idiomas** e confira Português (Brasil).
+4. Abra **Configurações do Sistema → Tela** e confira a resolução, a escala e a taxa de atualização.
+5. Neste computador, o monitor LG UltraGear 27GS60F-B suporta até 180 Hz. Selecione essa taxa somente se estiver disponível e estável para a conexão utilizada.
+
+### 9.2. Configurar snapshots com Timeshift
+
+O guia oficial do Mint recomenda configurar snapshots antes de começar a utilizar o sistema no dia a dia.
+
+1. Abra **Menu → Administração → Timeshift**.
+2. Selecione **RSYNC**.
+3. Escolha a unidade onde os snapshots ficarão armazenados.
+4. Defina a frequência e a quantidade de cópias que deseja manter.
+5. Conclua a configuração e crie o primeiro snapshot.
+
+Prefira uma unidade Linux compatível e com espaço suficiente. O HDD deste computador tem muitas horas de uso registradas: atualize o SMART e mantenha outra cópia dos arquivos importantes. Não trate Timeshift como substituto de backup pessoal nem como única cópia.
+
+### 9.3. Instalar atualizações
 
 1. Abra o **Gerenciador de Atualizações** pelo menu.
-2. Atualize a lista de pacotes, se solicitado.
-3. Instale as atualizações disponíveis.
-4. Reinicie o computador quando o sistema solicitar.
+2. Clique em **Atualizar** para recarregar a lista de pacotes.
+3. Leia os detalhes e instale as atualizações disponíveis.
+4. Reinicie quando solicitado.
+5. Abra novamente o Gerenciador de Atualizações e confira se restaram atualizações.
 
-Mantenha o sistema atualizado para receber correções e melhorias.
+Não interrompa uma atualização em andamento. Para atualizações de kernel, use **Visualizar → Kernels do Linux** no Gerenciador de Atualizações e prefira kernels recomendados e suportados pela versão instalada. Não remova o kernel funcional até testar o novo.
 
-### 9.2. Conferir os drivers
+### 9.4. Conferir os drivers, especialmente NVIDIA
 
-1. Abra o menu e acesse **Administração → Gerenciador de Drivers**.
-2. Aguarde a verificação dos drivers disponíveis.
-3. Confira as opções recomendadas para os componentes do computador.
-4. Selecione o driver recomendado quando houver necessidade.
-5. Clique em **Aplicar alterações** e reinicie o computador.
+1. Abra **Menu → Administração → Gerenciador de Drivers**.
+2. Aguarde a detecção dos dispositivos.
+3. Para a RTX 4070, confira se existe um driver NVIDIA recomendado e compatível.
+4. Selecione a opção recomendada pelo Mint, aplique e reinicie.
+5. Abra um terminal e execute:
 
-Não instale drivers aleatórios ou versões de fontes desconhecidas. Utilize as opções disponibilizadas pelo Gerenciador de Drivers.
+```bash
+nvidia-smi
+```
 
-### 9.3. Instalar codecs multimídia
+O comando deve identificar a placa e apresentar a versão do driver. Se não funcionar, não tente instalar outro driver por cima nem execute o instalador `.run` do site da NVIDIA. Consulte o Gerenciador de Drivers e a documentação do Mint.
 
-Alguns formatos de áudio e vídeo precisam de codecs adicionais.
+### 9.5. Conferir codecs e idiomas
 
-1. Abra o menu e procure por **Instalar codecs multimídia** (em algumas traduções, a opção aparece em **Som e vídeo**).
-2. Clique em **Instalar**.
-3. Digite a senha do usuário quando solicitado.
-4. Aguarde a conclusão.
+- Abra **Menu → Som e vídeo → Instalar codecs multimídia** e conclua a instalação, caso os codecs ainda não estejam disponíveis.
+- Abra **Preferências → Idiomas → Instalar/Remover idiomas**.
+- Se Português (Brasil) indicar pacotes ausentes, selecione o idioma e instale os componentes.
 
-### 9.4. Conferir os pacotes de idioma
+### 9.6. Conferir Flatpak e instalar aplicativos
 
-1. Abra **Preferências → Idiomas**.
-2. Entre em **Instalar/Remover idiomas**.
-3. Confira se o idioma Português (Brasil) está completo.
-4. Caso apareça a indicação de pacotes de idioma ausentes, selecione o idioma e instale os pacotes.
+O Mint já oferece suporte ao Flatpak e integra aplicativos Flatpak ao Gerenciador de Aplicativos. Confira o estado atual:
 
-Isso também pode instalar recursos de correção ortográfica, dicionários e outros componentes utilizados por aplicativos.
+```bash
+flatpak remotes --show-details
+flatpak list --app
+```
 
-### 9.5. Configurar snapshots do sistema com Timeshift
+Se o Flathub não estiver cadastrado, siga a instalação indicada na documentação do Flatpak. Para atualizar aplicativos e runtimes:
 
-O Timeshift permite criar snapshots do sistema para restaurá-lo a um estado anterior em caso de problemas.
+```bash
+flatpak update
+```
 
-1. Abra **Administração → Timeshift**.
-2. Selecione o tipo **RSYNC**.
-3. Escolha o dispositivo no qual os snapshots serão armazenados.
-4. Defina a frequência e a quantidade de snapshots que deseja manter.
-5. Conclua a configuração.
+Use o Gerenciador de Aplicativos para comparar a origem e o formato dos pacotes. Evite instalar duas cópias do mesmo programa (por exemplo, APT e Flatpak) sem uma razão concreta. O catálogo e a lista recomendada estão em [Instalação de programas por sistema](../instalacao-de-programas/README.md).
 
-Escolha um local com espaço suficiente. Os snapshots não substituem o backup de documentos, fotos e demais arquivos pessoais.
+### 9.7. Segurança básica e periféricos
 
-### 9.6. Conferência final
+1. Abra **Administração → Firewall** (ou instale a interface gráfica, se realmente precisar).
+2. Confira se o firewall está ativo. Em um desktop doméstico, você pode habilitar o UFW localmente; não altere regras sem entender os serviços que precisam receber conexões.
+3. Teste Wi-Fi, Ethernet, Bluetooth, áudio, microfone, USB, webcam, suspensão e retomada.
+4. Confira se o monitor principal e a disposição das telas estão corretos.
+5. Não instale pacotes de drivers de sites de terceiros nem scripts desconhecidos com permissões administrativas.
 
-Antes de considerar a instalação concluída, confira:
+### 9.8. Restaurar arquivos e configurar backup pessoal
 
-- O computador inicia diretamente no Linux Mint sem depender do pendrive.
-- O idioma, o teclado e o fuso horário estão corretos.
-- A conexão com a internet funciona.
-- Áudio, vídeo e periféricos básicos estão funcionando.
-- As atualizações foram instaladas.
-- O Gerenciador de Drivers não apresenta nenhuma pendência necessária.
-- O Timeshift está configurado, caso deseje utilizar snapshots do sistema.
+Depois de atualizar o sistema e confirmar que ele está estável:
 
-Registre a edição e a versão instaladas para facilitar futuras manutenções.
+1. Conecte o HDD de backup e confirme modelo e capacidade antes de copiar arquivos.
+2. Restaure documentos, fotos, projetos e demais arquivos a partir de `Backup_Formatacao`.
+3. Não mova nem apague a cópia original até conferir os arquivos restaurados.
+4. Configure uma rotina de backup de arquivos pessoais em outro dispositivo ou local.
+
+Timeshift protege arquivos do sistema e configurações; ele não substitui o backup de documentos, fotos, projetos e saves. Consulte [Preparação do backup](../backup-e-recuperacao/preparacao.md).
+
+### 9.9. Conferência final
+
+- [ ] O Mint inicia pelo SSD sem o pendrive.
+- [ ] Atualizações concluídas e nenhum reinício pendente.
+- [ ] Snapshot inicial do Timeshift criado.
+- [ ] Driver NVIDIA validado com `nvidia-smi`, quando aplicável.
+- [ ] Idioma, teclado, fuso horário e monitor configurados.
+- [ ] Rede, áudio, USB, Bluetooth e suspensão testados.
+- [ ] Flathub disponível e aplicativos instalados a partir de origens conferidas.
+- [ ] Backup pessoal restaurado e mantido em uma segunda cópia.
+- [ ] Edição, versão, kernel e driver de vídeo registrados no inventário.
+
+Para registrar a versão:
+
+```bash
+cat /etc/linuxmint/info
+uname -r
+```
+
 
 ## Fontes e documentação
 
@@ -336,3 +379,4 @@ Registre a edição e a versão instaladas para facilitar futuras manutenções.
 - [Codecs multimídia](https://linuxmint-installation-guide.readthedocs.io/en/latest/codecs.html)
 - [Suporte a idiomas](https://linuxmint-installation-guide.readthedocs.io/en/latest/locales.html)
 - [Snapshots do sistema](https://linuxmint-installation-guide.readthedocs.io/en/latest/timeshift.html)
+- [Flatpak e Flathub no Linux Mint](https://flathub.org/setup/Linux%20Mint)

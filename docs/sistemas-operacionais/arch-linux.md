@@ -619,112 +619,171 @@ Esta etapa é comum aos dois métodos.
 
 Se o computador voltar ao ambiente live, desligue-o e confira a ordem de inicialização na UEFI. Se aparecer erro do bootloader, não formate o disco novamente: consulte a documentação do bootloader utilizado.
 
-## 10. Pós-instalação
+## 10. Pós-instalação e preparação para uso
 
-### 10.1. Conferir conexão e atualizar o sistema
+O Arch é uma distribuição rolling release. Antes de instalar aplicativos, conclua as verificações de base e leia as notícias do projeto.
 
-Depois de entrar no Arch Linux, confira se a rede está funcionando.
+### 10.1. Confirmar rede, usuário e permissões
 
-Se o NetworkManager estiver instalado, mas não estiver ativo, execute:
+Se o NetworkManager estiver instalado, confirme o serviço:
 
-~~~bash
+```bash
+systemctl status NetworkManager
+```
+
+Se estiver inativo:
+
+```bash
 sudo systemctl enable --now NetworkManager
-~~~
+```
 
-Para atualizar o sistema, execute:
+Confirme que o usuário comum consegue utilizar `sudo`:
 
-~~~bash
+```bash
+sudo -v
+```
+
+Não use a conta root como usuário diário. Se não houver um usuário comum com sudo, siga a documentação oficial para criar e configurar um antes de continuar.
+
+### 10.2. Conferir localidade, teclado e horário
+
+Confira se a localidade e o fuso horário estão corretos:
+
+```bash
+locale
+localectl status
+timedatectl status
+```
+
+Para definir o fuso horário brasileiro:
+
+```bash
+sudo timedatectl set-timezone America/Sao_Paulo
+```
+
+Para configurar o layout ABNT2 na sessão gráfica, use as configurações do ambiente desktop. O comando `loadkeys br-abnt2` utilizado no ambiente live não configura automaticamente o teclado instalado.
+
+Se Português (Brasil) não estiver disponível, revise `/etc/locale.gen`, habilite `pt_BR.UTF-8 UTF-8` e gere as localidades com:
+
+```bash
+sudo locale-gen
+```
+
+Confira também `/etc/locale.conf` e as configurações do gerenciador de login.
+
+### 10.3. Atualizar o sistema por completo
+
+Antes de atualizar, confira as notícias:
+
+- https://archlinux.org/news/
+
+Depois execute:
+
+```bash
 sudo pacman -Syu
-~~~
+```
 
-Confirme a instalação e reinicie quando alguma atualização solicitar.
+**Nunca faça atualização parcial.** Não utilize `pacman -Sy` isoladamente nem sincronize os bancos de pacotes e instale apenas um pacote sem completar a atualização. Sempre que atualizar o sistema, conclua a operação integralmente.
 
-**Atenção às atualizações do Arch Linux:** por ser uma distribuição rolling release, o Arch exige atualizações completas. Não utilize pacman -Sy isoladamente nem instale pacotes sincronizando somente a base de dados. Prefira sempre pacman -Syu para atualizar o sistema. Atualizações parciais não são suportadas.
+Se houver aviso de intervenção manual, leia a notícia e siga as instruções correspondentes. Não feche o terminal nem reinicie enquanto pacman estiver instalando pacotes.
 
-Antes de atualizações importantes, consulte também as notícias publicadas em [archlinux.org/news](https://archlinux.org/news/), pois algumas mudanças podem exigir ações manuais.
+### 10.4. Conferir microcódigo e bootloader
 
-### 10.2. Conferir o microcódigo do processador
+Confirme se o pacote de microcódigo está instalado:
 
-O microcódigo fornece correções e melhorias de estabilidade e segurança para o processador.
+```bash
+pacman -Q amd-ucode
+```
 
-- Processadores AMD: pacote amd-ucode.
-- Processadores Intel: pacote intel-ucode.
+Para processadores Intel, consulte `intel-ucode`. Se o pacote não estiver instalado, instale o correspondente à CPU e confira as instruções para carregar o microcódigo no bootloader utilizado. A instalação do pacote, sozinha, não garante que o bootloader esteja configurado corretamente.
 
-No caminho manual, o pacote correspondente foi incluído na instalação base. No archinstall, confira se ele foi selecionado em pacotes adicionais ou se já foi instalado por outra opção.
+Confira também se o sistema inicia diretamente pelo disco, sem o pendrive, e registre se foi utilizado GRUB ou systemd-boot.
 
-### 10.3. Instalar ou conferir o driver NVIDIA
+### 10.5. Conferir o driver NVIDIA
 
-Para placas NVIDIA, utilize os pacotes mantidos nos repositórios do Arch Linux. **Evite instalar o driver pelo instalador .run baixado diretamente do site da NVIDIA**, pois isso dificulta a integração com as atualizações do sistema.
+Para a GeForce RTX 4070 (arquitetura Ada Lovelace), a tabela atual da ArchWiki lista `nvidia-open` como opção suportada para o kernel padrão. No exemplo de instalação com kernel Linux:
 
-A escolha do pacote depende da GPU e do kernel instalado. Consulte a tabela atual da [ArchWiki — NVIDIA](https://wiki.archlinux.org/title/NVIDIA) antes de instalar.
-
-Para GPUs Turing e mais recentes, como a GeForce RTX 4070, a linha atual de drivers utiliza os módulos abertos do kernel NVIDIA. Em uma instalação com o kernel padrão Linux, a combinação de referência é:
-
-~~~bash
+```bash
 sudo pacman -Syu nvidia-open nvidia-utils
-~~~
+```
 
-Para kernels alternativos, como Linux LTS, ou kernels personalizados, confira a opção correspondente na ArchWiki e instale os pacotes e cabeçalhos compatíveis. O pacote lib32-nvidia-utils pode ser necessário para aplicativos e jogos de 32 bits; ele depende da ativação do repositório multilib.
+Para Linux LTS, kernels personalizados ou outro cenário, consulte a tabela da ArchWiki e instale o pacote de módulo correspondente ao kernel. Não misture módulos de kernel incompatíveis.
 
-Depois da instalação, reinicie e confira o funcionamento:
+Reinicie e confira:
 
-~~~bash
+```bash
 nvidia-smi
-~~~
+```
 
-Se o comando não estiver disponível ou apresentar erro, não instale outro driver por tentativa. Verifique a compatibilidade entre GPU, kernel e pacote na documentação oficial.
+Se o comando falhar, confira os módulos carregados, logs de boot, versão do kernel e compatibilidade do pacote. Não instale o instalador .run da NVIDIA.
 
-### 10.4. Conferir áudio e periféricos
+### 10.6. Conferir áudio, vídeo e periféricos
 
-Se foi escolhido um ambiente gráfico, teste:
-
-- Saída e entrada de áudio.
-- Microfone, caso seja utilizado.
-- Teclado, mouse e dispositivos USB.
-- Resolução e taxa de atualização do monitor.
-- Conexões Ethernet e Wi-Fi.
+Teste:
+- Saída de áudio e microfone.
+- Rede cabeada e Wi-Fi.
+- Bluetooth e USB.
+- Resolução, escala, disposição e taxa de atualização dos monitores.
 - Suspensão, retomada e desligamento.
 
-Nos métodos deste guia, PipeWire é utilizado como base para o áudio nos exemplos de instalação manual dos ambientes gráficos. Se o áudio não funcionar, consulte a documentação do ambiente e do dispositivo antes de instalar serviços adicionais.
+Se o ambiente gráfico foi instalado com PipeWire, confira a saída com:
 
-### 10.5. Configurar manutenção do SSD
+```bash
+wpctl status
+```
 
-Para habilitar o descarte periódico de blocos não utilizados em SSDs, o Arch disponibiliza o temporizador fstrim:
+Corrija somente o componente que estiver ausente. Evite instalar simultaneamente servidores de áudio diferentes sem necessidade. Para o monitor LG UltraGear 27GS60F-B, selecione até 180 Hz se a taxa estiver disponível e estável.
 
-~~~bash
+### 10.7. Configurar manutenção básica
+
+Habilite o descarte periódico em SSD compatível:
+
+```bash
 sudo systemctl enable --now fstrim.timer
-~~~
+systemctl status fstrim.timer
+```
 
-Isso é uma configuração opcional para unidades compatíveis. Não substitui backups.
+É opcional instalar um firewall, mas não habilite regras que possam bloquear serviços necessários. Para conferir discos, use `smartctl` depois de instalar `smartmontools`; leia os resultados antes de concluir que uma unidade está saudável ou defeituosa.
 
-### 10.6. Instalar programas e configurar o ambiente
+Antes de uma atualização importante, mantenha uma mídia live disponível e um backup atualizado dos dados.
 
-Depois de atualizar o sistema e conferir os drivers:
+### 10.8. Instalar programas e configurar o ambiente
 
-1. Instale os programas necessários utilizando os repositórios oficiais e o pacman.
-2. Ajuste idioma, teclado, tema, resolução e preferências do ambiente gráfico.
-3. Configure um navegador e as ferramentas de desenvolvimento, se necessário.
-4. Consulte a documentação específica dos programas antes de adicionar repositórios externos ou instalar pacotes do AUR.
+1. Utilize `pacman` para os pacotes dos repositórios oficiais.
+2. Habilite o repositório `multilib` somente se precisar de bibliotecas/aplicativos de 32 bits, como dependências do Steam; após alterar `/etc/pacman.conf`, faça uma atualização completa com `sudo pacman -Syu`.
+3. Utilize AUR somente quando o programa não estiver nos repositórios oficiais. Revise PKGBUILD, arquivos .install, URLs, fontes e comandos antes de compilar.
+4. Não execute `makepkg` como root. Utilize um usuário comum com as permissões adequadas.
+5. Considere Flatpak para aplicativos gráficos que não estejam nos repositórios, conforme o catálogo em [Instalação de programas por sistema](../instalacao-de-programas/README.md).
 
-Evite executar scripts de instalação encontrados aleatoriamente na internet com permissões administrativas.
+Não instale drivers, kernels ou atualizadores por scripts aleatórios.
 
-### 10.7. Conferência final
+### 10.9. Recuperar dados e configurar backup
 
-Antes de considerar a instalação concluída, confira:
+Conecte o disco de backup somente depois de confirmar modelo e capacidade. Restaure seletivamente documentos, fotos, projetos e saves. Não apague a cópia original até validar a restauração.
 
-- O computador inicializa pelo disco sem depender do pendrive.
-- O bootloader inicia o Arch Linux corretamente.
-- O Secure Boot permanece desativado, a menos que uma configuração assinada tenha sido implementada e testada.
-- O usuário comum consegue utilizar sudo.
-- O idioma, o teclado e o fuso horário estão corretos.
-- A conexão com a internet funciona.
-- As atualizações completas foram instaladas.
-- O microcódigo do processador está presente.
-- O driver NVIDIA correto está instalado, quando aplicável.
-- O ambiente gráfico e o áudio funcionam, caso tenham sido instalados.
-- Os arquivos importantes continuam protegidos pelo backup.
+Configure snapshots se o sistema de arquivos e a ferramenta escolhida suportarem o fluxo planejado. Mantenha backup de arquivos pessoais em outro dispositivo/local; snapshots locais não protegem contra falha física do disco.
 
-Registre o ambiente gráfico, bootloader, kernel, driver de vídeo e principais configurações para facilitar futuras manutenções.
+### 10.10. Conferência final
+
+- [ ] O Arch inicia pelo disco e o bootloader funciona.
+- [ ] O usuário comum utiliza sudo.
+- [ ] Idioma, teclado, fuso horário e rede corretos.
+- [ ] Atualização completa concluída sem intervenção pendente.
+- [ ] Microcódigo configurado e carregado pelo bootloader.
+- [ ] NVIDIA reconhecida pelo `nvidia-smi`, quando aplicável.
+- [ ] Áudio, vídeo, USB, Bluetooth e suspensão testados.
+- [ ] Temporizador fstrim ativo em SSD compatível.
+- [ ] Programas instalados por fontes revisadas.
+- [ ] Backup pessoal restaurado e conferido.
+
+Registre versão, kernel, bootloader e driver:
+
+```bash
+cat /etc/os-release
+uname -r
+pacman -Q | grep -E '^(nvidia|amd-ucode|intel-ucode)'
+```
+
 
 ## Fontes e documentação oficial
 

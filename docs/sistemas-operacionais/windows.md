@@ -175,55 +175,90 @@ Se o Windows pedir para inicializar, formatar, reparar ou verificar o HDD, cance
 
 ## Parte D — Pós-instalação
 
-### D.1. Atualizar o sistema
+Conclua as atualizações e os drivers antes de instalar todos os aplicativos e restaurar a biblioteca de jogos.
 
-- **Windows 11:** Configurações → Windows Update.
-- **Windows 10:** Configurações → Atualização e Segurança → Windows Update.
+### D.1. Atualizar o Windows por completo
 
-Em ambos, clique em **Verificar se há atualizações**, instale o que estiver disponível, reinicie quando solicitado e repita a verificação.
+1. Conecte-se à internet.
+2. Abra **Configurações → Windows Update** (no Windows 10: **Atualização e Segurança → Windows Update**).
+3. Clique em **Verificar se há atualizações**.
+4. Instale as atualizações disponíveis e reinicie quando solicitado.
+5. Repita o processo até não haver atualizações pendentes.
+6. Confira também **Opções avançadas → Atualizações opcionais**; instale drivers opcionais somente quando houver necessidade e a origem for confiável.
 
-**Windows 10:** lembre-se de que 22H2 não recebe atualizações gratuitas regulares de segurança desde 14/10/2025. Para continuar recebendo atualizações críticas e importantes, o dispositivo pessoal precisa atender aos requisitos e estar inscrito no ESU.
+Não force o desligamento durante atualizações de sistema ou firmware.
 
-### D.2. Inscrever-se no ESU do Windows 10, se elegível
+**Windows 10:** o suporte regular da versão 22H2 terminou em 14/10/2025. Para consumidores elegíveis, o programa ESU oferece atualizações de segurança até 12/10/2027, desde que o dispositivo esteja devidamente inscrito. O ESU não substitui a migração para um sistema com suporte regular.
 
-Para consumidores, o dispositivo deve atender aos requisitos publicados pela Microsoft, incluindo Windows 10 22H2 em edição elegível (Home, Pro, Pro Education ou Workstations), atualizações recentes, pacote de preparação de licenciamento ESU e conta Microsoft de administrador.
+### D.2. Instalar drivers na ordem correta
 
-1. Abra **Configurações → Atualização e Segurança → Windows Update**.
-2. Procure **Inscrever-se agora**.
-3. Siga as instruções para entrar com a conta Microsoft de administrador.
-4. Leia as modalidades disponíveis para sua região e escolha a opção desejada.
-5. Confirme a inscrição e verifique periodicamente o Windows Update.
+1. Instale o driver de chipset AMD correspondente à plataforma B550 a partir do site oficial da AMD.
+2. Instale o driver NVIDIA para a GeForce RTX 4070 a partir do site oficial da NVIDIA ou do aplicativo NVIDIA.
+3. Para rede, Wi-Fi, Bluetooth, áudio e outros componentes, utilize o Windows Update ou a página de suporte da Gigabyte.
+4. Antes de baixar BIOS ou drivers específicos, confirme a revisão física exata da placa-mãe e da GPU. O inventário ainda registra essas revisões como pendentes.
+5. Reinicie quando os instaladores solicitarem.
 
-A cobertura do programa para consumidores termina em **12 de outubro de 2027**. A inscrição não transforma o Windows 10 em sistema com suporte regular.
+Não instale utilitários de atualização de drivers de terceiros nem baixe drivers de outra revisão por aproximação.
 
-### D.3. Instalar drivers
+### D.3. Conferir dispositivos e monitor
 
-Utilize fontes oficiais:
+1. Abra o **Gerenciador de Dispositivos** e verifique se há dispositivos desconhecidos ou com triângulo amarelo.
+2. Abra **Gerenciador de Tarefas → Desempenho** e confira se CPU, memória, SSD e GPU são identificados.
+3. Abra **Configurações → Sistema → Tela → Tela avançada**.
+4. Selecione o LG UltraGear 27GS60F-B, confirme 1920 × 1080 e escolha até 180 Hz, se disponível.
+5. Confira também a resolução e a taxa do Dell secundário, a disposição física e qual monitor é o principal.
+6. Teste Wi-Fi, Ethernet, Bluetooth, áudio, microfone, USB, webcam, suspensão e retomada.
 
-- **Chipset AMD:** página oficial da AMD, selecionando o chipset/plataforma correspondente.
-- **GPU NVIDIA:** página oficial de drivers NVIDIA para a RTX 4070.
-- **Rede, áudio e demais componentes:** página de suporte da placa-mãe Gigabyte, selecionando o modelo e a revisão exatos.
-- Não escolha drivers de outra revisão de placa-mãe por aproximação.
+### D.4. Segurança, ativação e criptografia
 
-Depois da instalação, abra o **Gerenciador de Dispositivos** e verifique se não existem dispositivos desconhecidos ou marcados com erro.
+- Abra **Segurança do Windows** e confirme que a proteção contra vírus e ameaças e o firewall estão ativos.
+- Em **Configurações → Sistema → Ativação**, confirme a edição e o estado de ativação do Windows.
+- Verifique se BitLocker/Criptografia de dispositivo está ativo. Guarde a chave de recuperação em local privado, fora do computador e fora do GitHub.
+- Não ative, desative ou altere a criptografia sem guardar e validar a chave de recuperação.
+- Confira a data, o fuso horário, o idioma e as opções de privacidade.
 
-### D.4. Conferir o monitor
+### D.5. Instalar aplicativos com WinGet
 
-O monitor registrado neste projeto é o **LG UltraGear 27GS60F-B**, com suporte a até 180 Hz.
+Quando o sistema estiver atualizado e estável:
 
-- **Windows 11:** Configurações → Sistema → Tela → Tela avançada.
-- **Windows 10:** Configurações → Sistema → Tela → Configurações avançadas de vídeo.
+1. Confirme que o **App Installer** está instalado e atualizado pela Microsoft Store.
+2. Abra um novo PowerShell:
 
-Selecione o monitor correto, escolha até 180 Hz caso esteja disponível e confirme a resolução. A taxa disponível depende também da conexão e do cabo.
+```powershell
+winget --version
+winget source update
+```
 
-### D.5. Segurança e programas
+3. Importe o JSON criado antes da formatação, conforme o procedimento em [Instalação de programas por sistema](../instalacao-de-programas/README.md).
+4. Leia a saída do comando e anote os pacotes que falharam ou foram ignorados.
+5. Instale manualmente os aplicativos não reconhecidos e valide o editor/origem antes de aceitar.
 
-- Confira se a Segurança do Windows está ativa.
-- No Windows 10, confirme a inscrição no ESU, caso tenha optado por esse programa.
-- Guarde a chave de recuperação do BitLocker em local privado, se a criptografia estiver ativa.
-- Não armazene senhas, chaves de produto ou chaves de recuperação no repositório.
+O WinGet não reinstala jogos, não restaura saves, configurações, licenças, logins ou arquivos pessoais.
 
-Quando o Windows estiver atualizado e estável, prossiga para a Etapa 4 do [Manual de Formatação](../manuais/manual-formatacao.md), que orienta a reinstalação dos programas utilizando WinGet.
+### D.6. Reconectar os dados e restaurar arquivos
+
+Depois de confirmar que o Windows inicia pelo SSD e que os drivers estão funcionando:
+
+1. Reconecte o HDD preservado, conforme a seção C.8.
+2. Identifique a unidade pelo modelo e capacidade; não confie na letra anterior.
+3. Restaure documentos, projetos e arquivos pessoais de forma seletiva.
+4. Instale Steam e os jogos que deseja utilizar.
+5. Restaure saves com Ludusavi e confira Steam Cloud jogo a jogo.
+6. Restaure as configurações do Wallpaper Engine seguindo os guias específicos.
+7. Mantenha o backup original até validar os arquivos e os jogos.
+
+### D.7. Conferência final
+
+- [ ] Windows atualizado e sem reinício pendente.
+- [ ] Ativação e estado de criptografia conhecidos; chave de recuperação guardada quando aplicável.
+- [ ] Chipset AMD e driver NVIDIA instalados a partir de fontes confiáveis.
+- [ ] Gerenciador de Dispositivos sem dispositivos desconhecidos.
+- [ ] Monitor principal em resolução e taxa corretas.
+- [ ] Rede, áudio, USB, Bluetooth e suspensão testados.
+- [ ] WinGet importado e falhas registradas.
+- [ ] Arquivos pessoais, saves e configurações restaurados e conferidos.
+- [ ] Inventário atualizado com edição, build, drivers e data.
+
 
 ## Referências oficiais
 

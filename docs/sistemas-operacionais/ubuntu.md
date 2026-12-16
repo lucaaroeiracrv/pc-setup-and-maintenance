@@ -354,175 +354,175 @@ Quando a instalação terminar:
 
 Caso tenha ativado a criptografia, informe a frase secreta para desbloquear o disco antes de iniciar o sistema.
 
-## 9. Configuração inicial do Ubuntu
+## 9. Pós-instalação e preparação para uso
 
-Depois da primeira inicialização, o Ubuntu apresenta o aplicativo **Initial Setup**, que permite concluir algumas preferências.
+Conclua estas etapas antes de instalar muitos programas ou restaurar todos os arquivos pessoais.
 
-### 9.1. Configurar privacidade e aparência
+### 9.1. Finalizar o assistente inicial
 
-O assistente inicial pode apresentar opções para:
+O **Initial Setup** pode apresentar opções de privacidade, serviços de localização, aparência e abertura do App Center. Leia cada opção e escolha conforme sua preferência. Essas opções podem ser alteradas posteriormente nas Configurações.
 
-- **Location Services:** permitir que aplicativos compatíveis utilizem informações de localização.
-- **Device Information:** optar por compartilhar informações do dispositivo com a Canonical para ajudar a melhorar o Ubuntu. O compartilhamento não é habilitado por padrão.
-- **Appearance:** escolher o esquema de cores e a aparência do ambiente.
-- **App Center:** abrir a loja para pesquisar e instalar aplicativos adicionais.
+Depois, confira:
+- **Settings → System → Region & Language:** Português (Brasil), formato regional e teclado.
+- **Settings → Date & Time:** fuso horário correto (America/Sao_Paulo).
+- **Settings → Displays:** resolução, escala, disposição e taxa de atualização.
 
-Analise cada opção e escolha de acordo com sua preferência. As configurações de localização e aparência podem ser alteradas posteriormente em Configurações.
+Neste computador, o monitor LG UltraGear 27GS60F-B suporta até 180 Hz. Selecione essa taxa apenas se estiver disponível e estável com o cabo e a conexão utilizados.
 
 ### 9.2. Atualizar o sistema
 
-É importante instalar as atualizações disponíveis logo após a instalação.
+Pela interface, abra **Software Updater / Atualizador de Programas**, instale as atualizações e reinicie quando solicitado. Repita a verificação depois do reinício.
 
-**Pela interface gráfica:**
+Pelo terminal:
 
-1. Abra o menu de aplicativos.
-2. Procure por **Software Updater** ou **Atualizador de Programas**.
-3. Aguarde a verificação de atualizações.
-4. Instale as atualizações disponíveis.
-5. Reinicie o computador quando solicitado.
+```bash
+sudo apt update
+sudo apt upgrade
+```
 
-**Pelo terminal:**
+Não desligue o computador enquanto o gerenciador de pacotes estiver trabalhando. Não interrompa a instalação de atualizações de kernel.
 
-1. Pressione `Ctrl + Alt + T` para abrir o Terminal.
-2. Execute:
+### 9.3. Instalar e validar o driver NVIDIA
 
-   ```bash
-   sudo apt update
-   ```
-
-3. Depois da atualização da lista de pacotes, execute:
-
-   ```bash
-   sudo apt upgrade
-   ```
-
-4. Digite `Y` e pressione `Enter` se for solicitada confirmação.
-5. Reinicie o computador caso alguma atualização solicite.
-
-O comando `apt update` atualiza a lista de pacotes disponíveis; `apt upgrade` instala as atualizações.
-
-### 9.3. Conferir os drivers, especialmente NVIDIA
-
-O Ubuntu já inclui suporte a diversos componentes. Para placas NVIDIA, é importante utilizar os drivers fornecidos pelos pacotes oficiais do Ubuntu, evitando baixar e executar instaladores aleatórios diretamente do site da NVIDIA.
-
-Se o computador possuir uma GPU NVIDIA e o driver proprietário ainda não tiver sido instalado durante a instalação:
+O Ubuntu recomenda utilizar os drivers empacotados e assinados pela própria distribuição, por meio de `ubuntu-drivers` ou da interface de drivers adicionais. Não execute o instalador .run baixado diretamente do site da NVIDIA.
 
 1. Abra o Terminal.
-2. Execute:
+2. Liste os drivers disponíveis:
 
-   ```bash
-   sudo ubuntu-drivers install --recommended
-   ```
+```bash
+ubuntu-drivers list
+```
 
-3. Aguarde a instalação.
+3. Instale o driver recomendado para o hardware detectado:
+
+```bash
+sudo ubuntu-drivers install
+```
+
 4. Reinicie o computador.
+5. Confirme a RTX 4070:
 
-Esse comando instala o driver recomendado para o hardware detectado.
+```bash
+nvidia-smi
+```
 
-**Observação sobre a interface gráfica:** no Ubuntu 26.04, o aplicativo antigo **Software & Updates** não vem instalado por padrão. Para recuperar a interface gráfica de drivers adicionais, instale:
+Se o comando não reconhecer a GPU, consulte a saída de `ubuntu-drivers devices`, o Secure Boot e a documentação oficial antes de tentar outra versão. Não instale manualmente um driver por cima do pacote da distribuição.
+
+Se precisar da interface **Additional Drivers** e ela não estiver presente na versão instalada, consulte a documentação da versão do Ubuntu. Nas versões atuais ela pode ser instalada com:
 
 ```bash
 sudo apt install software-properties-gtk
 ```
 
-Depois, procure por **Additional Drivers** no menu e confira as opções disponíveis. Não instale versões de fontes desconhecidas nem escolha um driver manualmente sem necessidade.
+### 9.4. Conferir idioma e codecs
 
-### 9.4. Conferir o idioma
+- Abra **Settings → System → Region & Language** e confira se os pacotes de Português (Brasil) estão completos.
+- Teste arquivos de áudio e vídeo. Se faltarem formatos e os componentes de terceiros não foram instalados durante a instalação, consulte os pacotes suportados pela versão antes de adicionar codecs.
+- Não instale coleções de codecs ou repositórios desconhecidos sem necessidade.
 
-O idioma escolhido durante a instalação já é instalado junto com o inglês. Mesmo assim, podemos conferir se os pacotes de tradução e recursos adicionais estão completos.
+### 9.5. Configurar Flatpak sem confundir com Snap
 
-1. Abra **Settings (Configurações)**.
-2. Entre em **System → Region & Language**.
-3. Acesse **Manage Installed Languages** ou procure por **Language Support** no menu.
-4. Selecione **Install / Remove Languages**.
-5. Confira se Português (Brasil) está instalado.
-6. Instale os componentes ausentes, caso sejam apresentados.
+O App Center do Ubuntu utiliza principalmente Snap. Flatpak é uma opção adicional, não uma substituição automática do sistema de pacotes.
 
-Os pacotes de idioma podem incluir traduções, dicionários para correção ortográfica, fontes e métodos de entrada.
+1. Instale o Flatpak:
 
-### 9.5. Conferir os formatos multimídia
+```bash
+sudo apt install flatpak
+```
 
-Se as opções de software de terceiros foram marcadas durante a instalação, o Ubuntu já deverá contar com suporte adicional a determinados formatos de áudio e vídeo.
+2. Adicione o Flathub:
 
-Teste a reprodução de arquivos multimídia. Caso algum formato específico não funcione, consulte a documentação oficial antes de instalar pacotes adicionais.
+```bash
+sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+```
 
-### 9.6. Instalar programas pelo App Center
+3. Reinicie a sessão ou o computador.
+4. Confira:
 
-O **App Center** é a loja de aplicativos do Ubuntu. Ele permite pesquisar, instalar, remover e atualizar programas.
+```bash
+flatpak remotes --show-details
+flatpak list --app
+```
 
-O Ubuntu utiliza principalmente dois formatos de aplicativos:
+Para instalar um aplicativo pelo terminal, use o ID apresentado no Flathub:
 
-- **Snap:** pacotes distribuídos pelo sistema Snap.
-- **DEB:** pacotes dos repositórios do Ubuntu e de alguns desenvolvedores.
+```bash
+flatpak install flathub ID.DO.APLICATIVO
+```
 
-Prefira instalar programas pelo App Center ou pelos repositórios oficiais. Tenha cuidado ao adicionar repositórios de terceiros ou instalar pacotes baixados de sites desconhecidos.
+Para uma loja gráfica voltada a Flatpak, instale o **Bazaar** a partir do próprio Flathub:
 
-### 9.7. Configurar snapshots e backups
+~~~bash
+flatpak install flathub io.github.kolunmi.Bazaar
+~~~
 
-Assim como no Linux Mint, é importante preparar uma forma de recuperação do sistema e proteger os arquivos pessoais. São duas necessidades diferentes, por isso podemos utilizar ferramentas complementares.
+Outra opção é instalar o GNOME Software com os complementos correspondentes à versão do Ubuntu. Não presuma que o App Center padrão passará a gerenciar Flatpak após adicionar o Flathub. Para atualizar os aplicativos Flatpak:
 
-#### Timeshift — snapshots do sistema
+```bash
+flatpak update
+```
 
-O Timeshift permite criar snapshots dos arquivos e configurações do sistema para restaurar um estado anterior em caso de problemas. Ele não substitui o backup dos documentos pessoais.
+### 9.6. Segurança básica e periféricos
 
-O Timeshift não é parte obrigatória da instalação padrão do Ubuntu, mas está disponível nos repositórios do Ubuntu 26.04.
+Confira o estado do firewall:
 
-Para instalar:
+```bash
+sudo ufw status verbose
+```
+
+Se estiver inativo e o computador for usado localmente, você pode habilitá-lo:
+
+```bash
+sudo ufw enable
+```
+
+Antes de habilitar o firewall em uma sessão remota, configure e teste as regras necessárias para não perder o acesso. Depois, teste rede cabeada e Wi-Fi, Bluetooth, áudio, microfone, USB, webcam, suspensão e retomada.
+
+### 9.7. Recuperação do sistema e backup pessoal
+
+O Timeshift pode ser instalado para snapshots dos arquivos do sistema:
 
 ```bash
 sudo apt install timeshift
 ```
 
-Depois:
+Configure RSYNC e escolha um dispositivo separado com espaço suficiente. O Timeshift não substitui o backup de documentos pessoais.
 
-1. Abra o Timeshift pelo menu.
-2. Selecione o tipo **RSYNC**.
-3. Escolha o dispositivo onde os snapshots serão armazenados.
-4. Defina a frequência e a quantidade de snapshots.
-5. Conclua a configuração e crie o primeiro snapshot depois de atualizar e configurar o sistema.
-
-Sempre que possível, escolha um dispositivo separado para armazenar os snapshots. Se eles ficarem somente no mesmo disco do sistema, uma falha desse disco poderá comprometer tanto o sistema quanto os snapshots.
-
-#### Déjà Dup — backup de arquivos pessoais
-
-O Déjà Dup é uma ferramenta voltada para backup de documentos e arquivos pessoais. Ele oferece cópias incrementais, criptografia e agendamento, podendo utilizar destinos locais, remotos ou na nuvem.
-
-Para instalar:
+Para arquivos pessoais, o Déjà Dup pode ser utilizado:
 
 ```bash
 sudo apt install deja-dup
 ```
 
-Depois:
+Escolha as pastas, o destino e a frequência; ative a criptografia se fizer sentido para o destino. Faça uma restauração de teste. Não mantenha a única cópia do backup no mesmo disco do sistema.
 
-1. Abra **Backups** ou **Déjà Dup** pelo menu.
-2. Escolha as pastas pessoais que deseja proteger.
-3. Defina um destino de backup, preferencialmente um disco externo, servidor ou serviço de nuvem.
-4. Configure a frequência dos backups.
-5. Ative a criptografia, caso deseje proteger o conteúdo armazenado no destino.
+### 9.8. Restaurar arquivos e preparar programas
 
-O Déjà Dup protege arquivos pessoais, mas não cria uma imagem completa do sistema. Timeshift e Déjà Dup são ferramentas complementares, não substitutas uma da outra.
+Depois de confirmar que o Ubuntu está atualizado e estável:
+1. Conecte o disco de backup e confirme modelo e capacidade.
+2. Restaure arquivos pessoais e projetos de forma seletiva.
+3. Mantenha a cópia original até validar a restauração.
+4. Instale aplicativos pelo APT ou Flatpak conforme o [catálogo de programas](../instalacao-de-programas/README.md).
+5. Evite instalar duas versões do mesmo aplicativo por formatos diferentes sem necessidade.
 
-### 9.8. Conferência final
+### 9.9. Conferência final
 
-Antes de considerar a instalação concluída, confira:
+- [ ] O Ubuntu inicia pelo disco sem o pendrive.
+- [ ] Atualizações instaladas e reinício concluído.
+- [ ] Driver NVIDIA instalado e validado com `nvidia-smi`, quando aplicável.
+- [ ] Idioma, teclado, fuso horário e monitor corretos.
+- [ ] Rede, áudio, Bluetooth, USB e suspensão testados.
+- [ ] Snapshots e backup pessoal configurados, se desejados.
+- [ ] Flathub configurado caso seja utilizado.
+- [ ] Arquivos pessoais restaurados e conferidos.
 
-- O computador inicia diretamente no Ubuntu sem depender do pendrive.
-- O idioma, o teclado e o fuso horário estão corretos.
-- A conexão com a internet funciona.
-- Áudio, vídeo, resolução e periféricos estão funcionando.
-- As atualizações foram instaladas.
-- Os drivers necessários estão instalados.
-- Os aplicativos essenciais foram instalados.
-- O Timeshift e/ou Déjà Dup estão configurados, caso deseje utilizá-los.
-
-Para registrar a versão instalada, abra o Terminal e execute:
+Registre a versão, kernel e driver utilizado:
 
 ```bash
 lsb_release -a
+uname -r
 ```
 
-Guarde as informações da versão e eventuais ajustes realizados para facilitar futuras manutenções.
 
 ## Fontes e documentação oficial
 
@@ -533,6 +533,9 @@ Guarde as informações da versão e eventuais ajustes realizados para facilitar
 - [Documentação do Ubuntu Desktop 26.04](https://ubuntu.com/desktop/docs/en/26.04/)
 - [Tutorial oficial de instalação do Ubuntu 26.04](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/)
 - [Verificação da integridade da imagem ISO](https://documentation.ubuntu.com/security/software-integrity/image-verification/)
+- [Instalar drivers NVIDIA — documentação Ubuntu](https://ubuntu.com/desktop/docs/en/latest/how-to/graphics/install-nvidia-drivers/)
+- [Instalar aplicativos Flatpak — Ubuntu Wiki](https://wiki.ubuntu.com/Install_applications_from_Flatpak)
+- [Software no Ubuntu 26.04](https://ubuntu.com/desktop/docs/en/26.04/how-to/software/)
 - [Criar um pendrive inicializável no Windows com Rufus](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/#create-a-bootable-usb-stick)
 - [Rufus — site oficial](https://rufus.ie/)
 - [Instalar drivers NVIDIA no Ubuntu](https://ubuntu.com/desktop/docs/en/26.04/how-to/graphics/install-nvidia-drivers/)

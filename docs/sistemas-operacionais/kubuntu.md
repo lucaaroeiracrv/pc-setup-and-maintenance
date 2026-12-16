@@ -237,174 +237,150 @@ Somente avance quando tiver certeza de que o disco correto será apagado e de qu
 
 Se o computador iniciar novamente pelo pendrive, remova-o e reinicie.
 
-## 9. Configuração inicial do Kubuntu
+## 9. Pós-instalação e preparação para uso
 
-Depois de entrar no sistema, faça as configurações abaixo para deixá-lo atualizado e pronto para uso.
+### 9.1. Conferir a primeira sessão KDE
 
-### 9.1. Atualizar o sistema
+1. Confirme que o Kubuntu inicia pelo disco sem o pendrive.
+2. Abra **System Settings → Language & Region** e confira Português (Brasil), teclado e formatos regionais.
+3. Em **System Settings → Date & Time**, confira o fuso horário America/Sao_Paulo.
+4. Em **Display & Monitor**, confira resolução, escala, disposição e taxa de atualização.
+5. Neste computador, o LG UltraGear 27GS60F-B suporta até 180 Hz; selecione essa taxa apenas se estiver disponível e estável.
 
-As atualizações podem ser instaladas pela interface gráfica ou pelo terminal.
+### 9.2. Atualizar o sistema
 
-**Pelo Discover:**
+Pelo Discover:
+1. Abra **Discover → Updates**.
+2. Aguarde a verificação.
+3. Instale as atualizações disponíveis e reinicie quando solicitado.
+4. Abra novamente a seção Updates para confirmar que não restaram atualizações.
 
-1. Abra o menu de aplicativos.
-2. Procure por **Discover**.
-3. Entre na seção **Updates**.
-4. Aguarde a verificação.
-5. Instale as atualizações disponíveis.
-6. Reinicie quando solicitado.
+Ou pelo Konsole:
 
-**Pelo terminal:**
+```bash
+sudo apt update
+sudo apt upgrade
+```
 
-1. Abra o **Konsole** pelo menu de aplicativos.
-2. Execute:
+Não interrompa a atualização e reinicie quando houver atualização de kernel ou quando o sistema solicitar.
 
-   ```bash
-   sudo apt update
-   sudo apt upgrade
-   ```
+### 9.3. Conferir drivers NVIDIA
 
-3. Digite a senha quando solicitada.
-4. Confirme a instalação das atualizações, se necessário.
-5. Reinicie o computador quando houver atualização de kernel ou quando o sistema solicitar.
+O Kubuntu usa os pacotes de drivers do Ubuntu. Para a RTX 4070, utilize o driver recomendado pela distribuição; não execute o instalador .run da NVIDIA.
 
-O primeiro comando atualiza a lista de pacotes; o segundo instala as atualizações disponíveis.
+```bash
+ubuntu-drivers list
+sudo ubuntu-drivers install
+```
 
-### 9.2. Conferir os drivers
+Reinicie e confirme:
 
-O Kubuntu utiliza a infraestrutura de drivers do Ubuntu. Para placas NVIDIA, prefira os drivers disponibilizados pelos repositórios oficiais, em vez de executar instaladores baixados diretamente do site da NVIDIA.
+```bash
+nvidia-smi
+```
 
-1. Abra o Konsole.
-2. Confira os dispositivos que possuem drivers adicionais:
+Se a placa não aparecer, investigue a saída de `ubuntu-drivers devices`, o Secure Boot e as mensagens de erro antes de instalar outro pacote.
 
-   ```bash
-   ubuntu-drivers devices
-   ```
+### 9.4. Conferir idioma, áudio e codecs
 
-3. Para instalar o driver recomendado, execute:
-
-   ```bash
-   sudo ubuntu-drivers install --recommended
-   ```
-
-4. Aguarde a conclusão e reinicie o computador.
-
-O comando instala o driver recomendado para o hardware detectado. A Canonical recomenda essa ferramenta para gerenciar os drivers NVIDIA no Ubuntu e em suas variantes.
-
-### 9.3. Conferir o idioma
-
-1. Abra **System Settings** (Configurações do Sistema).
-2. Entre em **Language & Region** (Idioma e Região).
-3. Confira se Português (Brasil) está definido como idioma preferido.
-4. Verifique também região, formatos de data, hora e números.
-5. Caso sejam indicados pacotes de idioma ausentes, instale-os conforme a opção apresentada pelo sistema.
-
-### 9.4. Conferir os codecs multimídia
-
-Caso a reprodução de algum formato de áudio ou vídeo não funcione, pode ser necessário instalar componentes adicionais.
-
-O pacote de extras do Kubuntu pode ser instalado pelo Konsole:
+- Em **System Settings → Language & Region**, confira idioma, teclado e formato regional.
+- Teste alto-falantes/fones, microfone, Bluetooth e dispositivos USB.
+- Teste arquivos de áudio e vídeo. Se precisar de formatos adicionais, o pacote de extras do Kubuntu pode ser instalado por:
 
 ```bash
 sudo apt install kubuntu-restricted-extras
 ```
 
-Durante a instalação, podem aparecer telas de confirmação de licença para determinados componentes. Leia as instruções antes de aceitar. Instale esse pacote somente se precisar dos formatos e componentes adicionais.
+Leia as telas de licença quando aparecerem e instale o pacote somente se precisar dos componentes adicionais.
 
-### 9.5. Conhecer o Discover
+### 9.5. Configurar Flatpak no Discover
 
-O **Discover** é a loja de aplicativos do KDE. Ele permite pesquisar, instalar, remover e atualizar programas.
+O Discover pode gerenciar Flatpak quando o backend correspondente está instalado.
 
-1. Abra o menu de aplicativos.
-2. Procure por **Discover**.
-3. Pesquise o programa desejado.
-4. Abra a página do aplicativo e confira sua descrição e origem.
-5. Clique em instalar e autorize a operação quando solicitado.
+1. Instale os pacotes necessários:
 
-Prefira aplicativos dos repositórios oficiais ou de fontes confiáveis. O Discover também pode apresentar aplicativos distribuídos em outros formatos, dependendo dos componentes disponíveis no sistema.
+```bash
+sudo apt install flatpak plasma-discover-backend-flatpak
+```
 
-### 9.6. Configurar o KDE Plasma
+2. Adicione o Flathub:
 
-O KDE Plasma oferece diversas opções de personalização. A maior parte fica concentrada em **System Settings**.
+```bash
+sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+```
 
-Recomenda-se conferir:
+3. Feche e abra novamente o Discover (ou reinicie a sessão).
+4. Confira se a origem Flathub aparece ao pesquisar aplicativos.
 
-- **Appearance & Style:** temas, cores, ícones e aparência geral.
-- **Display & Monitor:** resolução, orientação e taxa de atualização do monitor.
-- **Workspace Behavior:** comportamento das áreas de trabalho e efeitos.
-- **Keyboard:** idioma e atalhos.
-- **Mouse & Touchpad:** velocidade, aceleração e comportamento do apontador.
-- **Power Management:** suspensão, tela e economia de energia.
-- **Network:** redes e conexões.
+Para atualizar aplicativos Flatpak pelo terminal:
 
-O atalho `Alt + Space` abre o KRunner, que permite pesquisar aplicativos, arquivos e executar ações rapidamente.
+```bash
+flatpak update
+```
 
-Faça as alterações de acordo com sua preferência e evite instalar temas ou extensões de fontes desconhecidas.
+O guia [Instalação de programas por sistema](../instalacao-de-programas/README.md) contém a lista recomendada e orientações para escolher entre APT e Flatpak. Evite instalar o mesmo programa nos dois formatos sem necessidade.
 
-### 9.7. Configurar snapshots e backups
+### 9.6. Segurança básica
 
-Assim como nos outros sistemas deste projeto, é importante separar a recuperação do sistema do backup de arquivos pessoais.
+Confira o firewall:
 
-#### Timeshift — snapshots do sistema
+```bash
+sudo ufw status verbose
+```
 
-O Timeshift permite criar snapshots do sistema para restaurar arquivos e configurações do sistema em caso de problemas. Ele não substitui o backup de documentos pessoais.
+Se estiver inativo, habilite-o para uso desktop local:
 
-Para instalar:
+```bash
+sudo ufw enable
+```
+
+Não habilite regras genéricas se estiver administrando o computador remotamente; primeiro autorize e teste os serviços que precisam de acesso.
+
+### 9.7. Snapshots e backup pessoal
+
+Para snapshots do sistema, instale Timeshift:
 
 ```bash
 sudo apt install timeshift
 ```
 
-Depois:
+Configure RSYNC, selecione um dispositivo com espaço suficiente e crie o primeiro snapshot depois das atualizações. Os snapshots não são backup de documentos pessoais.
 
-1. Abra o Timeshift pelo menu.
-2. Selecione o tipo **RSYNC**.
-3. Escolha o dispositivo onde os snapshots serão armazenados.
-4. Defina a frequência e a quantidade de snapshots.
-5. Conclua a configuração e crie o primeiro snapshot depois de atualizar o sistema.
-
-Sempre que possível, utilize um dispositivo separado para armazenar os snapshots. Se eles ficarem apenas no mesmo disco do sistema, uma falha desse disco poderá comprometer ambos.
-
-#### Déjà Dup — backup de arquivos pessoais
-
-O Déjà Dup permite criar cópias de segurança de documentos e arquivos pessoais, com opção de agendamento e criptografia.
-
-Para instalar:
+Para cópias de arquivos, pode utilizar Déjà Dup:
 
 ```bash
 sudo apt install deja-dup
 ```
 
-Depois:
+Escolha pastas, destino externo/remoto e agendamento; faça uma restauração de teste. Mantenha outra cópia dos arquivos importantes.
 
-1. Abra **Backups** ou **Déjà Dup** pelo menu.
-2. Escolha as pastas pessoais que deseja proteger.
-3. Defina um destino de backup, preferencialmente um disco externo, servidor ou serviço de nuvem.
-4. Configure a frequência.
-5. Ative a criptografia, caso deseje proteger o conteúdo armazenado no destino.
+### 9.8. Restaurar os dados e conferir periféricos
 
-O Déjà Dup protege arquivos pessoais, mas não cria uma imagem completa do sistema. Timeshift e Déjà Dup são ferramentas complementares.
+1. Conecte o disco de backup e confirme modelo e capacidade.
+2. Restaure documentos, fotos, projetos e dados pessoais sem apagar a cópia original.
+3. Teste rede, áudio, microfone, Bluetooth, impressora (se utilizada), USB, suspensão e retomada.
+4. Configure o painel, atalhos, KRunner, energia e telas conforme preferência.
+5. Instale os demais programas pelo catálogo do projeto.
 
-### 9.8. Conferência final
+### 9.9. Conferência final
 
-Antes de considerar a instalação concluída, confira:
+- [ ] O Kubuntu inicia pelo disco sem o pendrive.
+- [ ] Sistema atualizado e sem reinício pendente.
+- [ ] NVIDIA reconhecida pelo `nvidia-smi`, quando aplicável.
+- [ ] Discover mostra Flathub, caso Flatpak seja utilizado.
+- [ ] Idioma, teclado, fuso horário e monitor corretos.
+- [ ] Áudio, rede, Bluetooth, USB e suspensão testados.
+- [ ] Snapshots e backup pessoal configurados, se desejados.
+- [ ] Dados pessoais restaurados e conferidos.
 
-- O computador inicia diretamente no Kubuntu sem depender do pendrive.
-- O idioma, teclado e fuso horário estão corretos.
-- A conexão com a internet funciona.
-- Áudio, vídeo, resolução e periféricos estão funcionando.
-- As atualizações foram instaladas.
-- Os drivers necessários estão instalados.
-- Os aplicativos essenciais foram instalados.
-- O Timeshift e/ou Déjà Dup estão configurados, caso deseje utilizá-los.
-
-Para registrar a versão instalada, abra o Konsole e execute:
+Registre versão, kernel e sessão:
 
 ```bash
 lsb_release -a
+uname -r
+echo "$XDG_SESSION_TYPE"
 ```
 
-Guarde as informações da versão e eventuais ajustes realizados para facilitar futuras manutenções.
 
 ## Fontes e documentação
 
@@ -420,3 +396,5 @@ Guarde as informações da versão e eventuais ajustes realizados para facilitar
 - [Pacote Timeshift](https://packages.ubuntu.com/resolute/timeshift)
 - [Pacote Déjà Dup](https://packages.ubuntu.com/resolute/deja-dup)
 - [Déjà Dup — site do projeto GNOME](https://apps.gnome.org/DejaDup/)
+- [Pacote Discover Flatpak para Kubuntu](https://packages.ubuntu.com/resolute/plasma-discover-backend-flatpak)
+- [Instalar aplicativos Flatpak — Ubuntu Wiki](https://wiki.ubuntu.com/Install_applications_from_Flatpak)

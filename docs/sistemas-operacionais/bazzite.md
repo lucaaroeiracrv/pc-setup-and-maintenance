@@ -323,23 +323,24 @@ Se o menu não aparecer em um boot normal, é esperado: ele pode ser exibido man
 
 ### 10.2. Ajustar as configurações do sistema
 
-Na primeira inicialização, confira a resolução, a taxa de atualização e a escala da tela. A escala pode aparecer incorreta inicialmente.
+Na primeira inicialização, abra as configurações do ambiente gráfico e confira resolução, taxa de atualização, escala, idioma, teclado e fuso horário. A escala pode aparecer incorreta inicialmente.
 
-**Se instalou KDE Plasma:**
+**KDE Plasma:** abra **Configurações do Sistema → Tela e Monitor**.  
+**GNOME:** abra **Configurações → Monitores**.
 
-1. Abra **Configurações do Sistema** (*System Settings*).
-2. Entre em **Tela e Monitor** (*Display & Monitor*).
-3. Confira a resolução, a taxa de atualização e a escala.
-4. Ajuste também o idioma, o teclado e o fuso horário nas seções correspondentes.
+Se utilizar mais de um monitor, confira a disposição e a tela principal. Neste computador, o LG UltraGear 27GS60F-B suporta até 180 Hz; escolha essa taxa somente se estiver disponível e estável. Teste também áudio, microfone, rede, Bluetooth, USB, suspensão e retomada.
 
-**Se instalou GNOME:**
+### 10.2.1. Conhecer o Bazzite Portal e o Bazaar
 
-1. Abra **Configurações** (*Settings*).
-2. Entre em **Monitores** (*Displays*).
-3. Confira a resolução, a taxa de atualização e a escala.
-4. Ajuste também o idioma, o teclado e o fuso horário nas seções correspondentes.
+A documentação atual recomenda familiarizar-se primeiro com o **Bazzite Portal**, que reúne tarefas de manutenção e configurações específicas do projeto, e utilizar o **Bazaar** como loja principal para aplicativos gráficos.
 
-Se utilizar mais de um monitor, confira a disposição e a tela principal. Altere a senha do usuário nas configurações de conta caso precise.
+1. Abra o Bazzite Portal pelo menu e leia as opções disponíveis antes de executar uma ação.
+2. Para saber o que um comando `ujust` faz antes de executá-lo, utilize `ujust --show NOME_DO_COMANDO`.
+3. Abra o Bazaar e confira a origem do aplicativo antes de instalá-lo.
+4. Evite adicionar camadas ao sistema base apenas para instalar um aplicativo gráfico que já exista no Flathub.
+
+A hierarquia de instalação e exemplos estão no [catálogo de programas](../instalacao-de-programas/README.md) e na [documentação oficial de software do Bazzite](https://docs.bazzite.gg/Installing_and_Managing_Software/).
+
 
 ### 10.3. Conferir o driver da NVIDIA
 

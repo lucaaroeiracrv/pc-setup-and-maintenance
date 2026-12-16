@@ -260,163 +260,136 @@ O instalador exibirá uma apresentação das etapas e começará a instalação 
 
 Se o computador iniciar novamente pelo pendrive, remova-o e reinicie.
 
-## 9. Configuração inicial do Xubuntu
+## 9. Pós-instalação e preparação para uso
 
-Depois de entrar no sistema, faça as configurações abaixo.
+### 9.1. Conferir a primeira sessão Xfce
 
-### 9.1. Atualizar o sistema
+1. Confirme que o Xubuntu inicia pelo disco sem o pendrive.
+2. Abra **Settings Manager → Language Support** e confira Português (Brasil).
+3. Confira teclado, formatos regionais e fuso horário America/Sao_Paulo.
+4. Em **Settings Manager → Display**, confira resolução, escala, monitores e taxa de atualização.
+5. Neste computador, o LG UltraGear 27GS60F-B suporta até 180 Hz; selecione essa taxa apenas se estiver disponível e estável.
 
-1. Abra o menu de aplicativos.
-2. Procure por **Software Updater** ou **Atualizador de Programas**.
-3. Aguarde a verificação de atualizações.
-4. Instale as atualizações disponíveis.
-5. Reinicie quando solicitado.
+### 9.2. Atualizar o sistema
 
-Também é possível atualizar pelo terminal:
+Pela interface, abra **Software Updater / Atualizador de Programas**, instale as atualizações, reinicie quando solicitado e repita a verificação.
+
+Ou no Terminal:
 
 ```bash
 sudo apt update
 sudo apt upgrade
 ```
 
-O primeiro comando atualiza a lista de pacotes; o segundo instala as atualizações disponíveis.
+Não interrompa atualizações de kernel ou pacotes em andamento.
 
-### 9.2. Conferir drivers, especialmente NVIDIA
+### 9.3. Conferir drivers NVIDIA
 
-O Xubuntu utiliza a mesma infraestrutura de drivers do Ubuntu. Para placas NVIDIA, prefira os drivers disponibilizados pelos repositórios oficiais.
-
-1. Abra o Terminal pelo menu de aplicativos.
-2. Confira os dispositivos que possuem drivers adicionais:
-
-   ```bash
-   ubuntu-drivers devices
-   ```
-
-3. Para instalar o driver recomendado, execute:
-
-   ```bash
-   sudo ubuntu-drivers install --recommended
-   ```
-
-4. Aguarde a conclusão e reinicie o computador.
-
-Evite executar instaladores de drivers baixados diretamente de fontes desconhecidas. A Canonical recomenda utilizar a ferramenta `ubuntu-drivers` ou o aplicativo de drivers adicionais.
-
-### 9.3. Conferir o idioma
-
-1. Abra o menu de aplicativos.
-2. Procure por **Language Support** ou **Suporte a Idiomas**.
-3. Confira se Português (Brasil) está instalado.
-4. Caso existam pacotes de idioma ausentes, instale-os.
-5. Confira também a região e os formatos de data, hora e números.
-
-### 9.4. Conferir os codecs multimídia
-
-Se a opção de instalar software de terceiros foi marcada durante a instalação, o sistema já deverá contar com suporte adicional a determinados formatos de áudio e vídeo.
-
-Caso algum formato continue sem funcionar, abra o Terminal e instale o pacote de extras:
+O Xubuntu utiliza a infraestrutura de drivers do Ubuntu. Para a RTX 4070, confira os drivers disponíveis e instale o recomendado:
 
 ```bash
-sudo apt install ubuntu-restricted-extras
+ubuntu-drivers list
+sudo ubuntu-drivers install
 ```
 
-Durante a instalação, podem aparecer telas de confirmação de licença para determinados componentes. Leia as instruções antes de aceitar. Instale esse pacote somente se precisar dos formatos e componentes adicionais.
+Reinicie e confira:
 
-### 9.5. Conhecer o gerenciador de programas
+```bash
+nvidia-smi
+```
 
-O Xubuntu disponibiliza ferramentas para pesquisar, instalar e atualizar programas. O menu de aplicativos inclui a loja de software e utilitários de gerenciamento.
+Não utilize o instalador .run da NVIDIA junto com os pacotes do Ubuntu. Se o comando falhar, verifique driver recomendado, Secure Boot e logs antes de tentar outra versão.
 
-1. Abra o menu de aplicativos.
-2. Procure por **App Center** ou **Software**.
-3. Pesquise o programa desejado.
-4. Confira a descrição e a origem do pacote.
-5. Instale e autorize a operação quando solicitado.
+### 9.4. Conferir idioma, codecs e periféricos
 
-Prefira os repositórios oficiais e fontes confiáveis. Evite adicionar repositórios desconhecidos ou executar comandos de instalação encontrados em sites sem verificar sua procedência.
+- Confira se Português (Brasil) está completo em **Language Support**.
+- Teste áudio, microfone, Bluetooth, webcam, USB, Wi-Fi/Ethernet, suspensão e retomada.
+- Se algum formato multimídia não funcionar, instale `ubuntu-restricted-extras` somente se precisar dos codecs adicionais. Leia as telas de licença que forem apresentadas.
 
-### 9.6. Configurar o ambiente Xfce
+### 9.5. Configurar Flatpak e a loja gráfica
 
-O Xubuntu utiliza o Xfce 4.20. Suas principais opções estão reunidas no **Settings Manager** (Gerenciador de Configurações).
+Instale o Flatpak e o GNOME Software com o complemento Flatpak:
 
-Recomenda-se conferir:
+```bash
+sudo apt install flatpak gnome-software gnome-software-plugin-flatpak
+```
 
-- **Appearance:** temas, ícones e aparência das janelas.
-- **Display:** resolução, orientação e taxa de atualização do monitor.
-- **Panel:** posição, tamanho e itens dos painéis.
-- **Window Manager:** comportamento e decoração das janelas.
-- **Keyboard:** layout e atalhos.
-- **Mouse and Touchpad:** velocidade, aceleração e comportamento do apontador.
-- **Power Manager:** suspensão, tela e economia de energia.
-- **Session and Startup:** aplicativos iniciados junto com o sistema.
+Adicione o Flathub:
 
-O Xfce permite personalizar painéis e menus sem exigir extensões complexas. O menu Whisker pode ser utilizado para localizar aplicativos e configurações.
+```bash
+sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+```
 
-Faça as alterações de acordo com sua preferência e evite instalar temas ou plugins de fontes desconhecidas.
+Feche e abra novamente a loja (ou reinicie a sessão) e confira se Flathub aparece como origem de aplicativos.
 
-### 9.7. Configurar snapshots e backups
+Para atualizar os aplicativos:
 
-É importante separar a recuperação do sistema do backup de arquivos pessoais. São duas necessidades diferentes.
+```bash
+flatpak update
+```
 
-#### Timeshift — snapshots do sistema
+Use APT para pacotes da distribuição e Flatpak para aplicativos gráficos quando for conveniente. Consulte [Instalação de programas por sistema](../instalacao-de-programas/README.md) e evite instalar cópias duplicadas do mesmo programa.
 
-O Timeshift permite criar snapshots do sistema para restaurar arquivos e configurações do sistema em caso de problemas. Ele não substitui o backup de documentos pessoais.
+### 9.6. Segurança básica
 
-Para instalar:
+Confira o firewall:
+
+```bash
+sudo ufw status verbose
+```
+
+Se estiver inativo, pode habilitá-lo em uso desktop local:
+
+```bash
+sudo ufw enable
+```
+
+Se houver acesso remoto, prepare as regras e teste antes de ativar. Não habilite regras que não compreenda.
+
+### 9.7. Snapshots e backup pessoal
+
+Para snapshots do sistema:
 
 ```bash
 sudo apt install timeshift
 ```
 
-Depois:
+Abra o Timeshift, selecione RSYNC, escolha um dispositivo com espaço suficiente e configure a frequência. O snapshot não protege seus documentos pessoais contra falha do próprio disco.
 
-1. Abra o Timeshift pelo menu.
-2. Selecione o tipo **RSYNC**.
-3. Escolha o dispositivo onde os snapshots serão armazenados.
-4. Defina a frequência e a quantidade de snapshots.
-5. Conclua a configuração e crie o primeiro snapshot depois de atualizar o sistema.
-
-Sempre que possível, utilize um dispositivo separado para armazenar os snapshots. Se eles ficarem apenas no mesmo disco do sistema, uma falha desse disco poderá comprometer ambos.
-
-#### Déjà Dup — backup de arquivos pessoais
-
-O Déjà Dup permite criar cópias de segurança de documentos e arquivos pessoais, com opção de agendamento e criptografia.
-
-Para instalar:
+Para backup de arquivos pessoais, pode instalar Déjà Dup:
 
 ```bash
 sudo apt install deja-dup
 ```
 
-Depois:
+Selecione as pastas, destino externo/remoto e agendamento; faça uma restauração de teste. Mantenha outra cópia dos arquivos importantes.
 
-1. Abra **Backups** ou **Déjà Dup** pelo menu.
-2. Escolha as pastas pessoais que deseja proteger.
-3. Defina um destino de backup, preferencialmente um disco externo, servidor ou serviço de nuvem.
-4. Configure a frequência.
-5. Ative a criptografia, caso deseje proteger o conteúdo armazenado no destino.
+### 9.8. Restaurar dados e ajustar o Xfce
 
-O Déjà Dup protege arquivos pessoais, mas não cria uma imagem completa do sistema. Timeshift e Déjà Dup são ferramentas complementares.
+1. Conecte o disco de backup e identifique-o pelo modelo e capacidade.
+2. Restaure documentos, fotos, projetos e arquivos pessoais; mantenha a cópia original até validar tudo.
+3. No **Settings Manager**, confira Display, Appearance, Keyboard, Mouse and Touchpad, Power Manager e Session and Startup.
+4. Instale aplicativos conforme o catálogo do projeto.
 
-### 9.8. Conferência final
+### 9.9. Conferência final
 
-Antes de considerar a instalação concluída, confira:
+- [ ] O Xubuntu inicia pelo disco sem o pendrive.
+- [ ] Sistema atualizado e sem reinício pendente.
+- [ ] NVIDIA reconhecida pelo `nvidia-smi`, quando aplicável.
+- [ ] Flathub aparece na loja, caso Flatpak seja utilizado.
+- [ ] Idioma, teclado, fuso horário e monitores corretos.
+- [ ] Rede, áudio, Bluetooth, USB e suspensão testados.
+- [ ] Snapshots e backup pessoal configurados, se desejados.
+- [ ] Dados pessoais restaurados e conferidos.
 
-- O computador inicia diretamente no Xubuntu sem depender do pendrive.
-- O idioma, teclado e fuso horário estão corretos.
-- A conexão com a internet funciona.
-- Áudio, vídeo, resolução e periféricos estão funcionando.
-- As atualizações foram instaladas.
-- Os drivers necessários estão instalados.
-- Os aplicativos essenciais foram instalados.
-- O Timeshift e/ou Déjà Dup estão configurados, caso deseje utilizá-los.
-
-Para registrar a versão instalada, abra o Terminal e execute:
+Registre versão, kernel e sessão:
 
 ```bash
 lsb_release -a
+uname -r
+echo "$XDG_SESSION_TYPE"
 ```
 
-Guarde as informações da versão e eventuais ajustes realizados para facilitar futuras manutenções.
 
 ## Fontes e documentação
 
@@ -433,3 +406,5 @@ Guarde as informações da versão e eventuais ajustes realizados para facilitar
 - [Pacote Timeshift](https://packages.ubuntu.com/resolute/timeshift)
 - [Pacote Déjà Dup](https://packages.ubuntu.com/resolute/deja-dup)
 - [Déjà Dup — site do projeto GNOME](https://apps.gnome.org/DejaDup/)
+- [Complemento Flatpak do GNOME Software](https://packages.ubuntu.com/resolute/gnome-software-plugin-flatpak)
+- [Instalar aplicativos Flatpak — Ubuntu Wiki](https://wiki.ubuntu.com/Install_applications_from_Flatpak)
