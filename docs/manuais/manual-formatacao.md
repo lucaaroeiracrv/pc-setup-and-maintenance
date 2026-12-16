@@ -92,12 +92,12 @@ Escolha uma opção antes de particionar ou instalar.
 
 - [Windows + Linux Mint](../dual-boot/windows-linux-mint.md)
 - [Windows + Ubuntu](../dual-boot/windows-ubuntu.md)
-- [Windows + Ubuntu](../dual-boot/windows-kubuntu.md)
-- [Windows + Ubuntu](../dual-boot/windows-xubuntu.md)
+- [Windows + Kubuntu](../dual-boot/windows-kubuntu.md)
+- [Windows + Xubuntu](../dual-boot/windows-xubuntu.md)
 - [Windows + Arch Linux](../dual-boot/windows-arch.md)
 - [Windows + Bazzite](../dual-boot/windows-bazzite.md)
 
-**Atenção ao estado dos guias:** documentos marcados como PLANEJADO ou EM PESQUISA ainda não são instruções completas de instalação. Não execute particionamento ou instalação em dual boot até que o guia correspondente esteja preenchido e validado para o hardware e os discos reais.
+**Atenção:** os seis procedimentos estão documentados, mas ainda não foram executados nem validados fisicamente neste computador. Antes de particionar, confirme o estado do BitLocker, UEFI/GPT, o espaço disponível e os discos reais no [índice de dual boot](../dual-boot/README.md). Não execute o procedimento se o instalador indicar que uma partição do Windows será apagada ou formatada.
 
 Consulte também [Escolha do sistema operacional](../sistemas-operacionais/00-escolhendo-o-sistema.md) e [Planejamento de dual boot](../dual-boot/README.md).
 

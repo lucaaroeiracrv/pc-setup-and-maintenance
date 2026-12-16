@@ -6,7 +6,7 @@
 > A instalação apaga **todo o conteúdo do disco selecionado**, incluindo o Windows, programas, arquivos pessoais e todas as partições existentes nele. Faça backup dos arquivos importantes antes de continuar e confirme cuidadosamente qual disco será selecionado no instalador. Não prossiga se houver qualquer dúvida sobre o disco ou sobre os dados armazenados nele.
 
 > [!NOTE]
-> Este guia cobre a instalação **sem dual boot**. O documento de [planejamento de dual boot Windows 11 + Bazzite](../dual-boot/windows-11-bazzite.md) ainda está marcado como **PLANEJADO** e não contém um procedimento executável. Não o utilize como instrução de particionamento. Quando o procedimento for desenvolvido e validado, este aviso deverá ser atualizado.
+> Este guia cobre a instalação **sem dual boot**. O documento de [planejamento de dual boot Windows 11 + Bazzite](../dual-boot/windows-bazzite.md) ainda está marcado como **PLANEJADO** e não contém um procedimento executável. Não o utilize como instrução de particionamento. Quando o procedimento for desenvolvido e validado, este aviso deverá ser atualizado.
 
 ## 1. Escolher a imagem
 
