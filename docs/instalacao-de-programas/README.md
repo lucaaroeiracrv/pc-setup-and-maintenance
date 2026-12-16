@@ -395,8 +395,8 @@ A lista é uma proposta inicial organizada por categoria. Ela deve ser ajustada 
 
 ### 8.1. Diferenças importantes para jogos
 
-- **Counter-Strike 2** possui requisitos listados para SteamOS + Linux na página da Steam; ainda assim, atualize o driver NVIDIA e teste o desempenho e os periféricos após a instalação.
-- **VALORANT** não oferece suporte a Linux por causa do Vanguard. Para continuar jogando, mantenha Windows instalado ou use dual boot. Não tente contornar o anti-cheat.
+- **Counter-Strike 2** possui requisitos oficiais listados para SteamOS + Linux na página da Steam; ainda assim, atualize o driver NVIDIA e teste o desempenho e os periféricos após a instalação.
+- **VALORANT**: a tabela oficial de requisitos da Riot lista apenas Windows 10 e Windows 11. Portanto, não conte com suporte oficial para Linux/Wine; para continuar jogando, mantenha Windows instalado ou use dual boot. Não tente contornar o Vanguard.
 - A compatibilidade de outros jogos depende de anti-cheat, launcher, Proton/Wine e atualizações. Consulte ProtonDB e a documentação do Bazzite antes de decidir qual sistema manter.
 
 ## 9. Atualizações e manutenção após instalar os programas
@@ -423,3 +423,6 @@ Não execute todos os comandos em sequência sem considerar o sistema em que est
 - [Bazzite — guia de jogos](https://docs.bazzite.gg/Gaming/)
 - [ProtonDB — compatibilidade de jogos](https://www.protondb.com/)
 - [Ludusavi — repositório oficial](https://github.com/mtkennerly/ludusavi)
+- [Counter-Strike 2 — requisitos oficiais na Steam](https://store.steampowered.com/app/730/CounterStrike_2/)
+- [VALORANT — requisitos oficiais de PC](https://playvalorant.com/en-us/specs/)
+- [Suporte oficial do VALORANT — Vanguard](https://support-valorant.riotgames.com/hc/pt-br)
