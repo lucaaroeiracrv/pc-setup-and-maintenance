@@ -78,8 +78,7 @@ Escolha uma opção antes de particionar ou instalar.
 
 ### Instalação de um único sistema
 
-- [Windows 11 26H2](../sistemas-operacionais/windows-11.md)
-- [Windows 10 22H2 — legado](../sistemas-operacionais/windows-10.md)
+- [Windows 10 e Windows 11](../sistemas-operacionais/windows.md)
 - [Linux Mint](../sistemas-operacionais/linux-mint.md)
 - [Ubuntu](../sistemas-operacionais/ubuntu.md)
 - [Kubuntu](../sistemas-operacionais/kubuntu.md)
@@ -105,7 +104,7 @@ Consulte também [Escolha do sistema operacional](../sistemas-operacionais/00-es
 1. Abra o guia correspondente à opção escolhida na Etapa 2.
 2. Confira pré-requisitos, mídia de instalação, modo UEFI, BitLocker e plano de discos.
 3. Identifique os discos por modelo e capacidade, nunca apenas pela letra da unidade.
-4. Siga o procedimento do guia escolhido. Os guias Windows 11 e Windows 10 incluem a criação do próprio pendrive inicializável pela ferramenta oficial da Microsoft.
+4. Siga o procedimento do guia escolhido. O guia Windows 10 e Windows 11 inclui a criação do pendrive inicializável pela ferramenta oficial da Microsoft, com download específico para cada versão.
 5. Não execute operações de exclusão, formatação ou redimensionamento quando o destino não estiver inequívoco.
 6. Conclua a configuração inicial e confirme que o sistema inicia corretamente.
 

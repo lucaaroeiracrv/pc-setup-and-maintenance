@@ -6,8 +6,7 @@ Este projeto documenta as seguintes opções e variantes de sistema operacional:
 
 | Sistema | Perfil | Observações iniciais |
 |---|---|---|
-| Windows 11 | Windows principal | Opção recomendada para compatibilidade geral com jogos e aplicativos Windows. Verificar requisitos de hardware e edição/licença. |
-| Windows 10 | Windows legado | Última versão geral 22H2. O suporte regular terminou em 14/10/2025; consumidores elegíveis inscritos no ESU podem receber atualizações críticas e importantes até 12/10/2027. Preferir Windows 11 quando compatível. |
+| Windows 10/11 | Windows | Os dois procedimentos estão reunidos em um único guia. Windows 11 é preferível quando compatível; Windows 10 22H2 é legado, com suporte regular encerrado em 14/10/2025 e ESU para consumidores elegíveis até 12/10/2027. |
 | Linux Mint | Desktop Linux | Base Ubuntu, foco em desktop tradicional; oferece Cinnamon, MATE e Xfce. |
 | Ubuntu | Desktop e desenvolvimento | Edição padrão com GNOME, ecossistema amplo e documentação extensa. |
 | Kubuntu | Desktop KDE | Variante oficial do Ubuntu com KDE Plasma. |
@@ -42,5 +41,6 @@ Não declarar uma distribuição universalmente melhor. Registrar testes e limit
 
 ## Links
 
+- [Guia de instalação do Windows 10 e Windows 11](windows.md)
 - [Manual de Formatação](../manuais/manual-formatacao.md)
 - [FONTES.md](../../FONTES.md) — downloads e guias oficiais.
