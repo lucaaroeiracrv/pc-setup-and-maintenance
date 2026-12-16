@@ -49,16 +49,20 @@ As páginas abaixo são pontos de partida. Antes de executar um procedimento, co
 
 ## Bazzite
 
-- [Site e seletor oficial de imagens](https://bazzite.gg/)
-- [Documentação](https://docs.bazzite.gg/)
-- [Guia de instalação](https://docs.bazzite.gg/General/Installation_Guide/install-guide/)
-- [Instalação em desktop/laptop](https://docs.bazzite.gg/General/Installation_Guide/Installing_Bazzite_for_Desktop_or_Laptop_Hardware/)
-- [Dual boot](https://docs.bazzite.gg/General/Installation_Guide/dual_boot_setup_guide/)
+- [Site oficial e seletor de imagens](https://bazzite.gg/)
+- [Documentação oficial](https://docs.bazzite.gg/)
+- [Guia oficial de instalação](https://docs.bazzite.gg/General/Installation_Guide/install-guide/)
+- [Requisitos mínimos e compatibilidade de hardware](https://docs.bazzite.gg/Gaming/Hardware_compatibility_for_gaming/)
+- [Pós-instalação](https://docs.bazzite.gg/General/Installation_Guide/post-installation/)
+- [Solução de problemas da instalação](https://docs.bazzite.gg/General/Installation_Guide/troubleshoot_guide/)
 - [Secure Boot](https://docs.bazzite.gg/General/Installation_Guide/secure_boot/)
-- [Atualizações, rollback e rebase](https://docs.bazzite.gg/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/)
+- [Atualizações](https://docs.bazzite.gg/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/updating_guide/)
+- [Rollback do sistema](https://docs.bazzite.gg/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rolling_back_system_updates/)
 - [Instalação e gerenciamento de software](https://docs.bazzite.gg/Installing_and_Managing_Software/)
-- [rpm-ostree](https://docs.bazzite.gg/Installing_and_Managing_Software/rpm-ostree/)
-- [ujust](https://docs.bazzite.gg/Installing_and_Managing_Software/ujust/)
+- [Introdução aos formatos de instalação de programas](https://docs.bazzite.gg/Installing_and_Managing_Software/software-intro/)
+- [Bazzite Portal e ujust](https://docs.bazzite.gg/Installing_and_Managing_Software/Bazzite_Portal/)
+- [Montagem automática de discos secundários](https://docs.bazzite.gg/Advanced/Auto-Mounting_Secondary_Drives/)
+- [FAQ oficial](https://docs.bazzite.gg/General/FAQ/)
 
 ## Backup, saves e aplicativos
 

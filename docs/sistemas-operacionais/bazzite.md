@@ -6,11 +6,31 @@
 > A instalação apaga **todo o conteúdo do disco selecionado**, incluindo o Windows, programas, arquivos pessoais e todas as partições existentes nele. Faça backup dos arquivos importantes antes de continuar e confirme cuidadosamente qual disco será selecionado no instalador. Não prossiga se houver qualquer dúvida sobre o disco ou sobre os dados armazenados nele.
 
 > [!NOTE]
-> Este guia cobre a instalação **sem dual boot**. Para manter o Windows ao lado do Bazzite, use o guia de [dual boot Windows 11 + Bazzite](../dual-boot/windows-11-bazzite.md) e não siga a seção de particionamento deste documento.
+> Este guia cobre a instalação **sem dual boot**. O documento de [planejamento de dual boot Windows 11 + Bazzite](../dual-boot/windows-11-bazzite.md) ainda está marcado como **PLANEJADO** e não contém um procedimento executável. Não o utilize como instrução de particionamento. Quando o procedimento for desenvolvido e validado, este aviso deverá ser atualizado.
 
 ## 1. Escolher a imagem
 
 O Bazzite é distribuído em imagens diferentes conforme o tipo de dispositivo, a placa de vídeo e o ambiente gráfico. Todas usam a mesma base (Fedora Atomic); o seletor oficial entrega a ISO correta para cada combinação.
+
+### 1.1. Requisitos mínimos e compatibilidade
+
+Antes de baixar a imagem, confirme se o computador atende aos requisitos publicados pelo projeto:
+
+| Componente | Requisito mínimo |
+|---|---|
+| **Processador** | Quad-core de 2 GHz ou superior, arquitetura x86-64. |
+| **Memória RAM** | 8 GB. |
+| **GPU** | Placa de vídeo compatível com Vulkan 1.3 ou superior. |
+| **Armazenamento do sistema** | 50 GB livres em SSD interno; 120 GB livres são recomendados. |
+| **Firmware** | UEFI obrigatório. CSM/Legacy Boot não é suportado. |
+| **Tabela de partições** | O disco de instalação precisa utilizar GPT. Discos MBR não são aceitos. |
+| **Pendrive** | 16 GB ou mais para a mídia de instalação. |
+
+Uma conexão estável e sem limite de dados é recomendada para atualizações e uso normal, mas **não é obrigatória para executar a instalação**.
+
+**Compatibilidade registrada neste projeto:** Ryzen 9 5900X, GeForce RTX 4070 e 16 GB de RAM. Esses componentes atendem aos requisitos de CPU, GPU e memória. Antes de instalar, confirme também se o SSD de destino possui espaço livre suficiente, se está em GPT e se o computador está iniciando em UEFI com CSM desativado.
+
+**Atenção:** não tente converter ou formatar discos por tentativa. Se o SSD de destino estiver em MBR ou o computador estiver em modo Legacy/CSM, interrompa o processo e consulte a documentação oficial antes de alterar o particionamento ou a UEFI.
 
 No [seletor oficial de imagens](https://bazzite.gg/#image-picker), responda às perguntas nesta ordem:
 
@@ -38,8 +58,11 @@ O nome da imagem e o número da versão não são fixados neste manual para que 
 **Links oficiais:**
 
 - [Site oficial e seletor de imagens](https://bazzite.gg/)
-- [Compatibilidade de hardware](https://docs.bazzite.gg/Gaming/Hardware_compatibility_for_gaming/)
+- [Compatibilidade de hardware e requisitos mínimos](https://docs.bazzite.gg/Gaming/Hardware_compatibility_for_gaming/)
 - [Guia oficial de instalação](https://docs.bazzite.gg/General/Installation_Guide/install-guide/)
+- [Pós-instalação](https://docs.bazzite.gg/General/Installation_Guide/post-installation/)
+- [Solução de problemas da instalação](https://docs.bazzite.gg/General/Installation_Guide/troubleshoot_guide/)
+- [Sistemas de arquivos para bibliotecas de jogos — FAQ](https://docs.bazzite.gg/General/FAQ/)
 
 ## 2. Baixar a imagem ISO
 
@@ -59,23 +82,24 @@ Se o download direto falhar ou ficar muito lento, a documentação sugere usar u
 
 ## 3. Verificar o arquivo ISO
 
-A verificação evita utilizar uma imagem corrompida durante o download. Ela compara o hash SHA256 do arquivo baixado com o valor publicado pelo projeto.
+A verificação evita utilizar uma imagem corrompida durante o download. Ela compara o hash SHA256 calculado no computador com o valor correspondente publicado pelo projeto.
 
-1. No dia do download, localize o valor SHA256 (ou o arquivo de checksum) da imagem escolhida, seguindo a indicação da página de download do projeto. A documentação oficial também tem um [tutorial em vídeo sobre o cálculo do checksum](https://docs.bazzite.gg/General/Installation_Guide/install-guide/#calculating-iso-sha256-checksum-hash).
-2. Abra o menu Iniciar e procure por **PowerShell** ou **Terminal**.
-3. Execute o comando abaixo, substituindo o caminho pelo local e nome reais da ISO:
+1. Abra a [documentação oficial de instalação](https://docs.bazzite.gg/General/Installation_Guide/install-guide/) e localize **Calculating ISO SHA256 Checksum Hash**. A página inclui o procedimento oficial de verificação e um tutorial em vídeo.
+2. Utilize o valor SHA256 associado ao **nome exato da ISO** que foi baixada. Não compare com o hash de outra edição, GPU, ambiente gráfico ou versão.
+3. Abra o menu Iniciar e procure por **PowerShell** ou **Terminal**.
+4. Execute o comando abaixo, substituindo o caminho pelo local e nome reais da ISO:
 
-   ```powershell
-   Get-FileHash "C:\caminho\para\bazzite.iso" -Algorithm SHA256
-   ```
+~~~powershell
+Get-FileHash "C:\caminho\para\bazzite.iso" -Algorithm SHA256
+~~~
 
-4. O PowerShell mostrará um valor chamado `Hash`.
-5. Compare esse valor com o publicado pelo projeto para o nome exato da ISO baixada.
+5. O PowerShell mostrará um valor chamado Hash.
+6. Compare o resultado com o valor SHA256 publicado para aquela imagem.
 
 Os valores precisam ser idênticos. Se forem diferentes, não utilize a ISO: baixe novamente o arquivo e repita a verificação.
 
 > [!NOTE]
-> Este manual não fixa o local exato onde o projeto publica o checksum, porque a página de download pode mudar. Se não encontrar o valor, registre como pendência e não pule a verificação por conta própria.
+> O projeto pode alterar a forma de apresentar o checksum conforme o método de download. Se não conseguir localizar o valor oficial correspondente à ISO, interrompa a preparação e consulte a documentação ou a comunidade oficial. Não pule a verificação nem utilize um hash de uma imagem diferente.
 
 ## 4. Criar o pendrive inicializável pelo Windows
 
@@ -149,7 +173,7 @@ Antes de instalar, faça uma checagem básica:
 > [!NOTE]
 > **Não use a sessão Live para jogar ou medir desempenho.** O desempenho não representa o sistema instalado. Além disso, o ambiente de instalação roda um kernel diferente do Bazzite normal e não inclui todo o suporte a hardware.
 
-Recomendação oficial: um teclado físico USB com fio, ligado ao computador. Ele é necessário caso você ative a criptografia de disco (veja a seção 7.3).
+A documentação recomenda um **teclado físico USB com fio**. Ele é necessário em dispositivos sem tela sensível ao toque; existe teclado virtual para alguns cenários, mas é preciso ter tela touch ou mouse para navegar pelo instalador. Se ativar a criptografia LUKS, um teclado USB físico será necessário para digitar a senha ao iniciar o computador (veja a seção 7.3).
 
 Quando estiver pronto, abra o instalador do Bazzite (**Install Bazzite**). Se aparecer uma janela de boas-vindas antes, siga por ela até o instalador.
 
@@ -299,11 +323,23 @@ Se o menu não aparecer em um boot normal, é esperado: ele pode ser exibido man
 
 ### 10.2. Ajustar as configurações do sistema
 
-1. Abra as **Configurações do Sistema** (System Settings).
-2. Em **Tela**, confira a resolução, a taxa de atualização e a **escala**. A documentação oficial avisa que a escala pode estar incorreta no primeiro boot.
-3. Confira a configuração dos dois monitores, se houver mais de um.
-4. Confira idioma, teclado e fuso horário.
-5. Em **Usuário**, altere a senha, se precisar.
+Na primeira inicialização, confira a resolução, a taxa de atualização e a escala da tela. A escala pode aparecer incorreta inicialmente.
+
+**Se instalou KDE Plasma:**
+
+1. Abra **Configurações do Sistema** (*System Settings*).
+2. Entre em **Tela e Monitor** (*Display & Monitor*).
+3. Confira a resolução, a taxa de atualização e a escala.
+4. Ajuste também o idioma, o teclado e o fuso horário nas seções correspondentes.
+
+**Se instalou GNOME:**
+
+1. Abra **Configurações** (*Settings*).
+2. Entre em **Monitores** (*Displays*).
+3. Confira a resolução, a taxa de atualização e a escala.
+4. Ajuste também o idioma, o teclado e o fuso horário nas seções correspondentes.
+
+Se utilizar mais de um monitor, confira a disposição e a tela principal. Altere a senha do usuário nas configurações de conta caso precise.
 
 ### 10.3. Conferir o driver da NVIDIA
 
@@ -326,62 +362,116 @@ Os codecs de vídeo também não exigem uma etapa separada: o Bazzite já vem co
 
 ### 10.4. Atualizar o sistema
 
-O Bazzite Desktop **verifica atualizações automaticamente todos os dias** e as instala em períodos de pouca atividade, como quando você não está jogando. As atualizações do sistema são baixadas em segundo plano e **só são aplicadas no próximo reinício**. Os aplicativos instalados pelo Bazaar podem ser atualizados sem reiniciar.
+O Bazzite Desktop verifica atualizações automaticamente todos os dias. O sistema aguarda períodos de pouca atividade — por exemplo, quando o computador não está executando jogos ou tarefas intensivas — para baixar as atualizações. Elas são aplicadas no próximo reinício. Aplicativos instalados pelo Bazaar podem ser atualizados sem reiniciar.
 
-Para atualizar manualmente:
+Para atualizar manualmente pela interface gráfica:
 
 1. Abra o **Bazzite Updater** pelo menu.
 2. Verifique as atualizações disponíveis.
 3. Aplique-as e reinicie o computador quando o sistema solicitar.
 
+**Pelo terminal:** se estiver sem ambiente gráfico, conectado por SSH ou em um terminal TTY, abra um terminal do sistema e execute:
+
+~~~bash
+ujust update
+~~~
+
+Esse comando atualiza o sistema, os aplicativos Flatpak e os contêineres. Não é necessário utilizá-lo junto com o Bazzite Updater na mesma operação.
+
 Pontos de atenção:
 
-- O Bazzite precisa de **pelo menos 3% de espaço livre** no disco do sistema para atualizar corretamente.
-- Conexões marcadas como limitadas (*metered*) **pausam** as atualizações automáticas.
-- Para ver as diferenças de pacotes entre a imagem atual e a pendente, use `rpm-ostree db diff` no terminal.
+- O Bazzite precisa de **pelo menos 3% de espaço livre** no disco de instalação para atualizar corretamente.
+- Conexões configuradas como limitadas (*metered*) pausam as atualizações automáticas.
+- Para ver as diferenças de pacotes entre a imagem atual e a pendente, use:
+
+~~~bash
+rpm-ostree db diff
+~~~
+
 - Os registros de mudanças ficam na [página de lançamentos do Bazzite](https://github.com/ublue-os/bazzite/releases). Confira a versão e a branch correspondentes à sua instalação, pois muitos lançamentos são apenas da branch de testes.
+
+As atualizações do sistema são aplicadas no próximo reinício. Não desligue o computador enquanto uma atualização estiver sendo preparada.
 
 ### 10.5. Voltar a uma versão anterior (rollback)
 
-Esta é a alternativa do Bazzite ao Timeshift do Linux Mint. O sistema mantém, por padrão, **duas implantações**: a atual e a anterior. Se uma atualização causar problemas, é possível voltar à versão anterior. O rollback **não afeta arquivos pessoais**.
+O Bazzite mantém implantações do sistema para permitir retornar a uma versão anterior quando uma atualização causar problemas. É uma forma de recuperação do **sistema operacional**, mas não equivale a um backup completo nem a um snapshot de todos os arquivos pessoais.
+
+O sistema mantém, por padrão, **duas implantações**: a atual e a anterior. Se uma atualização causar problemas, é possível iniciar pela implantação anterior e defini-la como principal. O rollback do sistema não afeta os arquivos pessoais.
 
 Formas de voltar:
 
-- **Pelo Bazzite Updater:** abra o menu de rollback no próprio aplicativo (sessão gráfica).
-- **Pelo terminal:**
+- **Pelo Bazzite Updater:** se ainda houver acesso à sessão gráfica, abra o menu de rollback no aplicativo.
+- **Pelo terminal:** se o ambiente gráfico não iniciar, abra um TTY e execute:
 
-  ```bash
-  rpm-ostree rollback
-  ```
+~~~bash
+rpm-ostree rollback
+~~~
 
-  Depois, reinicie o computador.
-- **Pelo GRUB, se o sistema não iniciar:** o menu aparece automaticamente após uma falha de boot. Se não aparecer, pressione `Esc` uma vez e use a seta para baixo. Selecione a entrada de backup `ostree:1`. Depois de entrar, use um dos outros métodos para definir a implantação anterior como principal, senão o sistema voltará a tentar iniciar a versão com problema.
+Depois, reinicie o computador.
+- **Pelo GRUB, se o sistema não iniciar:** selecione a implantação de backup **ostree:1** para iniciar a versão anterior. O Bazzite deve mostrar automaticamente o menu após uma falha de inicialização. Se ele não aparecer, pressione Esc uma vez e depois a seta para baixo. Se o menu estiver configurado para ficar oculto, pode ser necessário segurar Shift ou F8.
 
-Para impedir que uma versão funcional seja apagada na próxima atualização, é possível **fixar** (*pin*) a implantação:
+Depois de iniciar pela implantação anterior, utilize o Bazzite Updater ou o comando rpm-ostree rollback para defini-la como principal. Caso contrário, o sistema poderá tentar iniciar novamente a implantação que apresentou problema no próximo reinício.
 
-```bash
+Para impedir que uma versão funcional seja removida na próxima atualização, é possível fixar (*pin*) uma implantação:
+
+~~~bash
 rpm-ostree status -v
 sudo ostree admin pin 0
-```
+~~~
 
-O primeiro comando mostra os índices das implantações; `0` é a atual e `1` é a anterior. O índice muda após cada operação do `rpm-ostree`, então confira novamente antes de fixar. Para desafixar, use `sudo ostree admin pin -u <índice>`.
+O primeiro comando mostra os índices das implantações; 0 é normalmente a atual e 1 a anterior. **O índice pode mudar após cada operação do rpm-ostree**, portanto confira novamente antes de fixar. Para desafixar, use:
 
-> [!IMPORTANT]
-> O rollback **não substitui o backup** de documentos, fotos, saves e demais arquivos pessoais. Ele só volta a versão do sistema.
+~~~bash
+sudo ostree admin pin -u ÍNDICE
+~~~
+
+O rollback é semelhante a um snapshot somente no sentido de permitir voltar o sistema a um estado anterior. Ele **não substitui o backup** de documentos, fotos, projetos, saves ou bibliotecas de jogos. Mantenha esses arquivos em uma cópia separada.
 
 ### 10.6. Instalar programas
 
-O Bazzite é um sistema baseado em imagem (*Atomic*). **Não use comandos de `apt`, `pacman` ou `dnf` como em outras distribuições.** A ordem de preferência da documentação é:
+O Bazzite é um sistema baseado em imagem (*Atomic*). Por isso, a instalação de programas é diferente daquela utilizada em distribuições tradicionais.
 
-1. **Bazaar** (loja de aplicativos, baseada em Flatpak/Flathub): é de onde virá a maioria dos programas.
-2. **Bazzite Portal**: manutenção do sistema e instalação de um pequeno conjunto de aplicativos extras.
-3. **`ujust`**: comandos mantidos pelo projeto para tarefas comuns.
-4. **Homebrew, Distrobox e AppImage**: para ferramentas de linha de comando, outras distribuições em contêiner e programas avulsos.
-5. **`rpm-ostree` (camadas de pacotes)**: somente quando for realmente necessário, pois aumenta o risco em atualizações.
+**Não utilize apt, pacman ou dnf diretamente no sistema base.** Esses gerenciadores podem ser usados dentro de contêineres apropriados, mas não devem ser tratados como gerenciadores de pacotes do host.
 
-O guia detalhado de programas está em [instalação de programas](../instalacao-de-programas/README.md).
+A documentação recomenda a seguinte ordem:
 
-### 10.7. Conferência final
+1. **Bazzite Portal / ujust:** primeira opção para configurações e tarefas específicas do Bazzite. O Portal oferece uma interface para scripts mantidos pelo projeto; o conjunto de aplicativos disponíveis nele é limitado.
+2. **Bazaar (Flatpak/Flathub):** principal opção para instalar aplicativos gráficos comuns.
+3. **Homebrew:** indicado principalmente para ferramentas de linha de comando e utilitários de terminal.
+4. **Contêineres (Distrobox / Quadlet):** utilize Distrobox para instalar pacotes de outras distribuições em um ambiente isolado e exportar aplicativos para o desktop. Quadlet é voltado à execução de serviços em contêineres.
+5. **AppImage:** alternativa para aplicativos portáteis. Baixe somente de fontes confiáveis; o Gear Lever, disponível no Bazaar, ajuda a integrar e gerenciar AppImages.
+6. **rpm-ostree (camadas de pacotes):** último recurso, quando as opções anteriores não atendem à necessidade. Pacotes em camadas podem causar conflitos e dificultar atualizações do sistema.
+
+O guia detalhado de programas está em [instalação de programas](../instalacao-de-programas/README.md). Consulte também a [documentação oficial de instalação e gerenciamento de software](https://docs.bazzite.gg/Installing_and_Managing_Software/).
+
+Evite instalar scripts aleatórios com permissões administrativas. Antes de utilizar um comando ujust, você pode conferir o que ele faz com ujust --show NOME_DO_COMANDO.
+
+### 10.7. Discos secundários e bibliotecas de jogos
+
+Se utilizar um segundo SSD ou HDD para armazenar jogos, confira o sistema de arquivos antes de criar uma biblioteca da Steam.
+
+A documentação do Bazzite recomenda:
+
+| Tipo de unidade | Sistema de arquivos recomendado |
+|---|---|
+| SSD | Btrfs |
+| HDD | Ext4 |
+
+**Não utilize uma biblioteca de jogos Proton/Wine em NTFS.** O uso de bibliotecas NTFS do Windows não é suportado e pode causar problemas de compatibilidade ou perda de dados. FAT32 e exFAT também não são recomendados para bibliotecas de jogos Linux.
+
+Antes de alterar o sistema de arquivos:
+
+1. Faça backup dos arquivos que deseja preservar.
+2. Confira o modelo e a capacidade da unidade.
+3. Confirme que a unidade não contém dados necessários.
+4. Só então considere formatá-la com o sistema de arquivos adequado.
+
+> [!CAUTION]
+> Formatar um disco secundário apaga todo o seu conteúdo. Não formate o HDD ou SSD apenas para criar uma biblioteca de jogos caso ele também armazene documentos, fotos, projetos ou backups. Separe os dados e mantenha uma cópia segura antes de qualquer alteração.
+
+Para configurar a montagem automática de unidades secundárias, consulte a [documentação oficial de montagem de discos](https://docs.bazzite.gg/Advanced/Auto-Mounting_Secondary_Drives/).
+
+### 10.8. Conferência final
 
 Antes de considerar a instalação concluída, confira:
 
@@ -392,7 +482,9 @@ Antes de considerar a instalação concluída, confira:
 - Áudio, vídeo e periféricos básicos estão funcionando.
 - O `nvidia-smi` lista a RTX 4070.
 - As atualizações foram verificadas e aplicadas.
-- O menu de rollback está acessível (GRUB, Bazzite Updater ou `rpm-ostree rollback`).
+- O menu de rollback está acessível (GRUB, Bazzite Updater ou rpm-ostree rollback).
+- Os discos destinados a bibliotecas de jogos utilizam Btrfs (SSD) ou Ext4 (HDD), se aplicável.
+- Não há biblioteca Proton/Wine sendo utilizada diretamente em NTFS, FAT32 ou exFAT.
 - Existe backup dos arquivos pessoais fora do disco do sistema.
 
 Registre a imagem (KDE ou GNOME), a versão instalada e a data para facilitar futuras manutenções. Depois, siga o [Guia de Jogos do Bazzite](https://docs.bazzite.gg/Gaming/) para configurar Steam, Proton e outros launchers.

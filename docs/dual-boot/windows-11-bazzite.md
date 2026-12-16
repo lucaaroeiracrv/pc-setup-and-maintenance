@@ -2,9 +2,12 @@
 
 **Status:** PLANEJADO — este arquivo é um esqueleto de documentação, não um procedimento executável de particionamento.
 
+> [!WARNING]
+> Não utilize este documento como instrução para instalar, particionar ou redimensionar discos. O procedimento ainda precisa ser escrito e validado para o computador real.
+
 ## Guias relacionados
 
-- [Instalação do Windows 11](../sistemas-operacionais/windows-11.md)
+- [Instalação do Windows 10 e Windows 11](../sistemas-operacionais/windows.md)
 - [Instalação do Bazzite](../sistemas-operacionais/bazzite.md)
 - [Planejamento geral de dual boot](README.md)
 - [Manual de Formatação](../manuais/manual-formatacao.md)
