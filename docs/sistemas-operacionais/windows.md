@@ -143,24 +143,52 @@ Desconectar o HDD reduz o risco de apagar o disco incorreto e evita que o instal
 2. O computador será reiniciado algumas vezes. Não o desligue durante o processo.
 3. No primeiro reinício, não inicie novamente a instalação pelo pendrive. Remova-o quando o computador reiniciar ou escolha **Windows Boot Manager** no menu de inicialização, se necessário.
 
-### C.6. Configuração inicial (OOBE)
+### C.6. Configuração inicial (OOBE) e conta local
 
-Etapas comuns: selecione país/região, confirme o layout do teclado, adicione outro layout se necessário, configure o dispositivo para uso pessoal ou organizacional, leia as opções de privacidade e aguarde a conclusão.
+1. Selecione país/região, confirme o layout do teclado e adicione outro layout se necessário.
+2. Configure o dispositivo para uso pessoal quando essa opção aparecer. Leia as opções de privacidade e aguarde a conclusão.
+3. Se o Windows solicitar conexão com a internet, siga a alternativa correspondente à edição instalada.
 
-**Diferenças:**
+**Windows 11 Pro — criar uma conta local durante a instalação:**
 
-- **Windows 11:** conecte-se à internet, dê um nome ao computador se solicitado e siga a configuração. As edições Home e Pro para uso pessoal exigem internet e conta Microsoft durante a configuração inicial.
-- **Windows 10:** conecte-se à rede quando solicitado. Entre com conta Microsoft ou escolha conta local se essa opção for oferecida para a edição e o fluxo de instalação. Para inscrição no ESU de consumidores, será necessária uma conta Microsoft de administrador.
+1. Quando aparecer a escolha entre configurar o dispositivo para uso pessoal ou para trabalho/escola, selecione **Configurar para trabalho ou escola**.
+2. Avance até a tela de entrada e abra **Opções de entrada**.
+3. Selecione **Ingressar no domínio em vez disso** (o nome pode aparecer como **Domain join instead**).
+4. Crie o nome do usuário local e, se desejar, uma senha e perguntas de segurança.
+5. Continue a configuração. Essa opção cria uma conta local; não é necessário entrar com uma conta Microsoft.
+
+**Alternativa quando a opção de domínio não aparecer (Windows 11):**
+
+A disponibilidade dos caminhos pode mudar entre versões e atualizações do instalador. Na tela de configuração inicial, pressione `Shift + F10` para abrir o Prompt de Comando e execute:
+
+```cmd
+OOBE\BYPASSNRO
+```
+
+Se o comando estiver disponível na mídia utilizada, o computador será reiniciado e a configuração oferecerá **Não tenho internet**. Selecione essa opção e depois **Continuar com configuração limitada** para criar uma conta local. Se o comando não for reconhecido, feche o Prompt de Comando e use outro caminho disponível para a build instalada; não altere o Registro aleatoriamente.
+
+**Windows 11 Home:** a opção **Ingressar no domínio em vez disso** não é disponibilizada como no Pro. Utilize a alternativa acima somente se o comando estiver presente na mídia; os caminhos de configuração podem variar conforme a build.
+
+**Windows 10:** conecte-se à rede quando solicitado ou escolha **Conta offline / Experiência limitada**, caso a opção seja apresentada. Crie o usuário local e conclua a configuração.
+
+Depois de chegar à área de trabalho, conecte-se à internet, caso ainda esteja offline, e prossiga com as atualizações.
+
+> [!NOTE]
+> A Microsoft altera periodicamente a configuração inicial do Windows 11. As opções e os nomes das telas podem variar conforme a edição, a imagem de instalação e as atualizações incorporadas à mídia. Os métodos alternativos não são garantidos para todas as builds.
 
 ### C.7. Ativação
 
 1. Confirme que o Windows iniciou pelo SSD.
 2. Abra a tela de ativação: **Windows 11:** Configurações → Sistema → Ativação; **Windows 10:** Configurações → Atualização e Segurança → Ativação.
-3. Confira se o Windows está ativado e se a edição corresponde à licença.
-4. Se houver licença digital, conecte-se à conta Microsoft vinculada e aguarde a verificação online.
-5. Se houver erro, utilize a solução de problemas de ativação da Microsoft antes de comprar outra licença.
+3. Confira se a edição instalada corresponde à pretendida (neste computador, a referência anterior era Windows Pro).
+4. Se o instalador solicitar uma chave e você não tiver uma para informar, selecione **Não tenho uma chave do produto**. A instalação poderá continuar sem ativação.
+5. Conecte-se à internet e verifique se uma licença digital elegível é reconhecida automaticamente no dispositivo.
+6. Se houver erro, confira primeiro a edição instalada e o estado da licença. A solução de problemas oficial pode solicitar a conta Microsoft associada à licença digital, dependendo do tipo de licença.
 
-Uma licença digital pode ser reaplicada após a reinstalação no mesmo dispositivo, desde que a edição instalada corresponda à licença. Não presuma que toda licença pode ser transferida para outro computador.
+Uma licença digital vinculada ao hardware pode reativar o Windows após a reinstalação no mesmo computador, desde que a edição instalada corresponda à licença. Isso não significa que toda instalação será ativada automaticamente ou que a licença possa ser transferida para outro computador.
+
+> [!WARNING]
+> Alguns usuários recorrem a ativadores não oficiais como alternativa técnica à ativação convencional. Eles não são métodos oficiais de licenciamento nem são reconhecidos como uma licença válida pela Microsoft. Podem envolver riscos de malware, alterações não desejadas no sistema, instabilidade e violação dos termos de licença. Este guia apenas registra a existência dessa alternativa; não fornece links nem instruções para obtê-la ou utilizá-la.
 
 ### C.8. Reconectar o HDD preservado
 
@@ -275,6 +303,11 @@ Depois de confirmar que o Windows inicia pelo SSD e que os drivers estão funcio
 - [Requisitos de sistema do Windows 10](https://support.microsoft.com/pt-br/windows/experience/windows-10-system-requirements)
 - [Fim do suporte do Windows 10](https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025)
 - [ESU do Windows 10 para consumidores](https://www.microsoft.com/pt-BR/windows/extended-security-updates)
+
+### Conta local no Windows 11
+
+- [Set Up Windows 11 Without a Microsoft Account — Starry Hope](https://www.starryhope.com/minipcs/windows-11-without-microsoft-account/) (testes publicados em 17/12/2026 para Windows 11 26H2; referência complementar, não oficial).
+- [How to bypass internet connection to install Windows 11 — Pureinfotech](https://pureinfotech.com/bypass-internet-connection-install-windows-11/) (testes publicados em 09/12/2026 para Windows 11 26H2; referência complementar, não oficial).
 
 ### Procedimentos comuns
 
