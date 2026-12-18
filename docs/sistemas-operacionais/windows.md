@@ -146,7 +146,7 @@ Desconectar o HDD reduz o risco de apagar o disco incorreto e evita que o instal
 ### C.6. Configuração inicial (OOBE) e conta local
 
 1. Selecione país/região, confirme o layout do teclado e adicione outro layout se necessário.
-2. Configure o dispositivo para uso pessoal quando essa opção aparecer. Leia as opções de privacidade e aguarde a conclusão.
+2. Se estiver instalando o Windows 11 Pro e quiser criar a conta local pelo caminho de domínio, escolha **Configurar para trabalho ou escola** quando essa opção aparecer. Para outras edições ou telas, siga a alternativa correspondente abaixo.
 3. Se o Windows solicitar conexão com a internet, siga a alternativa correspondente à edição instalada.
 
 **Windows 11 Pro — criar uma conta local durante a instalação:**
