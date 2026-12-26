@@ -13,7 +13,7 @@ Resumo do último inventário registrado em [hardware/inventario.md](hardware/in
 | Processador | AMD Ryzen 9 5900X — 12 núcleos / 24 threads | Identificado |
 | Placa de vídeo | Gigabyte GeForce RTX 4070 WINDFORCE OC 12G | Identificado |
 | Placa-mãe | Gigabyte B550M DS3H AC R2 | Identificado |
-| Memória RAM | 16 GB DDR4 Kingston — 2 × 8 GB, dual-channel | Identificada; operava a 2400 MT/s na coleta |
+| Memória RAM | 16 GB DDR4 Kingston — 2 × 8 GB, dual-channel | Operando a 3200 MT/s, conforme atualização do proprietário em 26/12/2026 |
 | SSD | WD Green SN350 NVMe — 1 TB | Identificado |
 | HDD | WDC WD10EADS — 1 TB | Identificado; muitas horas de uso registradas |
 | Fonte | Modelo e potência não identificados | Pendente |
