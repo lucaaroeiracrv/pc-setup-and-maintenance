@@ -312,7 +312,7 @@ O desenvolvimento será dividido em fases para separar o que pode ser documentad
 2. Identificar o modelo exato do cooler e das ventoinhas.
 3. Confirmar as revisões físicas da placa-mãe e da GPU.
 4. Fazer nova coleta HWiNFO em repouso e sob cargas controladas.
-5. Confirmar a frequência informada de 3200 MT/s por leitura independente e registrar timings/tensão; testar estabilidade se houver indícios de erro.
+5. A RAM já foi corrigida para 3200 MT/s, sem pendência de ajuste. Registrar frequência, timings e tensão em uma futura coleta de linha de base; testar estabilidade se surgirem indícios de erro.
 6. Atualizar as leituras SMART do SSD e HDD.
 7. Conferir BIOS/UEFI, Re-Size BAR e versões de drivers.
 
