@@ -34,7 +34,7 @@ As informações abaixo vêm do último inventário registrado em [hardware/inve
 | Processador | AMD Ryzen 9 5900X, 12 núcleos / 24 threads | Confirmar comportamento térmico e frequências efetivas em nova coleta. |
 | Placa-mãe | Gigabyte B550M DS3H AC R2, chipset B550 | Revisão física da PCB ainda não confirmada. |
 | Placa de vídeo | Gigabyte GeForce RTX 4070 WINDFORCE OC 12G, 12 GB GDDR6X | Revisão física ainda pendente. |
-| Memória RAM | Kingston, 16 GB DDR4, 2 × 8 GB, dual-channel; módulos identificados como DDR4-3200 | Última coleta indicou operação em 2400 MT/s. Verificar BIOS, XMP/DOCP, slots e estabilidade. |
+| Memória RAM | Kingston, 16 GB DDR4, 2 × 8 GB, dual-channel; módulos DDR4-3200 | Operando a 3200 MT/s após correção informada pelo proprietário em 26/12/2026. Frequência ainda não reconferida por nova leitura independente nesta atualização. |
 | SSD | WD Green SN350 NVMe, 1 TB | Atualizar dados SMART, temperatura, firmware e espaço livre. |
 | HDD | WDC WD10EADS, 1 TB | Atualizar SMART; possui muitas horas de uso registradas e não deve ser a única cópia de dados importantes. |
 | Fonte | Modelo, potência e certificação não identificados | Identificar pela etiqueta externa. Nunca abrir a fonte. |
@@ -56,18 +56,15 @@ Não presumir que os resultados de uma distribuição Linux se aplicam automatic
 
 Estes itens são hipóteses de investigação, não diagnósticos concluídos.
 
-### 3.1. Memória RAM operando abaixo da especificação dos módulos
+### 3.1. Memória RAM — frequência corrigida
 
-Os módulos foram identificados como DDR4-3200, mas a coleta anterior registrou operação a 2400 MT/s.
+A coleta antiga registrava 2400 MT/s, abaixo da especificação DDR4-3200 dos módulos. Em 26/12/2026, o proprietário informou que corrigiu a configuração e que a memória agora opera a **3200 MT/s**. O registro antigo de 2400 MT/s deve ser tratado como histórico, não como problema atual.
 
-Investigar:
-- Se os módulos estão instalados nos slots recomendados pela placa-mãe.
-- Se a BIOS reconhece os dois módulos e o dual-channel.
-- Se XMP/DOCP está disponível e qual perfil está armazenado.
-- Qual frequência, timings e tensão estão efetivamente configurados.
-- Se a configuração pretendida é estável em teste de memória.
-
-Não habilitar XMP/DOCP antes de registrar a configuração atual e verificar a estabilidade. Não presumir que a memória alcançará 3200 MT/s sem considerar o processador, a placa-mãe, os módulos e a configuração utilizada.
+Não foi informado se a correção foi feita por XMP/DOCP ou ajuste manual. Também não foram fornecidos timings, tensão ou uma nova captura independente. Portanto:
+- Não há mais uma pendência para elevar a frequência da RAM.
+- Não presumir que XMP/DOCP esteja ativo.
+- Se houver instabilidade ou erros de memória, registrar frequência, timings e tensão atuais e executar um teste de memória apropriado.
+- Em uma futura coleta de referência, confirmar os 3200 MT/s com HWiNFO, CPU-Z ou ferramenta equivalente.
 
 ### 3.2. Temperatura da CPU em repouso
 
@@ -238,8 +235,8 @@ Não desativar serviços, segurança ou recursos do Windows por listas genérica
 
 ### 7.3. Memória e BIOS
 
-- Conferir XMP/DOCP e frequência da RAM.
-- Investigar dual-channel e estabilidade.
+- Registrar a configuração atual informada de 3200 MT/s, incluindo timings e tensão quando disponíveis.
+- Confirmar dual-channel e executar teste de memória se houver instabilidade; não alterar XMP/DOCP sem necessidade.
 - Conferir Re-Size BAR e configurações relacionadas, sem alterar várias opções ao mesmo tempo.
 - Registrar valores originais antes de qualquer modificação.
 
@@ -315,7 +312,7 @@ O desenvolvimento será dividido em fases para separar o que pode ser documentad
 2. Identificar o modelo exato do cooler e das ventoinhas.
 3. Confirmar as revisões físicas da placa-mãe e da GPU.
 4. Fazer nova coleta HWiNFO em repouso e sob cargas controladas.
-5. Conferir RAM, slots, dual-channel, XMP/DOCP e estabilidade.
+5. Confirmar a frequência informada de 3200 MT/s por leitura independente e registrar timings/tensão; testar estabilidade se houver indícios de erro.
 6. Atualizar as leituras SMART do SSD e HDD.
 7. Conferir BIOS/UEFI, Re-Size BAR e versões de drivers.
 
