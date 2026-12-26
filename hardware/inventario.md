@@ -1,6 +1,6 @@
 # Inventário físico e lógico do computador
 
-**Última atualização:** 11/12/2026  
+**Última atualização:** 26/12/2026  
 **Status:** inventário parcialmente identificado; itens sem confirmação estão marcados como pendentes.
 
 Este documento registra informações verificadas por identificação do proprietário, Windows/PowerShell, HWiNFO ou documentação oficial. Leituras de sensores e saúde dos discos são registros pontuais, não monitoramento em tempo real.
@@ -12,7 +12,7 @@ Este documento registra informações verificadas por identificação do proprie
 | Processador | AMD | Ryzen 9 5900X — 12 núcleos / 24 threads; base 3,7 GHz; boost oficial até 4,8 GHz; 64 MB L3; TDP 105 W | Identificado |
 | Placa-mãe | Gigabyte | B550M DS3H AC R2, soquete AM4, chipset B550 | Modelo identificado; revisão física da PCB ainda não confirmada |
 | BIOS | American Megatrends International | F1; data reportada 01/08/2025 | Identificada |
-| Memória RAM | Kingston | 16 GB DDR4; 2 × 8 GB; KF3200C16D4/8GX; dual-channel | Identificada; configurada em 2400 MT/s na coleta, embora os módulos sejam DDR4-3200 |
+| Memória RAM | Kingston | 16 GB DDR4; 2 × 8 GB; KF3200C16D4/8GX; dual-channel | Operando a 3200 MT/s após correção informada pelo proprietário em 26/12/2026 |
 | Placa de vídeo | Gigabyte | GeForce RTX 4070 WINDFORCE OC 12G; GV-N4070WF3OC-12GD; 12 GB GDDR6X | Modelo identificado; revisão da placa ainda pendente |
 | SSD | Western Digital | WD Green SN350 NVMe, 1 TB nominal, PCIe 3.0 x4 | Identificado; firmware 33006000 na coleta |
 | HDD | Western Digital | WDC WD10EADS-00L5B1, 1 TB nominal, SATA 3 Gb/s | Identificado; horas de funcionamento elevadas na coleta |
@@ -90,13 +90,16 @@ Amostra HWiNFO de apenas quatro registros, com intervalo aproximado de dois segu
 
 A AMD especifica Tjmax de 90 °C para o Ryzen 9 5900X. A amostra observada ficou abaixo desse limite, mas a temperatura da CPU parece elevada para a utilização registrada. Quatro amostras curtas não permitem concluir que exista defeito ou identificar a causa. Fazer nova coleta após reinicialização, com HWiNFO Sensors e intervalo de 1 segundo por pelo menos 10 minutos, antes de qualquer intervenção. A parada das ventoinhas da GPU pode ser comportamento normal de fan-stop.
 
+## Configuração atual da memória RAM
+
+O proprietário informou em 26/12/2026 que corrigiu a configuração da memória e que os módulos agora operam a **3200 MT/s**. O registro anterior de 2400 MT/s está desatualizado e não representa o estado atual informado. O mecanismo usado para atingir essa frequência (por exemplo, XMP/DOCP ou ajuste manual), os timings e a tensão não foram informados; portanto, não são presumidos neste inventário. Não há mais uma pendência para corrigir a frequência da RAM.
+
 ## Itens ainda pendentes
 
 - [ ] Identificar fonte de alimentação (marca, modelo, potência e certificação) pela etiqueta externa. Não abrir a fonte.
 - [ ] Identificar a revisão física da placa-mãe e da placa de vídeo.
 - [ ] Identificar o modelo exato e a origem do cooler AMD.
 - [ ] Confirmar quantidade, tamanho, modelo e orientação das ventoinhas do gabinete.
-- [ ] Verificar no BIOS se XMP está disponível/ativo e por que a RAM está operando a 2400 MT/s.
 - [ ] Fazer nova coleta térmica prolongada da CPU.
 - [ ] Atualizar leituras SMART dos dois discos.
 - [ ] Registrar posição dos monitores e monitor principal.
